@@ -49,3 +49,6 @@
 
 /*.html
   Cache-Control: public, max-age=300, must-revalidate
+
+https://bharosascheme-online.pages.dev/*
+  X-Robots-Tag: noindex

@@ -3,6 +3,7 @@
 **Updated:** 2026-11-27
 
 ## Completed
+- **Deindex default `.pages.dev` subdomain:** Added `https://bharosascheme-online.pages.dev/*` → `X-Robots-Tag: noindex` in `public/_headers` and enforced it in `validate-seo.mjs` so only `https://bharosascheme.online/` remains indexable.
 - **English navigation and eligibility UI polish:** Standardized header/footer navigation labels in English on both locales, removed the footer Sitemap link, and compacted eligibility status pills/emphasis so the Bengali table remains readable (`Header.astro`, `Footer.astro`, `eligibility.astro`, `en/eligibility.astro`).
 - **Standalone Error Pages & XML Verification:** Replaced `404.astro`/`500.astro` with zero-dependency static `public/404.html` and `public/500.html` (no `/_astro/` assets or runtime), and expanded `validate-seo.mjs` checks across `sitemap-index.xml`, `sitemap.xml`, `sitemap-0.xml`, and error pages.
 - **Completed [0.6.9] polish & verification:** Restored Home in the primary desktop and mobile menus, verified youth-emblem favicons on every route including `404`/`500`/sitemaps, restored the responsive bilingual Contact form (`mailto:` fallback when `PUBLIC_CONTACT_ENDPOINT` is empty), strengthened AdSense + DPDP privacy disclosures, re-rendered Hind Siliguri + Inter bilingual OG cards (`og/bengali.png`, `og/default.png`), restored full `পশ্চিমবঙ্গ ভরসা প্রকল্প` / `West Bengal Bharosa Scheme` homepage `<h1>` alignment, added sitemap `_headers`/file checks, and completed full lint, build, SEO/link validation, and headless Chrome audit (`overflows: 0`).

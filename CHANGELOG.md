@@ -1,5 +1,10 @@
 # CHANGELOG.md
 
+## [0.6.12] - 2026-11-27
+
+- Added host-scoped `X-Robots-Tag: noindex` header for `https://bharosascheme-online.pages.dev/*` in `public/_headers` so the default `.pages.dev` subdomain stays deindexed without affecting `https://bharosascheme.online/`.
+- Updated `validate-seo.mjs` to enforce the `.pages.dev` `X-Robots-Tag: noindex` rule in `dist/_headers` and block accidental global `X-Robots-Tag` headers.
+
 ## [0.6.11] - 2026-11-27
 
 - Replaced Astro-bundled error routes (`src/pages/404.astro`, `src/pages/500.astro`) with standalone self-contained static HTML pages (`public/404.html`, `public/500.html`) that use zero `/_astro/*` CSS, JS, or font bundles while preserving youth-emblem favicons, `noindex` meta tags, and bilingual navigation recovery.

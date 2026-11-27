@@ -223,6 +223,20 @@ for (const errFile of ['404.html', '500.html']) {
   }
 }
 
+const headersPath = join(DIST, '_headers');
+if (!existsSync(headersPath)) {
+  errors.push('dist/_headers missing');
+} else {
+  const headersTxt = readFileSync(headersPath, 'utf8');
+  if (!/https:\/\/bharosascheme-online\.pages\.dev\/\*\s+X-Robots-Tag:\s*noindex/i.test(headersTxt)) {
+    errors.push('dist/_headers missing X-Robots-Tag: noindex rule for https://bharosascheme-online.pages.dev/*');
+  }
+  const globalBlock = headersTxt.split(/\r?\n\s*\r?\n/)[0] ?? '';
+  if (/X-Robots-Tag/i.test(globalBlock)) {
+    errors.push('dist/_headers must not set X-Robots-Tag in the global /* block');
+  }
+}
+
 if (errors.length) {
   console.error('\n✖ SEO validation failed:');
   for (const e of errors) console.error('  -', e);
