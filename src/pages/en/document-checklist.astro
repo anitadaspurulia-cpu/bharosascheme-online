@@ -38,8 +38,7 @@ const kpis = [
 
 const jumps = [
   { href: '#checklist-tool', label: 'Interactive Checklist' },
-  { href: '#doc-guide', label: 'Why Each Document Matters' },
-  { href: '#npci-check', label: 'Safe DBT Bank Check' },
+  { href: '#folder-order', label: 'Folder Order Tips' },
   { href: '#print-privacy', label: 'Print & Privacy Notes' }
 ];
 ---
@@ -70,33 +69,17 @@ const jumps = [
       <DocumentChecklist lang={lang} />
     </div>
 
-    <h2 class="sec-h" id="doc-guide">Why Each Document Group Matters</h2>
-    <ul>
-      <li>
-        <strong>Aadhaar Card &amp; Active Mobile Number:</strong> Ensure your spelling and date of
-        birth match your Madhyamik records so verification does not stall during record clean-up.
-      </li>
-      <li>
-        <strong>Aadhaar-Seeded Bank Account (NPCI/DBT):</strong> Cabinet briefings confirmed monthly
-        transfers go directly to Aadhaar-seeded bank accounts via Direct Benefit Transfer (DBT).
-      </li>
-      <li>
-        <strong>Madhyamik Admit &amp; Highest Degree/ITI Certificate:</strong> Establishes age proof
-        (21–45 window) and determines whether the Rs 2,000 graduate/ITI tier or Rs 1,500 non-graduate
-        tier applies.
-      </li>
-      <li>
-        <strong>West Bengal Domicile Proof &amp; Prior Receipt:</strong> Keep older Banglar Yuva Sathi
-        or Employment Bank acknowledgements accessible for cross-verification through 31 December 2026.
-      </li>
-    </ul>
+    <h2 class="sec-h" id="folder-order">How to Arrange Your Verification Folder</h2>
+    <ol>
+      <li><strong>Top layer (quick lookup):</strong> Place the printed checklist sheet, any older Banglar Yuva Sathi or Employment Bank receipt, and two recent passport photographs right at the front.</li>
+      <li><strong>Identity &amp; education stack:</strong> Pair your Aadhaar card next to your Madhyamik Admit Card so officials can verify spelling and DOB side-by-side, followed by your graduation or government ITI/vocational certificates.</li>
+      <li><strong>Banking layer &amp; safety check:</strong> Include your passbook front page photocopy (with clear IFSC) — never type your Aadhaar number or OTP into unofficial blogs while verifying NPCI status.</li>
+    </ol>
 
-    <h2 class="sec-h" id="npci-check">How to Verify Aadhaar-DBT Bank Seeding Safely</h2>
-    <Notice variant="pending" lang={lang} label="Security Reminder">
+    <Notice variant="pending" lang={lang} label="Rule Context">
       <p>
-        Never type your Aadhaar number, bank account number, or OTP into private blogs or look-alike
-        websites. Verify DBT mapping directly at your bank branch or through official UIDAI / NPCI
-        or <code>.gov.in</code> portals.
+        Want to see which records are officially referenced vs optional preparation, or why DBT payments bounce? Read the full breakdown on our{' '}
+        <a href="/en/documents/">Documents Guide</a>.
       </p>
     </Notice>
 

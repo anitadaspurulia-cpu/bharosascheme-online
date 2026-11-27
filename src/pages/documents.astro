@@ -4,7 +4,6 @@ import GuideShell from '@/components/GuideShell.astro';
 import Notice from '@/components/Notice.astro';
 import FAQ, { type FAQItem } from '@/components/FAQ.astro';
 import SourceList from '@/components/SourceList.astro';
-import DocumentChecklist from '@/components/tools/DocumentChecklist.astro';
 import { REVIEW_DATE, scheme } from '@/data/scheme';
 
 const lang = 'bn' as const;
@@ -142,8 +141,14 @@ const docFaqs: FAQItem[] = [
       </table>
     </div>
 
-    <div id="checklist-box">
-      <DocumentChecklist lang={lang} />
+    <div id="checklist-box" class="content-card">
+      <h3>ডকুমেন্ট প্রস্তুতি চেকলিস্ট (সেভ ও প্রিন্ট)</h3>
+      <p>
+        আপনার কোন কোন কাগজ তৈরি আছে তা ব্রাউজারেই টিক দিয়ে গুছিয়ে রাখুন এবং প্রয়োজনে প্রিন্ট করুন — কোনো ছবি বা নম্বর আপলোড হয় না।
+      </p>
+      <p style="margin-bottom:0;">
+        <a class="btn-link" href="/document-checklist/">প্রিন্টযোগ্য নথি চেকলিস্ট খুলুন →</a>
+      </p>
     </div>
 
     <section id="doc-faq">

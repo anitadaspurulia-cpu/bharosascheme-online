@@ -1,5 +1,12 @@
 # CHANGELOG.md
 
+## [0.6.13] - 2026-11-27
+
+- Reduced on-site content duplication across bilingual homepage, guide, and interactive tool pages:
+  - Added `compact` mode to `BenefitCalculator.astro` and `EligibilityChecker.astro` for homepage embedding (`HomeGuide.astro`), replaced the full 12-item homepage FAQ duplicate with 3 concise homepage quick-reference Q&As linking to `/faq/`, and replaced repeated homepage update essays with compact milestone links to `/updates/`.
+  - Removed duplicate inline tool embeds from `/benefits/`, `/documents/`, `/eligibility/` (and `/en/` mirrors), replacing them with clean launch cards pointing to `/benefit-calculator/`, `/document-checklist/`, and `/eligibility-checker/` (and updated `BaseLayout.astro` `pagesWithTools`).
+  - Rewrote overlapping tool-page prose on `/benefit-calculator/`, `/document-checklist/`, and `/eligibility-checker/` around calculator walkthroughs, verification folder ordering, and outcome interpretation, and added an official portal verification log table to `/updates/` & `/en/updates/`.
+
 ## [0.6.12] - 2026-11-27
 
 - Added host-scoped `X-Robots-Tag: noindex` header for `https://bharosascheme-online.pages.dev/*` in `public/_headers` so the default `.pages.dev` subdomain stays deindexed without affecting `https://bharosascheme.online/`.

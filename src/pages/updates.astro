@@ -4,7 +4,7 @@ import GuideShell from '@/components/GuideShell.astro';
 import Notice from '@/components/Notice.astro';
 import StatusBadge from '@/components/StatusBadge.astro';
 import SourceList from '@/components/SourceList.astro';
-import { REVIEW_DATE, scheme } from '@/data/scheme';
+import { REVIEW_DATE, SOURCE_REGISTER, scheme } from '@/data/scheme';
 import { formatDisplayDate } from '@/i18n/ui';
 
 const lang = 'bn' as const;
@@ -83,6 +83,31 @@ const jumps = [
       <li>কোনো নির্দিষ্ট পারিবারিক বার্ষিক আয়সীমা বা ইনকাম সার্টিফিকেট লাগবে কিনা তার দপ্তরীয় বিবরণ।</li>
       <li>রাজ্য সরকারি চাকরির পরীক্ষার ফি মকুবের আওতাভুক্ত নিয়োগ পর্ষদ ও পরীক্ষার তালিকা।</li>
     </ul>
+
+    <h2 class="sec-h">সরকারি পোর্টাল যাচাইয়ের তারিখ-ভিত্তিক রেকর্ড</h2>
+    <div class="table-scroll" tabindex="0">
+      <table class="info">
+        <thead>
+          <tr>
+            <th scope="col">সরকারি পোর্টাল</th>
+            <th scope="col">যাচাইয়ের তারিখ</th>
+            <th scope="col">পর্যবেক্ষণ</th>
+          </tr>
+        </thead>
+        <tbody>
+          {(['wb_portal', 'wb_youth_sports_portal', 'wb_yubasathi_portal', 'wb_cmo_portal', 'wb_employment_bank'] as const).map((id) => {
+            const src = SOURCE_REGISTER[id];
+            return (
+              <tr>
+                <th scope="row"><a href={src.url} rel="noopener noreferrer external" target="_blank">{src.title.bn}</a></th>
+                <td>{formatDisplayDate(src.verifiedOn, lang)}</td>
+                <td>{src.notes?.bn ?? 'সচল সরকারি পোর্টাল।'}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
 
     <div class="content-card">
       <h3>প্রতিদিনের প্রস্তুতি</h3>

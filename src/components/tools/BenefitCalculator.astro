@@ -1,13 +1,15 @@
 ---
-import { type Lang } from '@/i18n/ui';
+import { localizePath, type Lang } from '@/i18n/ui';
 import { scheme } from '@/data/scheme';
 
 interface Props {
   lang: Lang;
+  compact?: boolean;
 }
 
-const { lang } = Astro.props;
+const { lang, compact = false } = Astro.props;
 const bn = lang === 'bn';
+const p = (path: string) => localizePath(path, lang);
 const tiers = scheme.benefitTiers.tiers;
 const gradTier = tiers.find((t) => t.id === 'graduate_tech')!;
 const nonGradTier = tiers.find((t) => t.id === 'non_graduate')!;
@@ -24,11 +26,13 @@ const nonGradTier = tiers.find((t) => t.id === 'non_graduate')!;
 >
   <div>
     <h2>{bn ? 'ভরসা ভাতা ক্যালকুলেটর (শ্রেণি ও পর্যায় ভিত্তিক)' : 'Bharosa Benefit Estimator (Tier & Phase Aware)'}</h2>
-    <p>
-      {bn
-        ? '২৩ নভেম্বর ২০২৬-এর মন্ত্রিসভার ঘোষিত হার অনুযায়ী (প্রথম ১৫ মাস ₹২,০০০ / ₹১,৫০০) আনুমানিক হিসাব দেখুন। ২০২৮–২৯ অর্থবর্ষের প্রস্তাবিত হার আলাদাভাবে ‘প্রস্তাবিত’ হিসেবে দেখানো হয়েছে।'
-        : 'Estimate monthly and multi-month assistance using the Cabinet-announced Phase-1 rates (Jan 2027 – Mar 2028). Proposed FY 2028–29 rates are displayed separately and never guaranteed.'}
-    </p>
+    {!compact && (
+      <p>
+        {bn
+          ? '২৩ নভেম্বর ২০২৬-এর মন্ত্রিসভার ঘোষিত হার অনুযায়ী (প্রথম ১৫ মাস ₹২,০০০ / ₹১,৫০০) আনুমানিক হিসাব দেখুন। ২০২৮–২৯ অর্থবর্ষের প্রস্তাবিত হার আলাদাভাবে ‘প্রস্তাবিত’ হিসেবে দেখানো হয়েছে।'
+          : 'Estimate monthly and multi-month assistance using the Cabinet-announced Phase-1 rates (Jan 2027 – Mar 2028). Proposed FY 2028–29 rates are displayed separately and never guaranteed.'}
+      </p>
+    )}
   </div>
 
   <form class="calc__form" novalidate>
@@ -74,26 +78,32 @@ const nonGradTier = tiers.find((t) => t.id === 'non_graduate')!;
 
   <div class="calc__out" role="status" aria-live="polite"></div>
 
-  <details class="calc__assumptions">
-    <summary>{bn ? 'হিসাবের ভিত্তি ও গুরুত্বপূর্ণ সীমাবদ্ধতা' : 'Basis and important limitations'}</summary>
-    <ul>
-      <li>
-        {bn
-          ? 'প্রথম পর্যায় (১৫ মাস: জানুয়ারি ২০২৭ – মার্চ ২০২৮): ২৩ নভেম্বর ২০২৬-এর মন্ত্রিসভার ঘোষণা অনুযায়ী স্নাতক/সরকারি ভোকেশনাল/ITI-তে ₹২,০০০ এবং নন-গ্র্যাজুয়েট ₹১,৫০০/মাস — চূড়ান্ত সরকারি নির্দেশিকা (GO) প্রকাশ সাপেক্ষে।'
-          : 'Phase 1 (15 months, Jan 2027 – Mar 2028): Rs 2,000 (graduates/govt vocational/ITI) and Rs 1,500 (non-graduates) per 23 Nov 2026 Cabinet decision — formal departmental GO awaited.'}
-      </li>
-      <li>
-        {bn
-          ? '২০২৮–২৯ অর্থবর্ষের হার (₹৩,০০০ ও ₹২,০০০) এখনো কেবল প্রস্তাবিত পর্যায় — তা বর্তমান প্রদেয় হিসেবে ধরা উচিত নয়।'
-          : 'FY 2028–29 rates (Rs 3,000 / Rs 2,000) remain proposed future commitments and are not currently payable.'}
-      </li>
-      <li>
-        {bn
-          ? 'বয়স ৪৫ পেরোলে, চাকরি পেলে, বা অন্নপূর্ণা যোজনার সুবিধাভোগী হলে ভাতা প্রযোজ্য হবে না। সব হিসাব কেবল আপনার ব্রাউজারে চলে।'
-          : 'Eligibility ceases upon crossing age 45, securing employment, or receiving Annapurna Yojana. All calculations stay strictly in your browser.'}
-      </li>
-    </ul>
-  </details>
+  {compact ? (
+    <p style="margin:12px 0 0;font-size:14px;">
+      <a href={p('/benefit-calculator/')}>{bn ? 'পূর্ণ ক্যালকুলেটর ও হিসাবের নিয়ম দেখুন →' : 'Open full Benefit Calculator & payout rules →'}</a>
+    </p>
+  ) : (
+    <details class="calc__assumptions">
+      <summary>{bn ? 'হিসাবের ভিত্তি ও গুরুত্বপূর্ণ সীমাবদ্ধতা' : 'Basis and important limitations'}</summary>
+      <ul>
+        <li>
+          {bn
+            ? 'প্রথম পর্যায় (১৫ মাস: জানুয়ারি ২০২৭ – মার্চ ২০২৮): ২৩ নভেম্বর ২০২৬-এর মন্ত্রিসভার ঘোষণা অনুযায়ী স্নাতক/সরকারি ভোকেশনাল/ITI-তে ₹২,০০০ এবং নন-গ্র্যাজুয়েট ₹১,৫০০/মাস — চূড়ান্ত সরকারি নির্দেশিকা (GO) প্রকাশ সাপেক্ষে।'
+            : 'Phase 1 (15 months, Jan 2027 – Mar 2028): Rs 2,000 (graduates/govt vocational/ITI) and Rs 1,500 (non-graduates) per 23 Nov 2026 Cabinet decision — formal departmental GO awaited.'}
+        </li>
+        <li>
+          {bn
+            ? '২০২৮–২৯ অর্থবর্ষের হার (₹৩,০০০ ও ₹২,০০০) এখনো কেবল প্রস্তাবিত পর্যায় — তা বর্তমান প্রদেয় হিসেবে ধরা উচিত নয়।'
+            : 'FY 2028–29 rates (Rs 3,000 / Rs 2,000) remain proposed future commitments and are not currently payable.'}
+        </li>
+        <li>
+          {bn
+            ? 'বয়স ৪৫ পেরোলে, চাকরি পেলে, বা অন্নপূর্ণা যোজনার সুবিধাভোগী হলে ভাতা প্রযোজ্য হবে না। সব হিসাব কেবল আপনার ব্রাউজারে চলে।'
+            : 'Eligibility ceases upon crossing age 45, securing employment, or receiving Annapurna Yojana. All calculations stay strictly in your browser.'}
+        </li>
+      </ul>
+    </details>
+  )}
 </section>
 
 <script>

@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import GuideShell from '@/components/GuideShell.astro';
-import Notice from '@/components/Notice.astro';
 import StatusBadge from '@/components/StatusBadge.astro';
 import SourceList from '@/components/SourceList.astro';
 import BenefitCalculator from '@/components/tools/BenefitCalculator.astro';
@@ -39,9 +38,8 @@ const kpis = [
 
 const jumps = [
   { href: '#calculator-tool', label: 'Calculator' },
-  { href: '#payout-table', label: '15-Month Breakdown' },
-  { href: '#dbt-schedule', label: 'DBT Timing & Rules' },
-  { href: '#stop-triggers', label: 'When Payouts Stop' }
+  { href: '#sample-calculations', label: 'Sample Walk-Throughs' },
+  { href: '#controls-guide', label: 'Controls Explained' }
 ];
 ---
 <BaseLayout
@@ -71,57 +69,42 @@ const jumps = [
       <BenefitCalculator lang={lang} />
     </div>
 
-    <h2 class="sec-h" id="payout-table">Tier-Wise Cumulative Payout Reference</h2>
+    <h2 class="sec-h" id="sample-calculations">3 Sample Calculation Walk-Throughs</h2>
     <div class="table-scroll" tabindex="0">
       <table class="info">
         <thead>
           <tr>
-            <th>Qualification Tier</th>
-            <th>Monthly (Phase 1 <StatusBadge status="announced" lang={lang} />)</th>
-            <th>6 Months</th>
-            <th>15 Months (Jan 2027 – Mar 2028)</th>
-            <th>FY 2028–29 Pledge <StatusBadge status="proposed" lang={lang} /></th>
+            <th scope="col">Use Case</th>
+            <th scope="col">Tool Selection</th>
+            <th scope="col">Estimated Output</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <th scope="row">Graduates &amp; Govt Vocational / ITI</th>
-            <td>Rs 2,000</td>
-            <td>Rs 12,000</td>
-            <td>Rs 30,000</td>
-            <td>Rs 3,000/mo (proposed)</td>
+            <th scope="row">Full 15-month comparison</th>
+            <td>15 months across both tiers (<StatusBadge status="announced" lang={lang} />)</td>
+            <td>Rs 30,000 (Graduate/ITI) vs Rs 22,500 (Non-Graduate) — Rs 7,500 cumulative difference</td>
           </tr>
           <tr>
-            <th scope="row">Other Eligible Non-Graduates (Madhyamik+)</th>
-            <td>Rs 1,500</td>
-            <td>Rs 9,000</td>
-            <td>Rs 22,500</td>
-            <td>Rs 2,000/mo (proposed)</td>
+            <th scope="row">Partial term before job or turning 45</th>
+            <td>Set Months to 7</td>
+            <td>Rs 14,000 (Graduate/ITI) or Rs 10,500 (Non-Graduate) prior to biweekly stoppage</td>
+          </tr>
+          <tr>
+            <th scope="row">Comparing unratified FY 2028–29 pledge</th>
+            <td>Tick proposed 12-month toggle (<StatusBadge status="proposed" lang={lang} />)</td>
+            <td>Displays announced and proposed figures on separate cards without combining guarantees</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <h2 class="sec-h" id="dbt-schedule">How to Interpret Estimates &amp; DBT Schedule</h2>
-    <p>
-      Under the 23 November 2026 Cabinet briefing, Phase 1 covers 15 calendar months from January
-      2027 through March 2028 (Rs 2,000/month for graduates and government vocational/ITI diploma
-      holders; Rs 1,500/month for eligible non-graduates). Monthly transfers are planned for the
-      second week of each month into an Aadhaar-linked bank account via DBT (<StatusBadge status="announced" lang={lang} />).
-    </p>
-    <p>
-      The optional FY 2028–29 toggle models the proposed Rs 3,000 / Rs 2,000 rates separately so
-      future budget pledges are never conflated with active Phase-1 stipends.
-    </p>
-
-    <h2 class="sec-h" id="stop-triggers">Triggers That Stop Monthly Payouts Early</h2>
-    <Notice variant="announced" lang={lang}>
-      <p>
-        The Youth Welfare Department conducts review checks every 15 days. Monthly payouts can pause
-        or stop before month 15 if a recipient secures employment, crosses age 45, enrolls in an
-        excluded dual benefit (such as Annapurna Yojana), or loses active Aadhaar-DBT bank linkage.
-      </p>
-    </Notice>
+    <h2 class="sec-h" id="controls-guide">Calculator Controls Explained</h2>
+    <ul>
+      <li><strong>Tier selector:</strong> Switches instantly between Rs 2,000/month (Graduates &amp; govt vocational/ITI holders) and Rs 1,500/month (Madhyamik/HS non-graduates).</li>
+      <li><strong>Month count (1–15):</strong> Models shorter enrollment spans within the January 2027 – March 2028 initial window.</li>
+      <li><strong>Proposed FY 2028–29 checkbox:</strong> Optional toggle separating later Rs 3,000 / Rs 2,000 projections from currently announced payouts.</li>
+    </ul>
 
     <div class="content-card">
       <h3>Related Tools &amp; Guides</h3>

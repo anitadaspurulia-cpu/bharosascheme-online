@@ -4,9 +4,10 @@ import { scheme } from '@/data/scheme';
 
 interface Props {
   lang: Lang;
+  compact?: boolean;
 }
 
-const { lang } = Astro.props;
+const { lang, compact = false } = Astro.props;
 const bn = lang === 'bn';
 const minAge = scheme.eligibility.minAge.value;
 const maxAge = scheme.eligibility.maxAge.value;
@@ -22,11 +23,13 @@ const familyCap = scheme.eligibility.familyCapMembers.value;
 >
   <div class="tool__intro">
     <h2>{bn ? 'যোগ্যতা যাচাই টুল (ব্রাউজার-ভিত্তিক)' : 'Interactive Eligibility Checker'}</h2>
-    <p>
-      {bn
-        ? '২৩ নভেম্বর ২০২৬-এর মন্ত্রিসভার ঘোষিত শর্ত অনুযায়ী প্রাথমিক যাচাই করুন। কোনো তথ্য সার্ভারে পাঠানো হয় না।'
-        : 'Run a preliminary self-check against the 23 November 2026 Cabinet-announced rules. Nothing leaves your browser.'}
-    </p>
+    {!compact && (
+      <p>
+        {bn
+          ? '২৩ নভেম্বর ২০২৬-এর মন্ত্রিসভার ঘোষিত শর্ত অনুযায়ী প্রাথমিক যাচাই করুন। কোনো তথ্য সার্ভারে পাঠানো হয় না।'
+          : 'Run a preliminary self-check against the 23 November 2026 Cabinet-announced rules. Nothing leaves your browser.'}
+      </p>
+    )}
   </div>
 
   <form class="tool__form" novalidate>

@@ -2,7 +2,6 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import GuideShell from '@/components/GuideShell.astro';
 import Notice from '@/components/Notice.astro';
-import StatusBadge from '@/components/StatusBadge.astro';
 import SourceList from '@/components/SourceList.astro';
 import EligibilityChecker from '@/components/tools/EligibilityChecker.astro';
 import { REVIEW_DATE } from '@/data/scheme';
@@ -71,37 +70,14 @@ const jumps = [
       <EligibilityChecker lang={lang} />
     </div>
 
-    <h2 class="sec-h" id="methodology">How the Checker Evaluates 6 Announced Rules</h2>
+    <h2 class="sec-h" id="methodology">Understanding Your Checker Output</h2>
     <p>
-      Every calculation runs inside browser memory the moment you choose an option — nothing leaves
-      your device or touches any server. The utility verifies the six core rules announced on 23
-      November 2026:
+      After answering all six prompts above inside your browser, the checker immediately classifies your inputs into one of three operational outcomes:
     </p>
     <ul>
-      <li>
-        <strong>West Bengal Permanent Residency (<StatusBadge status="announced" lang={lang} />):</strong>{' '}
-        Applicants must be permanent residents of West Bengal.
-      </li>
-      <li>
-        <strong>Age Window 21–45 Years (<StatusBadge status="announced" lang={lang} />):</strong>{' '}
-        Youth Welfare Department 15-day review checks remove beneficiaries once they cross age 45.
-      </li>
-      <li>
-        <strong>Minimum Education Tier (<StatusBadge status="announced" lang={lang} />):</strong>{' '}
-        Applicants below Madhyamik are excluded (1,16,625 filtered during record clean-up). Passing
-        at least Madhyamik qualifies for Rs 1,500/month, while graduates and government vocational/ITI
-        diploma holders qualify for Rs 2,000/month in Phase 1.
-      </li>
-      <li>
-        <strong>Unemployment &amp; Annapurna Exclusion (<StatusBadge status="announced" lang={lang} />):</strong>{' '}
-        Current Annapurna Yojana beneficiaries (receiving Rs 3,000/month) are barred from simultaneous
-        enrollment (2,52,930 duplicate names filtered).
-      </li>
-      <li>
-        <strong>Household Cap of 2 Beneficiaries (<StatusBadge status="announced" lang={lang} />):</strong>{' '}
-        No more than two eligible individuals from the same family unit may draw Bharosa support
-        concurrently.
-      </li>
+      <li><strong>Graduate / Govt ITI Tier (Rs 2,000/month):</strong> Shown when residency, 21–45 age, unemployment, and household cap pass with a degree or government ITI/vocational credential selected.</li>
+      <li><strong>Eligible Non-Graduate Tier (Rs 1,500/month):</strong> Shown when all rules pass with Madhyamik or Higher Secondary education selected.</li>
+      <li><strong>Exclusion Flagged:</strong> Lists the specific disqualifying condition — non-WB residency, out-of-range age, below-Madhyamik qualification, active employment, Annapurna Yojana overlap, or household cap filled.</li>
     </ul>
 
     <h2 class="sec-h" id="worked-examples">Worked Eligibility Scenarios</h2>

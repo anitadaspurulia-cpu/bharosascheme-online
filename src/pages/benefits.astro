@@ -5,7 +5,6 @@ import Notice from '@/components/Notice.astro';
 import StatusBadge from '@/components/StatusBadge.astro';
 import FAQ, { type FAQItem } from '@/components/FAQ.astro';
 import SourceList from '@/components/SourceList.astro';
-import BenefitCalculator from '@/components/tools/BenefitCalculator.astro';
 import { REVIEW_DATE, scheme } from '@/data/scheme';
 
 const lang = 'bn' as const;
@@ -150,8 +149,14 @@ const benefitFaqs: FAQItem[] = [
       </li>
     </ul>
 
-    <div id="calculator-box">
-      <BenefitCalculator lang={lang} />
+    <div id="calculator-box" class="content-card">
+      <h3>নিজের মাস ও শ্রেণি অনুযায়ী ভাতা হিসাব করুন</h3>
+      <p>
+        ১ থেকে ১৫ মাসের প্রাপ্য এবং ২০২৮–২৯ অর্থবর্ষের প্রস্তাবিত হার আলাদাভাবে দেখতে ইন্টারেক্টিভ ভাতা ক্যালকুলেটর খুলুন।
+      </p>
+      <p style="margin-bottom:0;">
+        <a class="btn-link" href="/benefit-calculator/">ভাতা ক্যালকুলেটর খুলুন →</a>
+      </p>
     </div>
 
     <section id="benefit-faq">

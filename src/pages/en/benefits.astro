@@ -5,7 +5,6 @@ import Notice from '@/components/Notice.astro';
 import StatusBadge from '@/components/StatusBadge.astro';
 import FAQ, { type FAQItem } from '@/components/FAQ.astro';
 import SourceList from '@/components/SourceList.astro';
-import BenefitCalculator from '@/components/tools/BenefitCalculator.astro';
 import { REVIEW_DATE, scheme } from '@/data/scheme';
 
 const lang = 'en' as const;
@@ -108,8 +107,14 @@ const benefitFaqs: FAQItem[] = [
       <li><strong>Early Stoppage:</strong> Biweekly reviews drop beneficiaries upon employment, turning age 45, or Annapurna Yojana overlap.</li>
     </ul>
 
-    <div id="calculator-box">
-      <BenefitCalculator lang={lang} />
+    <div id="calculator-box" class="content-card">
+      <h3>Calculate Your Monthly &amp; 15-Month Estimate</h3>
+      <p>
+        Compare Phase-1 graduate and non-graduate payouts across 1 to 15 months alongside the proposed FY 2028–29 rates separately.
+      </p>
+      <p style="margin-bottom:0;">
+        <a class="btn-link" href="/en/benefit-calculator/">Open Benefit Calculator →</a>
+      </p>
     </div>
 
     <section id="benefit-faq">

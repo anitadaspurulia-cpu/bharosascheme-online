@@ -2,7 +2,6 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import GuideShell from '@/components/GuideShell.astro';
 import Notice from '@/components/Notice.astro';
-import StatusBadge from '@/components/StatusBadge.astro';
 import SourceList from '@/components/SourceList.astro';
 import EligibilityChecker from '@/components/tools/EligibilityChecker.astro';
 import { REVIEW_DATE } from '@/data/scheme';
@@ -71,35 +70,14 @@ const jumps = [
       <EligibilityChecker lang={lang} />
     </div>
 
-    <h2 class="sec-h" id="methodology">এই টুল কীভাবে ৬টি শর্ত যাচাই করে</h2>
+    <h2 class="sec-h" id="methodology">এই টুলের ফলাফল কীভাবে পড়বেন</h2>
     <p>
-      যোগ্যতা যাচাই টুলটি আপনার ব্রাউজারের ভেতরেই সম্পূর্ণ অফলাইন লজিকে কাজ করে। আপনি নিচের ছয়টি
-      ঘোষিত শর্ত বেছে নেওয়ার সঙ্গে সঙ্গে ফলাফল হিসাব করা হয় — কোনো তথ্য সার্ভারে পাঠানো বা সেভ
-      করা হয় না:
+      উপরে দেওয়া ৬টি প্রশ্নের উত্তর দেওয়ার পর টুলটি সম্পূর্ণ অফলাইন লজিকে তাৎক্ষণিকভাবে নিচের চারটির যেকোনো একটি ফলাফল দেখায়:
     </p>
     <ul>
-      <li>
-        <strong>পশ্চিমবঙ্গের স্থায়ী বাসস্থান (<StatusBadge status="announced" lang={lang} />):</strong>{' '}
-        প্রকল্পটি কেবল পশ্চিমবঙ্গের স্থায়ী বাসিন্দাদের জন্য প্রযোজ্য।
-      </li>
-      <li>
-        <strong>বয়সসীমা ২১–৪৫ বছর (<StatusBadge status="announced" lang={lang} />):</strong>{' '}
-        যুব কল্যাণ দপ্তর প্রতি ১৫ দিনে তালিকা পর্যালোচনা করে ৪৫ বছর পূর্ণ হওয়া নাম বাদ দেবে বলে জানানো হয়েছে।
-      </li>
-      <li>
-        <strong>ন্যূনতম শিক্ষা ও শ্রেণি (<StatusBadge status="announced" lang={lang} />):</strong>{' '}
-        মাধ্যমিকের নিচে হলে আবেদন বাতিল হয় (ইতিমধ্যে ১,১৬,৬২৫টি আবেদন বাদ পড়েছে)। অন্তত মাধ্যমিক
-        উত্তীর্ণ হলে ₹১,৫০০/মাস এবং স্নাতক বা সরকারি অনুমোদিত ভোকেশনাল/ITI ডিপ্লোমা হলে ₹২,০০০/মাস প্রযোজ্য।
-      </li>
-      <li>
-        <strong>কর্মহীন অবস্থা ও অন্নপূর্ণা বর্জন (<StatusBadge status="announced" lang={lang} />):</strong>{' '}
-        সরকারি/বেসরকারি নিয়মিত চাকরিজীবী নন এবং মাসিক ₹৩,০০০-এর অন্নপূর্ণা যোজনার সুবিধাভোগী না হলেই
-        যোগ্যতা বিবেচিত হয়।
-      </li>
-      <li>
-        <strong>পারিবারিক সীমা সর্বোচ্চ ২ জন (<StatusBadge status="announced" lang={lang} />):</strong>{' '}
-        একই পরিবার থেকে আগে থেকেই দুজন ভরসা প্রকল্পের সুবিধা পেলে তৃতীয় সদস্য যোগ্য হবেন না।
-      </li>
+      <li><strong>স্নাতক/সরকারি ITI শ্রেণি (₹২,০০০/মাস):</strong> সব যোগ্যতার শর্ত পূর্ণ হলে ও স্নাতক বা সরকারি কারিগরি ডিপ্লোমা বেছে নিলে প্রথম ১৫ মাসের উচ্চতর ধাপ নির্দেশ করে।</li>
+      <li><strong>যোগ্য নন-গ্র্যাজুয়েট শ্রেণি (₹১,৫০০/মাস):</strong> মাধ্যমিক বা উচ্চমাধ্যমিক পাশ ও অন্য সব শর্ত পূর্ণ হলে প্রাথমিক ₹১,৫০০ মাসিক স্তর দেখায়।</li>
+      <li><strong>সম্ভাব্য অযোগ্য সংকেত:</strong> ভিনরাজ্যের ঠিকানা, ২১–৪৫ বছর সীমার বাইরে থাকা, মাধ্যমিকের নিচে শিক্ষা, কর্মসংস্থান, অন্নপূর্ণা যোজনা বা পরিবারে ২ জনের বেশি উপভোক্তা থাকলে কারণসহ সতর্ক করে।</li>
     </ul>
 
     <h2 class="sec-h" id="worked-examples">বাস্তব পরিস্থিতির ৩টি উদাহরণ</h2>

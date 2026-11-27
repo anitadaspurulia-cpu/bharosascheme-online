@@ -7,7 +7,7 @@ import SourceList from '@/components/SourceList.astro';
 import FAQ from '@/components/FAQ.astro';
 import BenefitCalculator from '@/components/tools/BenefitCalculator.astro';
 import EligibilityChecker from '@/components/tools/EligibilityChecker.astro';
-import { FAQS, REVIEW_DATE, scheme } from '@/data/scheme';
+import { REVIEW_DATE, scheme } from '@/data/scheme';
 import { formatDisplayDate, localizePath, toBnDigits, type Lang } from '@/i18n/ui';
 
 interface Props { lang: Lang }
@@ -73,6 +73,42 @@ const sources = [...new Set([
   ...officialPortalUrl.sourceRefs,
   ...applicationChannels.newApplicants.sourceRefs
 ])];
+const homeFaqs = bn
+  ? [
+      {
+        q: 'ভরসা প্রকল্পের ঘোষিত মাসিক ভাতা ও প্রথম কিস্তির সময়কাল কত?',
+        a: `প্রথম ১৫ মাসের (জানুয়ারি ২০২৭ – মার্চ ২০২৮) ঘোষিত হার স্নাতক/সরকারি ITI ডিপ্লোমায় ${money(benefitTiers.tiers[0].phase1MonthlyInr)} এবং অন্য যোগ্য নন-গ্র্যাজুয়েটদের ${money(benefitTiers.tiers[1].phase1MonthlyInr)}। সম্পূর্ণ হিসাবের জন্য ভাতা ও সুবিধা গাইড দেখুন।`
+      },
+      {
+        q: 'আগের বাংলার যুবসাথী আবেদন কি নতুন করে আবার জমা দিতে হবে?',
+        a: 'না — পূর্ববর্তী ডিজিটাইজড আবেদনগুলো ৩১ ডিসেম্বর ২০২৬ পর্যন্ত যাচাই করা হচ্ছে; অসম্পূর্ণ শিক্ষাগত তথ্য আপডেট রাখলেই চলবে। নতুন বা বাদ পড়া প্রার্থীরা আবেদন গাইড অনুসরণ করুন।'
+      },
+      {
+        q: 'এই ওয়েবসাইট থেকে কি সরাসরি আবেদন বা স্ট্যাটাস দেখা যায়?',
+        a: 'না — এটি একটি বেসরকারি তথ্য-পোর্টাল; সরকারি বিজ্ঞপ্তি ও পোর্টাল প্রকাশিত হলে তা সরকারি সূত্র ও আপডেট পাতায় যুক্ত করা হবে।'
+      }
+    ]
+  : [
+      {
+        q: 'What are the Phase-1 stipend tiers and start window?',
+        a: `Phase 1 (Jan 2027 – Mar 2028) announces ${money(benefitTiers.tiers[0].phase1MonthlyInr)}/month for graduates & govt ITI holders and ${money(benefitTiers.tiers[1].phase1MonthlyInr)}/month for eligible non-graduates; see full terms on our Benefits guide.`
+      },
+      {
+        q: 'Do prior Banglar Yuva Sathi applicants have to submit fresh forms?',
+        a: 'Existing digitized filings remain under verification through 31 December 2026 without a fresh application, whereas omitted or first-time applicants follow our How to Apply guide.'
+      },
+      {
+        q: 'Can applications or Aadhaar verification be submitted on BharosaScheme.online?',
+        a: 'No — BharosaScheme.online never collects applications, Aadhaar numbers, or OTPs; track genuine state portals listed in our Official Resources directory.'
+      }
+    ];
+const homeUpdates = scheme.updates.map((update) => ({
+  id: update.id,
+  date: update.date,
+  status: update.status,
+  title: update.title[lang],
+  href: p('/updates/')
+}));
 ---
 <BaseLayout
   lang={lang}
@@ -170,7 +206,7 @@ const sources = [...new Set([
       </table>
     </div>
     <p><a href={p('/dates/')}>{bn ? 'সম্পূর্ণ সময়সূচি দেখুন' : 'See the full timeline'} →</a></p>
-    <BenefitCalculator lang={lang} />
+    <BenefitCalculator lang={lang} compact={true} />
 
     <h2 class="sec-h" id="eligibility">{sections.eligibility[0]}</h2>
     <div class="rule-grid">
@@ -195,7 +231,7 @@ const sources = [...new Set([
 
     <h2 class="sec-h" id="tools">{sections.tools[0]}</h2>
     <p>{bn ? 'ঘোষিত নিয়ম অনুযায়ী ব্রাউজারেই প্রাথমিক যোগ্যতা দেখে নিন।' : 'Compare your circumstances with the announced criteria in your browser.'}</p>
-    <EligibilityChecker lang={lang} />
+    <EligibilityChecker lang={lang} compact={true} />
 
     <h2 class="sec-h" id="documents">{sections.documents[0]}</h2>
     <p>{eligibility.aadhaarBankLink.value[lang]}</p>
@@ -258,21 +294,25 @@ const sources = [...new Set([
 
     <h2 class="sec-h" id="updates">{sections.updates[0]}</h2>
     <div class="timeline">
-      {scheme.updates.map((update) => (
+      {homeUpdates.map((update) => (
         <div class="t-item">
           <div class="t-date">
             <time datetime={update.date}>{formatDisplayDate(update.date, lang)}</time>
             <StatusBadge status={update.status} lang={lang} />
           </div>
-          <div class="t-title">{update.title[lang]}</div>
-          <p>{update.summary[lang]}</p>
+          <div class="t-title">
+            <a href={`${update.href}#update-timeline`}>{update.title}</a>
+          </div>
         </div>
       ))}
     </div>
-    <p><a href={p('/updates/')}>{bn ? 'সব আপডেট দেখুন' : 'See all updates'} →</a></p>
+    <p><a href={p('/updates/')}>{bn ? 'সব আপডেট ও বিস্তারিত বিবরণ দেখুন' : 'See all dated updates and full details'} →</a></p>
 
     <SourceList lang={lang} heading={sections.sources[0]} ids={sources} />
-    <section id="faq"><FAQ items={FAQS[lang]} lang={lang} title={sections.faq[0]} /></section>
+    <section id="faq">
+      <FAQ items={homeFaqs} lang={lang} title={sections.faq[0]} />
+      <p><a href={p('/faq/')}>{bn ? 'সকল ১২টি প্রশ্নোত্তর ও প্রকল্পের পার্থক্য পড়ুন' : 'Read all 12 verified FAQs & scheme comparisons'} →</a></p>
+    </section>
     <Notice lang={lang} label={bn ? 'অ-সরকারি তথ্য ডিসক্লেইমার' : 'Non-Government Notice'}>
       <p>
         {bn

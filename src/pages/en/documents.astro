@@ -4,7 +4,6 @@ import GuideShell from '@/components/GuideShell.astro';
 import Notice from '@/components/Notice.astro';
 import FAQ, { type FAQItem } from '@/components/FAQ.astro';
 import SourceList from '@/components/SourceList.astro';
-import DocumentChecklist from '@/components/tools/DocumentChecklist.astro';
 import { REVIEW_DATE, scheme } from '@/data/scheme';
 
 const lang = 'en' as const;
@@ -119,8 +118,14 @@ const docFaqs: FAQItem[] = [
       </table>
     </div>
 
-    <div id="checklist-box">
-      <DocumentChecklist lang={lang} />
+    <div id="checklist-box" class="content-card">
+      <h3>Printable Document Preparation Checklist</h3>
+      <p>
+        Tick off completed identity, education, and bank-seeding items directly inside your browser and print a clean PDF copy without uploading files or IDs.
+      </p>
+      <p style="margin-bottom:0;">
+        <a class="btn-link" href="/en/document-checklist/">Open Printable Checklist →</a>
+      </p>
     </div>
 
     <section id="doc-faq">

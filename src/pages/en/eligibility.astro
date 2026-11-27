@@ -5,7 +5,6 @@ import Notice from '@/components/Notice.astro';
 import StatusBadge from '@/components/StatusBadge.astro';
 import FAQ, { type FAQItem } from '@/components/FAQ.astro';
 import SourceList from '@/components/SourceList.astro';
-import EligibilityChecker from '@/components/tools/EligibilityChecker.astro';
 import { REVIEW_DATE, scheme, type VerificationStatus } from '@/data/scheme';
 
 const lang = 'en' as const;
@@ -154,8 +153,14 @@ const eligFaqs: FAQItem[] = [
       <a href="/en/how-to-apply/">How to Apply</a>.
     </p>
 
-    <div id="checker-box">
-      <EligibilityChecker lang={lang} />
+    <div id="checker-box" class="content-card">
+      <h3>Run Your 6-Rule Eligibility Self-Check</h3>
+      <p>
+        Check how residency, the 21–45 age band, education tier, 2-per-family cap, and Annapurna exclusions apply to your situation without entering any Aadhaar or OTP.
+      </p>
+      <p style="margin-bottom:0;">
+        <a class="btn-link" href="/en/eligibility-checker/">Open Eligibility Checker →</a>
+      </p>
     </div>
 
     <section id="elig-faq">

@@ -3,6 +3,7 @@
 **Updated:** 2026-11-27
 
 ## Completed
+- **On-site content deduplication:** Removed repeated 12-FAQ and full-update clones from `HomeGuide.astro`, moved single-purpose interactive widgets strictly onto homepage (`compact`) and dedicated tool routes (`/eligibility-checker/`, `/benefit-calculator/`, `/document-checklist/`), replaced duplicate tool embeds on pillar guides (`/eligibility/`, `/benefits/`, `/documents/`) with launch cards, and differentiated dedicated tool and `/updates/` pages.
 - **Deindex default `.pages.dev` subdomain:** Added `https://bharosascheme-online.pages.dev/*` → `X-Robots-Tag: noindex` in `public/_headers` and enforced it in `validate-seo.mjs` so only `https://bharosascheme.online/` remains indexable.
 - **English navigation and eligibility UI polish:** Standardized header/footer navigation labels in English on both locales, removed the footer Sitemap link, and compacted eligibility status pills/emphasis so the Bengali table remains readable (`Header.astro`, `Footer.astro`, `eligibility.astro`, `en/eligibility.astro`).
 - **Standalone Error Pages & XML Verification:** Replaced `404.astro`/`500.astro` with zero-dependency static `public/404.html` and `public/500.html` (no `/_astro/` assets or runtime), and expanded `validate-seo.mjs` checks across `sitemap-index.xml`, `sitemap.xml`, `sitemap-0.xml`, and error pages.

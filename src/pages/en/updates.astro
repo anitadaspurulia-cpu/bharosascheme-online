@@ -4,7 +4,7 @@ import GuideShell from '@/components/GuideShell.astro';
 import Notice from '@/components/Notice.astro';
 import StatusBadge from '@/components/StatusBadge.astro';
 import SourceList from '@/components/SourceList.astro';
-import { REVIEW_DATE, scheme } from '@/data/scheme';
+import { REVIEW_DATE, SOURCE_REGISTER, scheme } from '@/data/scheme';
 import { formatDisplayDate } from '@/i18n/ui';
 
 const lang = 'en' as const;
@@ -83,6 +83,31 @@ const jumps = [
       <li>Whether a ratified family income ceiling or BDO income certificate applies.</li>
       <li>List of state recruitment examinations eligible for the announced fee waiver.</li>
     </ul>
+
+    <h2 class="sec-h">Official Portal Verification Log</h2>
+    <div class="table-scroll" tabindex="0">
+      <table class="info">
+        <thead>
+          <tr>
+            <th scope="col">Government Domain</th>
+            <th scope="col">Verified On</th>
+            <th scope="col">Observed Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {(['wb_portal', 'wb_youth_sports_portal', 'wb_yubasathi_portal', 'wb_cmo_portal', 'wb_employment_bank'] as const).map((id) => {
+            const src = SOURCE_REGISTER[id];
+            return (
+              <tr>
+                <th scope="row"><a href={src.url} rel="noopener noreferrer external" target="_blank">{src.title.en}</a></th>
+                <td>{formatDisplayDate(src.verifiedOn, lang)}</td>
+                <td>{src.notes?.en ?? 'Checked official state portal.'}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
 
     <SourceList lang={lang} ids={allSourceIds} />
   </GuideShell>

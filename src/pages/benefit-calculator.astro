@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import GuideShell from '@/components/GuideShell.astro';
-import Notice from '@/components/Notice.astro';
 import StatusBadge from '@/components/StatusBadge.astro';
 import SourceList from '@/components/SourceList.astro';
 import BenefitCalculator from '@/components/tools/BenefitCalculator.astro';
@@ -39,9 +38,8 @@ const kpis = [
 
 const jumps = [
   { href: '#calculator-tool', label: 'ভাতা ক্যালকুলেটর' },
-  { href: '#payout-table', label: 'মাসিক ও ১৫ মাসের চার্ট' },
-  { href: '#dbt-schedule', label: 'DBT সময়সূচি ও নিয়ম' },
-  { href: '#stop-triggers', label: 'ভাতা বন্ধের শর্ত' }
+  { href: '#sample-calculations', label: '৩টি হিসাবের উদাহরণ' },
+  { href: '#controls-guide', label: 'টুল ব্যবহারের নিয়ম' }
 ];
 ---
 <BaseLayout
@@ -71,59 +69,42 @@ const jumps = [
       <BenefitCalculator lang={lang} />
     </div>
 
-    <h2 class="sec-h" id="payout-table">এক নজরে শ্রেণি অনুযায়ী সম্ভাব্য মোট ভাতা</h2>
+    <h2 class="sec-h" id="sample-calculations">ক্যালকুলেটরে ৩টি বাস্তব হিসাবের উদাহরণ</h2>
     <div class="table-scroll" tabindex="0">
       <table class="info">
         <thead>
           <tr>
-            <th>শিক্ষাগত শ্রেণি</th>
-            <th>মাসিক (প্রথম পর্যায় <StatusBadge status="announced" lang={lang} />)</th>
-            <th>৬ মাসে</th>
-            <th>১৫ মাসে (জানু ২০২৭ – মার্চ ২০২৮)</th>
-            <th>প্রস্তাবিত ২০২৮–২৯ <StatusBadge status="proposed" lang={lang} /></th>
+            <th scope="col">পরিস্থিতি</th>
+            <th scope="col">টুলের ইনপুট</th>
+            <th scope="col">সম্ভাব্য মোট প্রাপ্য</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <th scope="row">স্নাতক ও সরকারি ভোকেশনাল / ITI</th>
-            <td>₹২,০০০</td>
-            <td>₹১২,০০০</td>
-            <td>₹৩০,০০০</td>
-            <td>₹৩,০০০/মাস (প্রস্তাবিত)</td>
+            <th scope="row">পূর্ণ ১৫ মাস (স্নাতক/ITI বনাম নন-গ্র্যাজুয়েট)</th>
+            <td>শ্রেণি নির্বাচন + ১৫ মাস (<StatusBadge status="announced" lang={lang} />)</td>
+            <td>₹৩০,০০০ বনাম ₹২২,৫০০ (প্রথম পর্যায়ে ₹৭,৫০০ পার্থক্য)</td>
           </tr>
           <tr>
-            <th scope="row">অন্যান্য যোগ্য নন-গ্র্যাজুয়েট (অন্তত মাধ্যমিক)</th>
-            <td>₹১,৫০০</td>
-            <td>₹৯,০০০</td>
-            <td>₹২২,৫০০</td>
-            <td>₹২,০০০/মাস (প্রস্তাবিত)</td>
+            <th scope="row">৭ মাস পর চাকরি বা ৪৫ বছর পূর্ণ হলে</th>
+            <td>মাসের ঘরে ৭ লিখুন</td>
+            <td>₹১৪,০০০ (স্নাতক/ITI) বা ₹১০,৫০০ (অন্যান্য) — পরবর্তী মাসে ভাতা বন্ধ হয়</td>
+          </tr>
+          <tr>
+            <th scope="row">২০২৮–২৯ প্রস্তাবিত চেকবক্স চালু করলে</th>
+            <td>১৫ মাস + প্রস্তাবিত টিক (<StatusBadge status="proposed" lang={lang} />)</td>
+            <td>প্রথম পর্যায় ও প্রস্তাবিত হার আলাদা লাইনে প্রদর্শিত হয় যাতে বিভ্রান্তি না থাকে</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <h2 class="sec-h" id="dbt-schedule">ক্যালকুলেটরের নিয়ম ও DBT সময়সূচি</h2>
-    <p>
-      ২৩ নভেম্বর ২০২৬-এর মন্ত্রিসভার সিদ্ধান্তে ভরসা প্রকল্পকে দুটি আর্থিক পর্যায়ে ভাগ করা হয়েছে।
-      প্রথম পর্যায় চলবে মোট ১৫ মাস (২০২৭ সালের ১২ মাস ও ২০২৮ সালের প্রথম ৩ মাস), যেখানে
-      উপভোক্তার আধার-সংযুক্ত ব্যাঙ্ক অ্যাকাউন্টে সরাসরি DBT-এর মাধ্যমে প্রতি মাসের দ্বিতীয় সপ্তাহে
-      টাকা পাঠানোর পরিকল্পনা ঘোষিত হয়েছে (<StatusBadge status="announced" lang={lang} />)।
-    </p>
-    <p>
-      প্রস্তাবিত ২০২৮–২৯ অর্থবর্ষের বর্ধিত হার (₹৩,০০০ ও ₹২,০০০) ক্যালকুলেটরে আলাদা টগল বক্সের
-      মাধ্যমে ‘প্রস্তাবিত’ হিসেবে দেখানো হয়েছে, যাতে বর্তমান ঘোষিত প্রাপ্য ও ভবিষ্যৎ প্রতিশ্রুতির
-      মধ্যে কোনো বিভ্রান্তি তৈরি না হয়।
-    </p>
-
-    <h2 class="sec-h" id="stop-triggers">ভাতা মাঝপথে বন্ধ হতে পারে কখন?</h2>
-    <Notice variant="announced" lang={lang}>
-      <p>
-        ১৫ দিনের নিয়মিত পর্যালোচনায় নিম্নলিখিত কারণে ১৫ মাস পূর্ণ হওয়ার আগেই মাসিক ভাতা বন্ধ
-        হতে পারে: (১) সরকারি বা নিয়মিত কর্মসংস্থান লাভ, (২) ৪৫ বছর বয়স অতিক্রম করা,
-        (৩) অন্নপূর্ণা যোজনা বা অন্য কোনো নিষিদ্ধ সমান্তরাল প্রকল্পের সুবিধা গ্রহণ, অথবা
-        (৪) আধার-সংযুক্ত ব্যাঙ্ক অ্যাকাউন্ট নিষ্ক্রিয় থাকা।
-      </p>
-    </Notice>
+    <h2 class="sec-h" id="controls-guide">টুলের প্রতিটি অংশ কীভাবে কাজ করে</h2>
+    <ul>
+      <li><strong>শিক্ষাগত শ্রেণি রেডিও বাটন:</strong> মাধ্যমিক/উচ্চমাধ্যমিক স্তরে ₹১,৫০০ এবং স্নাতক বা সরকারি ভোকেশনাল/ITI ডিপ্লোমায় ₹২,০০০ হার স্বয়ংক্রিয়ভাবে বেছে নেয়।</li>
+      <li><strong>মাসের সংখ্যা (১–১৫):</strong> জানুয়ারি ২০২৭ থেকে মার্চ ২০২৮ পর্যন্ত মোট ১৫ কিস্তির মধ্যে আংশিক মাসের হিসাব দেখতে পারবেন।</li>
+      <li><strong>প্রস্তাবিত ২০২৮–২৯ চেকবক্স:</strong> ভবিষ্যৎ বাজেট প্রতিশ্রুতির (₹৩,০০০ ও ₹২,০০০) সম্ভাব্য অঙ্ক আলাদা রাখে, কারণ এর সরকারি বিজ্ঞপ্তি এখনো জারি হয়নি।</li>
+    </ul>
 
     <div class="content-card">
       <h3>আরও দেখুন</h3>
