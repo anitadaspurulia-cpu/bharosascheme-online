@@ -3,6 +3,7 @@
 **Updated:** 2026-11-27
 
 ## Completed
+- **Homepage Google Tag activation & clean tool separation:** Replaced inline tool forms on `HomeGuide.astro` with dedicated launch cards linking to `/eligibility-checker/`, `/benefit-calculator/`, and `/document-checklist/`, and moved `GTM-T3P77456` to the top of `<head>` across `/` and guide pages while keeping tool and `/contact/` routes untracked.
 - **Google Analytics tag integration:** Configured `GTM-T3P77456` on non-tool, non-contact informational and policy pages (`BaseLayout.astro`, `site.ts`), disclosed analytics scope in `PrivacyPage.astro`, and updated `Content-Security-Policy-Report-Only` in `public/_headers`.
 - **On-site content deduplication:** Removed repeated 12-FAQ and full-update clones from `HomeGuide.astro`, moved single-purpose interactive widgets strictly onto homepage (`compact`) and dedicated tool routes (`/eligibility-checker/`, `/benefit-calculator/`, `/document-checklist/`), replaced duplicate tool embeds on pillar guides (`/eligibility/`, `/benefits/`, `/documents/`) with launch cards, and differentiated dedicated tool and `/updates/` pages.
 - **Deindex default `.pages.dev` subdomain:** Added `https://bharosascheme-online.pages.dev/*` → `X-Robots-Tag: noindex` in `public/_headers` and enforced it in `validate-seo.mjs` so only `https://bharosascheme.online/` remains indexable.

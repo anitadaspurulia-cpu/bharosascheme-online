@@ -1,5 +1,10 @@
 # CHANGELOG.md
 
+## [0.6.15] - 2026-11-27
+
+- Replaced inline calculator and eligibility forms on `HomeGuide.astro` (`/` and `/en/`) with launch cards pointing to the dedicated tool routes, keeping interactive tools strictly untracked on `/eligibility-checker/`, `/benefit-calculator/`, and `/document-checklist/`.
+- Moved `GTM-T3P77456` directly below `<meta charset="utf-8" />` at the top of `<head>` and enabled it on `/` and `/en/` (`BaseLayout.astro`) so Google Tag verification detects the root domain while dedicated tool and contact pages remain untracked.
+
 ## [0.6.14] - 2026-11-27
 
 - Added owner-supplied Google Tag (`GTM-T3P77456`, configurable via `PUBLIC_GTM_ID`) on non-tool, non-contact indexable pages (`BaseLayout.astro`), keeping interactive tool pages (`/`, `/benefit-calculator/`, `/document-checklist/`, `/eligibility-checker/`) and `/contact/` excluded from tracking.

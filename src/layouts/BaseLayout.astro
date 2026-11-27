@@ -28,7 +28,6 @@ const {
 } = Astro.props;
 
 const pagesWithTools = [
-  '/',
   '/benefit-calculator/',
   '/document-checklist/',
   '/eligibility-checker/'
@@ -39,6 +38,17 @@ const analyticsExcludedPaths = [...pagesWithTools, '/contact/'];
 <html lang={htmlLang[lang]}>
 <head>
   <meta charset="utf-8" />
+  {SITE.googleTagId && !analyticsExcludedPaths.includes(bnPath) && !noindex && (
+    <>
+      <script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${SITE.googleTagId}`}></script>
+      <script is:inline>
+        window.dataLayer = window.dataLayer || [];
+        // eslint-disable-next-line prefer-rest-params
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+      </script>
+    </>
+  )}
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0b1c33" />
   <link rel="preload" as="font" type="font/woff2" href={lang === 'bn' ? bnBodyFont : enBodyFont} crossorigin="anonymous" />
@@ -69,18 +79,6 @@ const analyticsExcludedPaths = [...pagesWithTools, '/contact/'];
     publishedDate={publishedDate}
     jsonLd={jsonLd}
   />
-
-  {SITE.googleTagId && !analyticsExcludedPaths.includes(bnPath) && !noindex && (
-    <>
-      <script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${SITE.googleTagId}`}></script>
-      <script is:inline>
-        window.dataLayer = window.dataLayer || [];
-        // eslint-disable-next-line prefer-rest-params
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-      </script>
-    </>
-  )}
 
   {SITE.plausibleDomain && !analyticsExcludedPaths.includes(bnPath) && (
     <script

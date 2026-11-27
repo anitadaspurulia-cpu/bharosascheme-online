@@ -5,8 +5,6 @@ import Notice from '@/components/Notice.astro';
 import StatusBadge from '@/components/StatusBadge.astro';
 import SourceList from '@/components/SourceList.astro';
 import FAQ from '@/components/FAQ.astro';
-import BenefitCalculator from '@/components/tools/BenefitCalculator.astro';
-import EligibilityChecker from '@/components/tools/EligibilityChecker.astro';
 import { REVIEW_DATE, scheme } from '@/data/scheme';
 import { formatDisplayDate, localizePath, toBnDigits, type Lang } from '@/i18n/ui';
 
@@ -206,7 +204,19 @@ const homeUpdates = scheme.updates.map((update) => ({
       </table>
     </div>
     <p><a href={p('/dates/')}>{bn ? 'সম্পূর্ণ সময়সূচি দেখুন' : 'See the full timeline'} →</a></p>
-    <BenefitCalculator lang={lang} compact={true} />
+    <div class="content-card">
+      <h3>{bn ? '১৫ মাসের ভাতা ক্যালকুলেটর' : '15-Month Benefit Calculator'}</h3>
+      <p>
+        {bn
+          ? 'স্নাতক/সরকারি ITI (₹২,০০০/মাস) ও নন-গ্র্যাজুয়েট (₹১,৫০০/মাস) শ্রেণি অনুযায়ী ১ থেকে ১৫ মাসের মোট হিসাব এবং প্রস্তাবিত ২০২৮–২৯ হার আলাদাভাবে দেখুন।'
+          : 'Estimate 1 to 15 months across Graduate/Govt ITI (Rs 2,000/mo) and Non-Graduate (Rs 1,500/mo) tiers separately from proposed FY 2028–29 rates.'}
+      </p>
+      <p style="margin-bottom:0;">
+        <a class="btn-link" href={p('/benefit-calculator/')}>
+          {bn ? 'ভাতা ক্যালকুলেটর খুলুন →' : 'Open Benefit Calculator →'}
+        </a>
+      </p>
+    </div>
 
     <h2 class="sec-h" id="eligibility">{sections.eligibility[0]}</h2>
     <div class="rule-grid">
@@ -230,8 +240,20 @@ const homeUpdates = scheme.updates.map((update) => ({
     <p><a href={p('/eligibility/')}>{bn ? 'যোগ্যতার বিস্তারিত নিয়ম' : 'Read the full eligibility guide'} →</a></p>
 
     <h2 class="sec-h" id="tools">{sections.tools[0]}</h2>
-    <p>{bn ? 'ঘোষিত নিয়ম অনুযায়ী ব্রাউজারেই প্রাথমিক যোগ্যতা দেখে নিন।' : 'Compare your circumstances with the announced criteria in your browser.'}</p>
-    <EligibilityChecker lang={lang} compact={true} />
+    <p>{bn ? 'ঘোষিত নিয়ম অনুযায়ী আমাদের স্বাধীন ব্রাউজার টুলগুলো ব্যবহার করুন — কোনো তথ্য সার্ভারে পাঠানো হয় না।' : 'Use our private browser-only utilities — no personal data leaves your device.'}</p>
+    <div class="content-card">
+      <h3>{bn ? 'যোগ্যতা যাচাই, ভাতা হিসাব ও নথি চেকলিস্ট' : 'Eligibility Checker, Calculator & Checklist'}</h3>
+      <p>
+        {bn
+          ? 'বয়স, স্থায়ী বাসস্থান, শিক্ষাগত স্তর, পারিবারিক সীমা (২ জন) ও অন্নপূর্ণা যোজনা বর্জন মিলিয়ে নিজের প্রাথমিক যোগ্যতা যাচাই করুন অথবা প্রিন্টযোগ্য নথির তালিকা খুলুন।'
+          : 'Evaluate age, residency, education tier, 2-per-family cap, and Annapurna exclusions locally or prepare a printable document checklist.'}
+      </p>
+      <p style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:0;">
+        <a class="btn-link" href={p('/eligibility-checker/')}>{bn ? 'যোগ্যতা যাচাই টুল খুলুন →' : 'Open Eligibility Checker →'}</a>
+        <a class="btn-link btn-link--secondary" href={p('/benefit-calculator/')}>{bn ? 'ভাতা ক্যালকুলেটর' : 'Benefit Calculator'}</a>
+        <a class="btn-link btn-link--secondary" href={p('/document-checklist/')}>{bn ? 'নথি চেকলিস্ট' : 'Document Checklist'}</a>
+      </p>
+    </div>
 
     <h2 class="sec-h" id="documents">{sections.documents[0]}</h2>
     <p>{eligibility.aadhaarBankLink.value[lang]}</p>
