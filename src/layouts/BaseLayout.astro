@@ -33,6 +33,7 @@ const pagesWithTools = [
   '/document-checklist/',
   '/eligibility-checker/'
 ];
+const analyticsExcludedPaths = [...pagesWithTools, '/contact/'];
 ---
 <!doctype html>
 <html lang={htmlLang[lang]}>
@@ -69,7 +70,19 @@ const pagesWithTools = [
     jsonLd={jsonLd}
   />
 
-  {SITE.plausibleDomain && !pagesWithTools.includes(bnPath) && (
+  {SITE.googleTagId && !analyticsExcludedPaths.includes(bnPath) && !noindex && (
+    <>
+      <script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${SITE.googleTagId}`}></script>
+      <script is:inline>
+        window.dataLayer = window.dataLayer || [];
+        // eslint-disable-next-line prefer-rest-params
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+      </script>
+    </>
+  )}
+
+  {SITE.plausibleDomain && !analyticsExcludedPaths.includes(bnPath) && (
     <script
       defer
       data-domain={SITE.plausibleDomain}

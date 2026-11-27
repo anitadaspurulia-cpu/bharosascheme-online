@@ -31,6 +31,7 @@ export const SITE = {
   defaultOgImage: { bn: '/og/bengali.png', en: '/og/default.png' },
   contactEndpoint: import.meta.env.PUBLIC_CONTACT_ENDPOINT?.trim() ?? '',
   plausibleDomain: import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN?.trim() ?? '',
+  googleTagId: import.meta.env.PUBLIC_GTM_ID?.trim() || 'GTM-T3P77456',
   adsense: {
     enabled: adsenseEnabled,
     client: adsenseClient,

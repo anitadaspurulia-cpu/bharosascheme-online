@@ -1,5 +1,10 @@
 # CHANGELOG.md
 
+## [0.6.14] - 2026-11-27
+
+- Added owner-supplied Google Tag (`GTM-T3P77456`, configurable via `PUBLIC_GTM_ID`) on non-tool, non-contact indexable pages (`BaseLayout.astro`), keeping interactive tool pages (`/`, `/benefit-calculator/`, `/document-checklist/`, `/eligibility-checker/`) and `/contact/` excluded from tracking.
+- Updated `PrivacyPage.astro` and `public/_headers` `Content-Security-Policy-Report-Only` directives to reflect Google Tag / Google Analytics measurement accurately.
+
 ## [0.6.13] - 2026-11-27
 
 - Reduced on-site content duplication across bilingual homepage, guide, and interactive tool pages:

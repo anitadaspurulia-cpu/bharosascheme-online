@@ -53,6 +53,13 @@ const description = bn
         <a href="https://plausible.io/privacy">{bn ? 'Plausible-এর গোপনীয়তা নীতি' : 'Plausible privacy policy'}</a>
       </p>
     )}
+    {SITE.googleTagId && (
+      <p>{bn
+        ? 'ইন্টারেক্টিভ টুল ও যোগাযোগ ফর্ম ছাড়া অন্যান্য তথ্যপৃষ্ঠায় পাঠকের সম্মিলিত ভিজিট মাপতে Google Tag / Google Analytics ব্যবহৃত হয়। টুল ও ফর্মের কোনো ব্যক্তিগত তথ্য এখানে পাঠানো হয় না।'
+        : 'Google Tag / Google Analytics runs only on non-tool informational and policy pages (excluding interactive tools and the contact form) to measure aggregate traffic; no tool inputs or form data are collected.'}{' '}
+        <a href="https://policies.google.com/technologies/partner-sites">{bn ? 'Google কীভাবে তথ্য ব্যবহার করে' : 'How Google uses data'}</a>
+      </p>
+    )}
 
     <h2 id="advertising">{bn ? 'বিজ্ঞাপন ও কুকি' : 'Advertising and cookies'}</h2>
     <p>{SITE.adsense.enabled

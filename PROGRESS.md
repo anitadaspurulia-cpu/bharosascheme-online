@@ -3,6 +3,7 @@
 **Updated:** 2026-11-27
 
 ## Completed
+- **Google Analytics tag integration:** Configured `GTM-T3P77456` on non-tool, non-contact informational and policy pages (`BaseLayout.astro`, `site.ts`), disclosed analytics scope in `PrivacyPage.astro`, and updated `Content-Security-Policy-Report-Only` in `public/_headers`.
 - **On-site content deduplication:** Removed repeated 12-FAQ and full-update clones from `HomeGuide.astro`, moved single-purpose interactive widgets strictly onto homepage (`compact`) and dedicated tool routes (`/eligibility-checker/`, `/benefit-calculator/`, `/document-checklist/`), replaced duplicate tool embeds on pillar guides (`/eligibility/`, `/benefits/`, `/documents/`) with launch cards, and differentiated dedicated tool and `/updates/` pages.
 - **Deindex default `.pages.dev` subdomain:** Added `https://bharosascheme-online.pages.dev/*` → `X-Robots-Tag: noindex` in `public/_headers` and enforced it in `validate-seo.mjs` so only `https://bharosascheme.online/` remains indexable.
 - **English navigation and eligibility UI polish:** Standardized header/footer navigation labels in English on both locales, removed the footer Sitemap link, and compacted eligibility status pills/emphasis so the Bengali table remains readable (`Header.astro`, `Footer.astro`, `eligibility.astro`, `en/eligibility.astro`).
