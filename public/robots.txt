@@ -1,0 +1,15 @@
+# BharosaScheme.online
+
+User-agent: *
+Allow: /
+Disallow: /404/
+Disallow: /500/
+Disallow: /draft/
+
+# Explicitly allow rendering assets
+Allow: /_astro/
+Allow: /brand/
+Allow: /og/
+Allow: /favicon.svg
+
+Sitemap: https://bharosascheme.online/sitemap-index.xml

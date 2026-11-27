@@ -1,0 +1,132 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GuideShell from '@/components/GuideShell.astro';
+import Notice from '@/components/Notice.astro';
+import FAQ, { type FAQItem } from '@/components/FAQ.astro';
+import SourceList from '@/components/SourceList.astro';
+import DocumentChecklist from '@/components/tools/DocumentChecklist.astro';
+import { REVIEW_DATE, scheme } from '@/data/scheme';
+
+const lang = 'en' as const;
+const title = 'Bharosa Scheme Documents and Preparation Checklist';
+const headline = 'Bharosa Scheme documents and checklist';
+const description =
+  'See which documents have been mentioned for Bharosa verification and what West Bengal applicants can prepare while awaiting detailed official instructions.';
+const keywords = [
+  'bharosa scheme in west bengal'
+];
+
+const kpis = [
+  { label: 'Briefing-Cited Docs', value: 'Age/Education + Bank/Aadhaar' },
+  { label: 'DBT Requirement', value: 'NPCI Aadhaar Seeded Account' },
+  { label: 'Checklist Privacy', value: 'Browser-Local & Printable' }
+];
+
+const jumps = [
+  { href: '#doc-list', label: 'Documents List' },
+  { href: '#mismatch-fix', label: 'Prevent DBT Rejections' },
+  { href: '#checklist-box', label: 'Printable Checklist' },
+  { href: '#doc-faq', label: 'Documents FAQ' }
+];
+
+const docFaqs: FAQItem[] = [
+  {
+    q: 'My bank account already has Aadhaar KYC — do I still need NPCI DBT mapping checked?',
+    a: 'Yes. Basic KYC does not guarantee NPCI Aadhaar Mapper seeding. If you hold multiple accounts, DBT transfers route strictly to whichever account is mapped last on NPCI; an old inactive mapped account causes bounced payouts.'
+  },
+  {
+    q: 'What if my Aadhaar spelling or DOB differs slightly from my Madhyamik Admit Card?',
+    a: 'Verification relies on age (21–45), educational tier, and Aadhaar-linked bank records. Fix minor spelling or date-of-birth mismatches ahead of the formal GO rollout so scrutiny checks do not stall.'
+  },
+  {
+    q: 'Should I rush to get a BDO income certificate right now?',
+    a: 'Primary 23 November 2026 Cabinet briefings did not confirm an income limit or mandatory income certificate yet. Keep standard residence/ID papers ready and watch the formal Youth Welfare GO before applying for new certificates.'
+  }
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  headline={headline}
+  description={description}
+  keywords={keywords}
+  bnPath="/documents/"
+  hasEnglish={true}
+  type="article"
+  publishedDate={REVIEW_DATE}
+  lastUpdated={REVIEW_DATE}
+>
+  <GuideShell
+    lang={lang}
+    heading="Bharosa Scheme documents and checklist"
+    lede="Review announced document requirements, optional preparation and how to check the bank link for DBT."
+    breadcrumbs={[{ href: '/en/', label: 'Home' }, { href: '/en/documents/', label: 'Documents' }]}
+    kpis={kpis}
+    jumps={jumps}
+  >
+    <Notice variant="announced" lang={lang}>
+      <p>
+        Cabinet briefings highlighted Aadhaar-linked bank accounts plus age and qualification
+        records; exact file formats for upload or camp verification await the formal departmental GO.
+      </p>
+    </Notice>
+
+    <h2 class="sec-h" id="doc-list">Announced &amp; Preparatory Document Set</h2>
+    <ul>
+      {scheme.requiredDocuments.official.map((d) => (
+        <li><strong>Cabinet-Referenced:</strong> {d.en}</li>
+      ))}
+    </ul>
+    <p>Organize these supporting documents ahead of verification or Apnar Sarkar Apnar Pashe intake:</p>
+    <ul>
+      {scheme.requiredDocuments.preparatory.map((d) => (
+        <li>{d.en}</li>
+      ))}
+    </ul>
+
+    <h2 class="sec-h" id="mismatch-fix">4 Reasons Applications Stall or DBT Transfers Bounce</h2>
+    <div class="table-scroll" tabindex="0">
+      <table class="info">
+        <thead>
+          <tr>
+            <th scope="col">Common Issue</th>
+            <th scope="col">Consequence</th>
+            <th scope="col">Fix Before Rollout</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Missing graduation / ITI record</th>
+            <td>Mapped to Rs 1,500 instead of Rs 2,000 (or dropped if below Madhyamik).</td>
+            <td>Keep mark sheets ready for the 31 Dec verification window (<a href="/en/how-to-apply/">steps</a>).</td>
+          </tr>
+          <tr>
+            <th scope="row">No NPCI DBT Mapper link on account</th>
+            <td>Monthly 2nd-week DBT payment fails despite approval.</td>
+            <td>Confirm NPCI Aadhaar DBT seeding (<a href="/en/dbt-link/">DBT Link Guide →</a>).</td>
+          </tr>
+          <tr>
+            <th scope="row">Aadhaar vs Madhyamik Admit mismatch</th>
+            <td>Automated age/identity verification flags hold status.</td>
+            <td>Align spelling and DOB across Aadhaar, bank passbook, and Admit Card.</td>
+          </tr>
+          <tr>
+            <th scope="row">Dormant / frozen zero-balance account</th>
+            <td>Credits bounce back to treasury.</td>
+            <td>Keep KYC active with a small routine transaction.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="checklist-box">
+      <DocumentChecklist lang={lang} />
+    </div>
+
+    <section id="doc-faq">
+      <FAQ items={docFaqs} lang={lang} title="Documents & Bank Seeding FAQ" />
+    </section>
+
+    <SourceList lang={lang} ids={['eisamay_2026_11_23', 'etv_bharat_2026_11_23', 'indian_express_2026_11_23']} />
+  </GuideShell>
+</BaseLayout>

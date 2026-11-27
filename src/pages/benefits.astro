@@ -1,0 +1,166 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GuideShell from '@/components/GuideShell.astro';
+import Notice from '@/components/Notice.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import FAQ, { type FAQItem } from '@/components/FAQ.astro';
+import SourceList from '@/components/SourceList.astro';
+import BenefitCalculator from '@/components/tools/BenefitCalculator.astro';
+import { REVIEW_DATE, scheme } from '@/data/scheme';
+
+const lang = 'bn' as const;
+const title = 'ভরসা প্রকল্পের মাসিক ভাতা ও পরবর্তী পর্যায়';
+const headline = 'ভরসা প্রকল্পের ভাতা ও ভাতা পাঠানোর সময়';
+const description =
+  'পশ্চিমবঙ্গের ভরসা প্রকল্পের ঘোষিত মাসিক ভাতা, শিক্ষাগত যোগ্যতা অনুযায়ী হারের পার্থক্য, DBT ও পরবর্তী পর্যায়ের প্রস্তাব দেখুন।';
+const keywords = [
+  'bharosa scheme in west bengal',
+  'ভরসা প্রকল্পে কত টাকা দেয়'
+];
+
+const { benefitTiers, phase1DurationMonths } = scheme;
+const money = (amount: number) => `₹${amount.toLocaleString('bn-IN')}`;
+const kpis = benefitTiers.tiers.map((tier) => ({
+  label: tier.label[lang],
+  value: `${money(tier.phase1MonthlyInr)} / মাস`
+}));
+
+const jumps = [
+  { href: '#why-two-phases', label: 'কেন দুটি পর্যায়' },
+  { href: '#tier-table', label: 'মাসিক ও ১৫ মাসের চার্ট' },
+  { href: '#fee-waiver', label: 'পরীক্ষার ফি মকুব ও DBT' },
+  { href: '#calculator-box', label: 'ভাতা ক্যালকুলেটর' },
+  { href: '#benefit-faq', label: 'ভাতা সংক্রান্ত প্রশ্ন' }
+];
+
+const toc = [
+  { id: 'why-two-phases', label: 'কেন ₹৩,০০০-এর বদলে প্রথম ১৫ মাস ₹২,০০০ ও ₹১,৫০০?' },
+  { id: 'tier-table', label: 'শ্রেণি অনুযায়ী মাসিক ও মোট ভাতার তুলনা' },
+  { id: 'fee-waiver', label: 'প্রতি মাসের দ্বিতীয় সপ্তাহে DBT ও চাকরির পরীক্ষার ফি মকুব' },
+  { id: 'calculator-box', label: 'নিজের ভাতার হিসাব করুন (ক্যালকুলেটর)' },
+  { id: 'benefit-faq', label: 'ভাতা সংক্রান্ত সাধারণ প্রশ্ন' }
+];
+
+const benefitFaqs: FAQItem[] = [
+  {
+    q: 'অনেকে বলছে মাসে ₹৩,০০০ টাকা পাওয়া যাবে—তাহলে ₹২,০০০ কেন দিচ্ছে?',
+    a: 'নির্বাচনী ইস্তাহার ও বাজেট ঘোষণায় ₹৩,০০০ / ₹২,০০০-এর প্রতিশ্রুতি ছিল। কিন্তু ২৩ নভেম্বর ২০২৬-এ মুখ্যমন্ত্রী জানান, রাজ্যের বর্তমান আর্থিক দায়বদ্ধতা ও ডিএ পরিশোধের কারণে প্রথম ১৫ মাস (জানুয়ারি ২০২৭ – মার্চ ২০২৮) ₹২,০০০ এবং ₹১,৫০০ হারে ভাতা দেওয়া হবে; ২০২৮–২৯ অর্থবর্ষ থেকে পূর্ণাঙ্গ ₹৩,০০০ ও ₹২,০০০ করার প্রস্তাব রয়েছে।'
+  },
+  {
+    q: 'প্রথম কিস্তির টাকা কি জানুয়ারি ২০২৭-এ নাকি ফেব্রুয়ারি ২০২৭-এ ঢুকবে?',
+    a: 'প্রাথমিক ঘোষণায় জানুয়ারি ২০২৭ থেকে ১৫ মাসের প্রথম পর্যায় শুরু এবং প্রতি মাসের দ্বিতীয় সপ্তাহে DBT-র কথা বলা হয়েছে। কিছু সংবাদ প্রতিবেদনে আনুষ্ঠানিক প্রথম কিস্তি ছাড়ের প্রক্রিয়া হিসেবে ফেব্রুয়ারির উল্লেখও রয়েছে—সঠিক প্রথম কিস্তির তারিখ দপ্তরীয় GO-তে চূড়ান্ত হবে।'
+  },
+  {
+    q: 'সরকারি ভোকেশনাল বা প্রাইভেট কলেজের সার্টিফিকেটে কি ₹২,০০০ পাওয়া যাবে?',
+    a: 'সরকারি ঘোষণায় স্পষ্টভাবে “বেকার স্নাতক ও সরকারি ভোকেশনাল / ITI ডিপ্লোমাধারী”-দের জন্য ₹২,০০০ হারের কথা বলা হয়েছে। স্বীকৃত বিশ্ববিদ্যালয়ের ডিগ্রি ও সরকারি ভোকেশনাল/ITI তালিকা চূড়ান্ত বিজ্ঞপ্তিতে নিশ্চিত হবে।'
+  },
+  {
+    q: 'ব্যাঙ্ক অ্যাকাউন্টে আধার লিঙ্ক না থাকলে কি পরের মাসে বকেয়া (arrear) পাওয়া যায়?',
+    a: 'সরকার আধার-লিঙ্কড ব্যাঙ্ক অ্যাকাউন্টে সরাসরি DBT পাঠাবে বলে জানিয়েছে এবং প্রতি ১৫ দিনে তালিকা সংশোধন হবে। অ্যাকাউন্ট সক্রিয় না থাকলে পেমেন্ট আটকে যেতে পারে, তাই ভাতা শুরুর আগেই ব্যাঙ্কে NPCI DBT সিডিং নিশ্চিত করে রাখা জরুরি।'
+  }
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  headline={headline}
+  description={description}
+  keywords={keywords}
+  bnPath="/benefits/"
+  hasEnglish={true}
+  type="article"
+  publishedDate={REVIEW_DATE}
+  lastUpdated={REVIEW_DATE}
+>
+  <GuideShell
+    lang={lang}
+    heading="ভরসা প্রকল্পের ভাতা ও ভাতা পাঠানোর সময়"
+    lede="ঘোষিত ভাতার হার, নিজের সম্ভাব্য মোট ভাতা এবং উচ্চতর ভাতার প্রস্তাব এখানে আলাদা করে দেখুন।"
+    breadcrumbs={[{ href: '/', label: 'প্রথম পাতা' }, { href: '/benefits/', label: 'ভাতা ও সুবিধা' }]}
+    kpis={kpis}
+    jumps={jumps}
+  >
+    <Notice variant="announced" lang={lang}>
+      <p>
+        প্রথম পর্যায়ের ১৫ মাসের হার (স্নাতক/সরকারি ITI ₹২,০০০ ও নন-গ্র্যাজুয়েট ₹১,৫০০) মন্ত্রিসভায়
+        অনুমোদিত হয়েছে। ২০২৮–২৯ অর্থবর্ষের ₹৩,০০০ ও ₹২,০০০ হার এখনো ভবিষ্যৎ{' '}
+        <StatusBadge status="proposed" lang={lang} /> পর্যায়।
+      </p>
+    </Notice>
+
+    <details class="toc-box" open>
+      <summary>
+        <span>এই পাতার সূচিপত্র</span>
+        <span class="toc-toggle" aria-hidden="true"></span>
+      </summary>
+      <ol>
+        {toc.map((s) => (
+          <li><a href={`#${s.id}`}>{s.label}</a></li>
+        ))}
+      </ol>
+    </details>
+
+    <h2 class="sec-h" id="why-two-phases">কেন ₹৩,০০০-এর বদলে প্রথম ১৫ মাস ₹২,০০০ ও ₹১,৫০০?</h2>
+    <p>
+      অনলাইনে বহু পুরানো প্রতিবেদনে সরাসরি ₹৩,০০০ ভাতার কথা লেখা থাকায় প্রার্থীরা বিভ্রান্ত হচ্ছেন।
+      ২৩ নভেম্বর ২০২৬-এর বৈঠকে মুখ্যমন্ত্রী নিজেই আর্থিক কারণ ব্যাখ্যা করেছেন: নতুন সরকার রাজ্যের
+      পূর্ববর্তী বকেয়া দায় এবং সরকারি কর্মীদের ডিএ (DA)-সহ অন্যান্য ব্যয় মেটাতে প্রথম
+      <strong>১৫ মাস (জানুয়ারি ২০২৭ থেকে মার্চ ২০২৮)</strong> পরিমার্জিত হারে ভাতা শুরু করবে। এর পর
+      ২০২৮–২৯ অর্থবর্ষ থেকে প্রতিশ্রুত পূর্ণাঙ্গ হারে যাওয়ার লক্ষ্য নেওয়া হয়েছে।
+    </p>
+
+    <h2 class="sec-h" id="tier-table">শ্রেণি অনুযায়ী মাসিক ও ১৫ মাসের মোট ভাতার চার্ট</h2>
+    <div class="table-scroll" tabindex="0">
+      <table class="info">
+        <thead>
+          <tr>
+            <th scope="col">যোগ্যতা শ্রেণি</th>
+            <th scope="col">প্রথম ১৫ মাস ({scheme.benefitTiers.phase1Window.bn})</th>
+            <th scope="col">১৫ মাসে সর্বোচ্চ মোট</th>
+            <th scope="col">২০২৮–২৯ থেকে প্রস্তাবিত</th>
+          </tr>
+        </thead>
+        <tbody>
+          {benefitTiers.tiers.map((tier) => (
+            <tr>
+              <th scope="row">{tier.label[lang]}</th>
+              <td><StatusBadge status={tier.statusPhase1} lang={lang} /> {money(tier.phase1MonthlyInr)} / মাস</td>
+              <td><strong>{money(tier.phase1MonthlyInr * phase1DurationMonths)}</strong></td>
+              <td><StatusBadge status={tier.statusPhase2} lang={lang} /> {money(tier.phase2ProposedMonthlyInr)} / মাস</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="sec-h" id="fee-waiver">টাকা ঢোকার দিন (DBT), ফি মকুব ও অন্নপূর্ণা নিয়ম</h2>
+    <ul>
+      <li>
+        <strong>প্রতি মাসের দ্বিতীয় সপ্তাহে DBT:</strong> {scheme.benefitTiers.disbursementSchedule.bn}{' '}
+        (<a href="/documents/">আধার-NPCI ব্যাঙ্ক অ্যাকাউন্ট প্রস্তুতি দেখে নিন</a>)।
+      </li>
+      <li>
+        <strong>রাজ্য সরকারি চাকরির পরীক্ষার আবেদন ফি মকুব:</strong> ভাতার পাশাপাশি চাকরিপ্রার্থীদের
+        জন্য রাজ্য সরকারি নিয়োগ পরীক্ষার ফর্মের ফি মকুব করার সিদ্ধান্ত ২৩ নভেম্বরের ঘোষণায় অন্তর্ভুক্ত।
+      </li>
+      <li>
+        <strong>১৫ মাস পূর্ণ হওয়ার আগেই টাকা বন্ধ হতে পারে কখন?</strong> যদি উপভোক্তা চাকরি পান,
+        বয়স ৪৫ বছর পূর্ণ হয় অথবা অন্নপূর্ণা যোজনা (₹৩,০০০) সহ দ্বৈত সুবিধায় ধরা পড়েন, তবে প্রতি
+        ১৫ দিনের পর্যালোচনায় নাম বাদ যাবে (<a href="/eligibility/">যোগ্যতার নিয়ম দেখুন</a>)।
+      </li>
+    </ul>
+
+    <div id="calculator-box">
+      <BenefitCalculator lang={lang} />
+    </div>
+
+    <section id="benefit-faq">
+      <FAQ items={benefitFaqs} lang={lang} title="মাসিক ভাতা নিয়ে সাধারণ প্রশ্ন" />
+    </section>
+
+    <SourceList
+      lang={lang}
+      ids={['indian_express_2026_11_23', 'the_hindu_2026_11_23', 'eisamay_2026_11_23', 'etv_bharat_2026_11_23']}
+    />
+  </GuideShell>
+</BaseLayout>

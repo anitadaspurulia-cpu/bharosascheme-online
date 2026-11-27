@@ -1,0 +1,159 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GuideShell from '@/components/GuideShell.astro';
+import Notice from '@/components/Notice.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import SourceList from '@/components/SourceList.astro';
+import EligibilityChecker from '@/components/tools/EligibilityChecker.astro';
+import { REVIEW_DATE } from '@/data/scheme';
+import { SITE } from '@/config/site';
+
+const lang = 'en' as const;
+const title = 'Bharosa Scheme Eligibility Checker (Browser-Only)';
+const description =
+  'Self-check your preliminary Bharosa Scheme eligibility across West Bengal residency, 21–45 age band, education tiers, 2-per-family cap, and Annapurna exclusion.';
+
+const pageUrl = `${SITE.url}/en/eligibility-checker/`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Bharosa Scheme Eligibility Checker',
+    description,
+    url: pageUrl,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'All',
+    browserRequirements: 'Requires JavaScript',
+    isAccessibleForFree: true,
+    inLanguage: 'en-IN',
+    dateModified: REVIEW_DATE,
+    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url }
+  }
+];
+
+const kpis = [
+  { label: 'Rules Evaluated', value: '6 Cabinet Criteria' },
+  { label: 'Age & Family Limit', value: '21–45 yrs · Max 2/family' },
+  { label: 'Privacy Mode', value: '100% Client-Side' }
+];
+
+const jumps = [
+  { href: '#checker-tool', label: 'Run Eligibility Check' },
+  { href: '#methodology', label: 'How It Works' },
+  { href: '#worked-examples', label: 'Worked Examples' },
+  { href: '#pending-rules', label: 'Pending Rules' }
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  bnPath="/eligibility-checker/"
+  hasEnglish={true}
+  type="article"
+  publishedDate={REVIEW_DATE}
+  lastUpdated={REVIEW_DATE}
+  jsonLd={jsonLd}
+>
+  <GuideShell
+    lang={lang}
+    heading="Bharosa Scheme Eligibility Checker"
+    lede="Evaluate your profile against the 23 November 2026 Cabinet-announced rules and check whether the Rs 2,000 or Rs 1,500 Phase-1 stipend tier applies — with zero data uploads or Aadhaar/OTP prompts."
+    breadcrumbs={[
+      { href: '/en/', label: 'Home' },
+      { href: '/en/tools/', label: 'Tools' },
+      { href: '/en/eligibility-checker/', label: 'Eligibility Checker' }
+    ]}
+    kpis={kpis}
+    jumps={jumps}
+  >
+    <div id="checker-tool">
+      <EligibilityChecker lang={lang} />
+    </div>
+
+    <h2 class="sec-h" id="methodology">How the Checker Evaluates 6 Announced Rules</h2>
+    <p>
+      Every calculation runs inside browser memory the moment you choose an option — nothing leaves
+      your device or touches any server. The utility verifies the six core rules announced on 23
+      November 2026:
+    </p>
+    <ul>
+      <li>
+        <strong>West Bengal Permanent Residency (<StatusBadge status="announced" lang={lang} />):</strong>{' '}
+        Applicants must be permanent residents of West Bengal.
+      </li>
+      <li>
+        <strong>Age Window 21–45 Years (<StatusBadge status="announced" lang={lang} />):</strong>{' '}
+        Youth Welfare Department 15-day review checks remove beneficiaries once they cross age 45.
+      </li>
+      <li>
+        <strong>Minimum Education Tier (<StatusBadge status="announced" lang={lang} />):</strong>{' '}
+        Applicants below Madhyamik are excluded (1,16,625 filtered during record clean-up). Passing
+        at least Madhyamik qualifies for Rs 1,500/month, while graduates and government vocational/ITI
+        diploma holders qualify for Rs 2,000/month in Phase 1.
+      </li>
+      <li>
+        <strong>Unemployment &amp; Annapurna Exclusion (<StatusBadge status="announced" lang={lang} />):</strong>{' '}
+        Current Annapurna Yojana beneficiaries (receiving Rs 3,000/month) are barred from simultaneous
+        enrollment (2,52,930 duplicate names filtered).
+      </li>
+      <li>
+        <strong>Household Cap of 2 Beneficiaries (<StatusBadge status="announced" lang={lang} />):</strong>{' '}
+        No more than two eligible individuals from the same family unit may draw Bharosa support
+        concurrently.
+      </li>
+    </ul>
+
+    <h2 class="sec-h" id="worked-examples">Worked Eligibility Scenarios</h2>
+    <div class="table-scroll" tabindex="0">
+      <table class="info">
+        <thead>
+          <tr>
+            <th>Scenario</th>
+            <th>Applicant Profile</th>
+            <th>Expected Assessment</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Case A (Graduate / ITI)</th>
+            <td>Age 24, WB resident, Govt ITI diploma, unemployed, not on Annapurna, 0 family recipients</td>
+            <td>Tentatively eligible — Rs 2,000/mo in Phase 1 (up to Rs 30,000 over 15 months)</td>
+          </tr>
+          <tr>
+            <th scope="row">Case B (Household Cap)</th>
+            <td>Age 28, Higher Secondary pass, unemployed, but 2 family members already enrolled</td>
+            <td>Ineligible — household cap of 2 simultaneous recipients already reached</td>
+          </tr>
+          <tr>
+            <th scope="row">Case C (Exclusion Rule)</th>
+            <td>Age 31 graduate receiving Rs 3,000/mo Annapurna Yojana, or applicant aged 46+</td>
+            <td>Ineligible — excluded due to dual-benefit bar or exceeding 45-year upper age cap</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="sec-h" id="pending-rules">Pending Formal Clarifications</h2>
+    <Notice variant="pending" lang={lang} label="Government Order (GO) Awaited">
+      <p>
+        Some third-party blogs claim an annual family income ceiling (Rs 1 lakh), but primary 23
+        November 2026 press briefings and official <code>.gov.in</code> portals have not published
+        a formal Government Order confirming income limits or age cut-off reference dates. This tool
+        honestly marks those areas pending rather than guessing.
+      </p>
+    </Notice>
+
+    <div class="content-card">
+      <h3>Next Steps After Self-Assessment</h3>
+      <p>Project your 15-month payout estimate or prepare your offline document folder.</p>
+      <p style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:0;">
+        <a class="btn-link" href="/en/benefit-calculator/">Open Benefit Calculator →</a>
+        <a class="btn-link btn-link--secondary" href="/en/document-checklist/">Open Document Checklist</a>
+        <a class="btn-link btn-link--secondary" href="/en/eligibility/">Full Eligibility Guide</a>
+      </p>
+    </div>
+
+    <SourceList lang={lang} ids={['indian_express_2026_11_23', 'eisamay_2026_11_23', 'etv_bharat_2026_11_23']} />
+  </GuideShell>
+</BaseLayout>

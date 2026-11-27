@@ -1,0 +1,98 @@
+---
+import { SITE } from '@/config/site';
+import { type Lang } from '@/i18n/ui';
+import { safeJsonLd } from '@/utils/seo';
+
+export interface Crumb {
+  href: string;
+  label: string;
+}
+
+interface Props {
+  items: Crumb[];
+  lang: Lang;
+}
+
+const { items, lang } = Astro.props;
+const baseUrl = Astro.site?.toString() ?? SITE.url;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    item: new URL(c.href, baseUrl).toString()
+  }))
+};
+---
+<nav class="crumbs" aria-label={lang === 'bn' ? 'ব্রেডক্রাম্ব' : 'Breadcrumb'}>
+  <ol>
+    {items.map((c, i) => (
+      <li>
+        {i < items.length - 1 ? (
+          <>
+            <a href={c.href}>{c.label}</a>
+            <span aria-hidden="true">›</span>
+          </>
+        ) : (
+          <span aria-current="page">{c.label}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={safeJsonLd(jsonLd)} />
+
+<style>
+  .crumbs {
+    font-family: var(--font-latin);
+    font-size: 13px;
+    color: var(--ink-500);
+    margin-bottom: var(--space-4);
+  }
+  .crumbs ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .crumbs li {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .crumbs a {
+    color: var(--ink-700);
+    text-decoration: none;
+  }
+  .crumbs a:hover {
+    color: var(--accent-600);
+  }
+  .crumbs span[aria-current] {
+    color: var(--ink-900);
+  }
+  .crumbs span[aria-hidden] {
+    color: var(--line-strong);
+  }
+  :global(.intro-band) .crumbs {
+    color: #cbd5e1;
+    margin-bottom: 0;
+  }
+  :global(.intro-band) .crumbs a {
+    color: #e2e8f0;
+  }
+  :global(.intro-band) .crumbs a:hover {
+    color: #ffffff;
+  }
+  :global(.intro-band) .crumbs span[aria-current] {
+    color: #ffffff;
+    font-weight: 600;
+  }
+  :global(.intro-band) .crumbs span[aria-hidden] {
+    color: rgba(255, 255, 255, 0.45);
+  }
+</style>

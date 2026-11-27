@@ -1,0 +1,343 @@
+---
+import { localizePath, normalizePath, type Lang } from '@/i18n/ui';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const path = normalizePath(Astro.url.pathname);
+
+const nav = [
+  { path: '/', label: 'Home' },
+  { path: '/eligibility/', label: 'Eligibility' },
+  { path: '/benefits/', label: 'Benefits' },
+  { path: '/how-to-apply/', label: 'How to Apply' },
+  { path: '/documents/', label: 'Documents' },
+  { path: '/status-check/', label: 'Status Guide' },
+  { path: '/tools/', label: 'Tools' }
+];
+const mobileNav = [...nav,
+  { path: '/updates/', label: 'Updates' },
+  { path: '/official-resources/', label: 'Official Resources' }
+] as const;
+const home = localizePath('/', lang);
+---
+<header class="hdr">
+  <div class="wrap hdr__row">
+    <a class="hdr__brand" href={home} aria-label="Bharosa Scheme · Home" aria-current={path === home ? 'page' : undefined}>
+      <img class="hdr__emblem" src="/brand/emblem-small.webp" alt="" width="36" height="36" aria-hidden="true" />
+      <span class="hdr__brandtext">
+        <span class="hdr__bharosa">
+          <strong>Bhar<span class="hdr__o" aria-hidden="true">o</span>sa</strong>
+        </span>
+        <em>Scheme</em>
+      </span>
+    </a>
+
+    <nav class="hdr__nav" aria-label="Primary navigation">
+      {nav.map((item) => {
+        const href = localizePath(item.path, lang);
+        return (
+          <a href={href} aria-current={path === href ? 'page' : undefined}>
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="hdr__right">
+      <LanguageSwitcher lang={lang} currentPath={path} />
+      <details class="hdr__menu" id="mobile-menu">
+        <summary aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <path
+              d="M3 6h14M3 10h14M3 14h14"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              fill="none"
+            />
+          </svg>
+        </summary>
+        <nav aria-label="Mobile navigation">
+          <div class="mnav__grid">
+            {mobileNav.map((item) => {
+              const href = localizePath(item.path, lang);
+              return (
+                <a href={href} aria-current={path === href ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              );
+            })}
+          </div>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  const menu = document.getElementById('mobile-menu');
+  if (menu instanceof HTMLDetailsElement) {
+    const closeOnOutside = (e: Event) => {
+      if (menu.open && e.target instanceof Node && !menu.contains(e.target)) {
+        menu.open = false;
+      }
+    };
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+    document.addEventListener('click', closeOnOutside);
+    document.addEventListener('focusin', closeOnOutside);
+  }
+</script>
+
+<style>
+  .hdr {
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+  .hdr__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 60px;
+  }
+  .hdr__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--navy-950);
+    font-family: var(--font-latin);
+    min-width: max-content;
+    flex: 0 0 auto;
+  }
+  .hdr__emblem {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+  }
+  .hdr__brand:hover {
+    color: var(--accent-600);
+  }
+  .hdr__brandtext {
+    font-size: 18px;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 3px;
+  }
+  .hdr__bharosa strong {
+    font-weight: 800;
+    font-style: italic;
+    color: #0b2956;
+  }
+  .hdr__o {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 0.78em;
+    height: 0.78em;
+    border-radius: 50%;
+    border: 2.8px solid #ea580c;
+    color: transparent;
+    position: relative;
+    vertical-align: -0.06em;
+    margin: 0 0.5px;
+    background: #ffffff;
+  }
+  .hdr__o::after {
+    content: '';
+    position: absolute;
+    width: 0.36em;
+    height: 0.2em;
+    border-left: 2.2px solid #0b2956;
+    border-bottom: 2.2px solid #0b2956;
+    transform: rotate(-45deg) skewX(8deg);
+    top: 22%;
+  }
+  .hdr__brandtext em {
+    font-style: normal;
+    color: var(--accent-600);
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .hdr__nav {
+    display: none;
+    gap: 4px;
+    align-items: center;
+    font-family: inherit;
+    font-size: 13.5px;
+  }
+  .hdr__nav a {
+    color: var(--ink-700);
+    text-decoration: none;
+    padding: 7px 12px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--radius);
+    background: transparent;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    font-weight: 500;
+    transition: color var(--ease), background-color var(--ease);
+  }
+  .hdr__nav a:hover {
+    color: var(--navy-950);
+    background: var(--surface-2);
+  }
+  .hdr__nav a[aria-current='page'] {
+    color: #ffffff;
+    background: var(--navy-900);
+    font-weight: 600;
+  }
+
+  .hdr__right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .hdr__menu {
+    position: relative;
+  }
+  .hdr__menu summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 7px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--navy-900);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    transition: background-color var(--ease), border-color var(--ease);
+  }
+  .hdr__menu summary:hover {
+    background: var(--surface-2);
+    border-color: var(--line-strong);
+  }
+  .hdr__menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .hdr__menu[open] summary {
+    background: var(--navy-900);
+    color: #ffffff;
+    border-color: var(--navy-900);
+  }
+  .hdr__menu nav {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    top: 64px;
+    max-width: 420px;
+    margin-left: auto;
+    max-height: calc(100vh - 78px);
+    max-height: calc(100dvh - 78px);
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg);
+    padding: 12px;
+    box-shadow: var(--shadow-md);
+    z-index: 40;
+  }
+  .mnav__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .hdr__menu nav a {
+    padding: 9px 12px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    color: var(--ink-700);
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: var(--radius);
+    background: transparent;
+  }
+  .hdr__menu nav a:hover {
+    background: var(--surface-2);
+    color: var(--navy-950);
+  }
+  .hdr__menu .mnav__grid a[aria-current='page'] {
+    background: var(--navy-900);
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  @media (max-width: 440px) {
+    .hdr__brand {
+      gap: 6px;
+    }
+    .hdr__emblem {
+      width: 30px;
+      height: 30px;
+    }
+    .hdr__brandtext {
+      font-size: 16px;
+    }
+    .hdr__brandtext em {
+      font-size: 11px;
+    }
+    .hdr__right {
+      gap: 6px;
+    }
+    .mnav__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px;
+    }
+  }
+
+  @media (max-width: 340px) {
+    .mnav__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (min-width: 960px) and (max-width: 1150px) {
+    .hdr__nav {
+      gap: 4px;
+      font-size: 12.5px;
+    }
+    .hdr__nav a {
+      padding: 5px 8px;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .hdr__brand {
+      flex: 0 0 auto;
+    }
+    .hdr__nav {
+      display: flex;
+    }
+    .hdr__menu {
+      display: none;
+    }
+  }
+</style>

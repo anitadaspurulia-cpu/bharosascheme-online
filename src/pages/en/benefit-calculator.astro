@@ -1,0 +1,138 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GuideShell from '@/components/GuideShell.astro';
+import Notice from '@/components/Notice.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import SourceList from '@/components/SourceList.astro';
+import BenefitCalculator from '@/components/tools/BenefitCalculator.astro';
+import { REVIEW_DATE } from '@/data/scheme';
+import { SITE } from '@/config/site';
+
+const lang = 'en' as const;
+const title = 'Bharosa Benefit Calculator — 15-Month Phase 1 & Proposed Tier';
+const description =
+  'Calculate estimated Bharosa Scheme stipends across Graduate/ITI (Rs 2,000/mo) and Non-Graduate (Rs 1,500/mo) tiers for the 15-month Phase-1 window.';
+
+const pageUrl = `${SITE.url}/en/benefit-calculator/`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Bharosa Scheme Benefit Calculator',
+    description,
+    url: pageUrl,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'All',
+    browserRequirements: 'Requires JavaScript',
+    isAccessibleForFree: true,
+    inLanguage: 'en-IN',
+    dateModified: REVIEW_DATE,
+    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url }
+  }
+];
+
+const kpis = [
+  { label: 'Graduate / Govt ITI', value: 'Rs 2,000/mo (Rs 30,000 / 15m)' },
+  { label: 'Eligible Non-Graduate', value: 'Rs 1,500/mo (Rs 22,500 / 15m)' },
+  { label: 'Phase-1 Window', value: 'Jan 2027 – Mar 2028' }
+];
+
+const jumps = [
+  { href: '#calculator-tool', label: 'Calculator' },
+  { href: '#payout-table', label: '15-Month Breakdown' },
+  { href: '#dbt-schedule', label: 'DBT Timing & Rules' },
+  { href: '#stop-triggers', label: 'When Payouts Stop' }
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  bnPath="/benefit-calculator/"
+  hasEnglish={true}
+  type="article"
+  publishedDate={REVIEW_DATE}
+  lastUpdated={REVIEW_DATE}
+  jsonLd={jsonLd}
+>
+  <GuideShell
+    lang={lang}
+    heading="Bharosa Scheme Benefit Calculator"
+    lede="Compare Phase-1 monthly and multi-month stipend projections (January 2027 – March 2028, 15 months) separately from proposed FY 2028–29 revisions."
+    breadcrumbs={[
+      { href: '/en/', label: 'Home' },
+      { href: '/en/tools/', label: 'Tools' },
+      { href: '/en/benefit-calculator/', label: 'Benefit Calculator' }
+    ]}
+    kpis={kpis}
+    jumps={jumps}
+  >
+    <div id="calculator-tool">
+      <BenefitCalculator lang={lang} />
+    </div>
+
+    <h2 class="sec-h" id="payout-table">Tier-Wise Cumulative Payout Reference</h2>
+    <div class="table-scroll" tabindex="0">
+      <table class="info">
+        <thead>
+          <tr>
+            <th>Qualification Tier</th>
+            <th>Monthly (Phase 1 <StatusBadge status="announced" lang={lang} />)</th>
+            <th>6 Months</th>
+            <th>15 Months (Jan 2027 – Mar 2028)</th>
+            <th>FY 2028–29 Pledge <StatusBadge status="proposed" lang={lang} /></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Graduates &amp; Govt Vocational / ITI</th>
+            <td>Rs 2,000</td>
+            <td>Rs 12,000</td>
+            <td>Rs 30,000</td>
+            <td>Rs 3,000/mo (proposed)</td>
+          </tr>
+          <tr>
+            <th scope="row">Other Eligible Non-Graduates (Madhyamik+)</th>
+            <td>Rs 1,500</td>
+            <td>Rs 9,000</td>
+            <td>Rs 22,500</td>
+            <td>Rs 2,000/mo (proposed)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="sec-h" id="dbt-schedule">How to Interpret Estimates &amp; DBT Schedule</h2>
+    <p>
+      Under the 23 November 2026 Cabinet briefing, Phase 1 covers 15 calendar months from January
+      2027 through March 2028 (Rs 2,000/month for graduates and government vocational/ITI diploma
+      holders; Rs 1,500/month for eligible non-graduates). Monthly transfers are planned for the
+      second week of each month into an Aadhaar-linked bank account via DBT (<StatusBadge status="announced" lang={lang} />).
+    </p>
+    <p>
+      The optional FY 2028–29 toggle models the proposed Rs 3,000 / Rs 2,000 rates separately so
+      future budget pledges are never conflated with active Phase-1 stipends.
+    </p>
+
+    <h2 class="sec-h" id="stop-triggers">Triggers That Stop Monthly Payouts Early</h2>
+    <Notice variant="announced" lang={lang}>
+      <p>
+        The Youth Welfare Department conducts review checks every 15 days. Monthly payouts can pause
+        or stop before month 15 if a recipient secures employment, crosses age 45, enrolls in an
+        excluded dual benefit (such as Annapurna Yojana), or loses active Aadhaar-DBT bank linkage.
+      </p>
+    </Notice>
+
+    <div class="content-card">
+      <h3>Related Tools &amp; Guides</h3>
+      <p>Check your qualifying rules or organize paperwork locally before verification deadlines.</p>
+      <p style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:0;">
+        <a class="btn-link" href="/en/eligibility-checker/">Open Eligibility Checker</a>
+        <a class="btn-link btn-link--secondary" href="/en/document-checklist/">Document Checklist</a>
+        <a class="btn-link btn-link--secondary" href="/en/benefits/">Full Benefits Guide</a>
+      </p>
+    </div>
+
+    <SourceList lang={lang} ids={['indian_express_2026_11_23', 'eisamay_2026_11_23', 'etv_bharat_2026_11_23']} />
+  </GuideShell>
+</BaseLayout>

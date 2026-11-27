@@ -1,0 +1,167 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GuideShell from '@/components/GuideShell.astro';
+import Notice from '@/components/Notice.astro';
+import FAQ, { type FAQItem } from '@/components/FAQ.astro';
+import SourceList from '@/components/SourceList.astro';
+import { REVIEW_DATE, scheme } from '@/data/scheme';
+
+const lang = 'en' as const;
+const title = 'Bharosa Scheme Status Guide: Verification and Official Sources';
+const headline = 'Bharosa Scheme status guide';
+const description =
+  'Find where to check earlier Banglar Yuva Sathi records and follow Bharosa verification, including the status of any dedicated portal.';
+const keywords = [
+  'what is the official website of banglar yuva sathi',
+  'banglar yuba sathi scheme',
+  'bharosa scheme in west bengal'
+];
+
+const verification = scheme.timeline.find((event) => event.id === 'verification');
+const statusPortal = scheme.applicationChannels.officialStatusPortalUrl;
+const kpis = [
+  { label: 'Dedicated Bharosa status portal', value: statusPortal.value ? 'Official link published' : 'Official link awaited' },
+  { label: 'Existing-record verification', value: verification?.dateLabel[lang] ?? '' }
+].filter(({ value }) => value);
+
+const jumps = [
+  { href: '#portal-status', label: 'Verified .gov.in Domains' },
+  { href: '#ssl-warning', label: 'Site Errors & Safety' },
+  { href: '#npci-dbt', label: 'Check Bank DBT Status' },
+  { href: '#status-faq', label: 'Status FAQ' }
+];
+
+const statusFaqs: FAQItem[] = [
+  {
+    q: 'Are websites offering “Check Bharosa Status by Aadhaar Number” legitimate?',
+    a: 'No. As of 25 November 2026, no dedicated Bharosa online status portal has been notified by the state government. Never enter your Aadhaar number or OTP on unofficial .com or blog trackers.'
+  },
+  {
+    q: 'Why do yubasathi.wb.gov.in or cmo.wb.gov.in sometimes fail or show TLS warnings?',
+    a: 'During technical audits on 25 Nov 2026, both servers used legacy TLS settings that can trigger warnings in modern strict clients. Visit local BDO/SDO offices or Apnar Sarkar Apnar Pashe helpdesks if a portal fails to load.'
+  },
+  {
+    q: 'Can I track Bharosa payments on employmentbankwb.gov.in?',
+    a: 'No. Employment Bank handles Yuvashree under the Labour Department, whereas Bharosa is administered by the Youth Welfare Department (sportsandyouth.wb.gov.in).'
+  }
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  headline={headline}
+  description={description}
+  keywords={keywords}
+  bnPath="/status-check/"
+  hasEnglish={true}
+  type="article"
+  publishedDate={REVIEW_DATE}
+  lastUpdated={REVIEW_DATE}
+>
+  <GuideShell
+    lang={lang}
+    heading="Bharosa Scheme status guide"
+    lede="Find where to check earlier Banglar Yuva Sathi records and where to look for a dedicated Bharosa status portal."
+    breadcrumbs={[{ href: '/en/', label: 'Home' }, { href: '/en/status-check/', label: 'Status Check' }]}
+    kpis={kpis}
+    jumps={jumps}
+  >
+    <Notice variant="pending" lang={lang} label="Honest Portal Availability Notice">
+      <p>
+        As of 25 November 2026, no dedicated Bharosa status-check portal has been officially
+        notified. Scrutiny of existing ~54 lakh records continues through 31 December 2026, followed
+        by biweekly Youth Welfare updates.
+      </p>
+    </Notice>
+
+    <h2 class="sec-h" id="portal-status">Official West Bengal Portals &amp; What Each Handles</h2>
+    <div class="table-scroll" tabindex="0">
+      <table class="info">
+        <thead>
+          <tr>
+            <th scope="col">Official Domain</th>
+            <th scope="col">Department / Authority</th>
+            <th scope="col">Role for Applicants</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">
+              <a href="https://sportsandyouth.wb.gov.in/" rel="noopener noreferrer external" target="_blank">
+                sportsandyouth.wb.gov.in
+              </a>
+            </th>
+            <td>Dept of Youth Services &amp; Sports</td>
+            <td>Nodal department for Bharosa — primary site to watch for formal GO PDFs.</td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <a href="https://wb.gov.in/" rel="noopener noreferrer external" target="_blank">wb.gov.in</a>
+            </th>
+            <td>Government of West Bengal</td>
+            <td>Statewide notifications and verified portal links.</td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <a href="https://cmo.wb.gov.in/" rel="noopener noreferrer external" target="_blank">cmo.wb.gov.in</a>
+            </th>
+            <td>Chief Minister’s Office / Apnar Sarkar</td>
+            <td>Announced intake route for new or omitted applicants’ submissions.</td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <a href="https://yubasathi.wb.gov.in/" rel="noopener noreferrer external" target="_blank">
+                yubasathi.wb.gov.in
+              </a>
+            </th>
+            <td>Earlier Banglar Yuva Sathi Portal</td>
+            <td>Legacy portal; not yet officially designated for Bharosa status checks.</td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <a href="https://employmentbankwb.gov.in/" rel="noopener noreferrer external" target="_blank">
+                employmentbankwb.gov.in
+              </a>
+            </th>
+            <td>WB Employment Bank (Labour Dept)</td>
+            <td>Separate Labour Department programme (Yuvashree); not connected to Bharosa.</td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <a href="https://apas.wb.gov.in/" rel="noopener noreferrer external" target="_blank">
+                apas.wb.gov.in
+              </a>
+            </th>
+            <td>Amader Para Amader Samadhan (APAS Outreach)</td>
+            <td>Frequently searched as “apas wb gov in yuva sathi”; local camp/grievance portal (timed out 25 Nov 2026), not a standalone Bharosa application or payment status tracker.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="sec-h" id="ssl-warning">Handling Unresponsive Pages or Legacy TLS Errors</h2>
+    <p>
+      If an official portal times out or displays a legacy connection alert, never search for mirror
+      <code>.com</code> sites — consult your local BDO/SDO Youth Welfare desk or an{' '}
+      <a href="/en/how-to-apply/">Apnar Sarkar Apnar Pashe</a> camp directly.
+    </p>
+
+    <h2 class="sec-h" id="npci-dbt">Verify Aadhaar-NPCI Bank Seeding Safely</h2>
+    <p>
+      Ahead of the January 2027 DBT cycle, confirm at your bank branch or on{' '}
+      <a href="https://myaadhaar.uidai.gov.in/" rel="noopener noreferrer external" target="_blank">myaadhaar.uidai.gov.in</a>{' '}
+      whether your active savings account is seeded on the NPCI Aadhaar DBT Mapper. Read our step-by-step{' '}
+      <a href="/en/dbt-link/">DBT Aadhaar Link &amp; NPCI Seeding Guide</a> and{' '}
+      <a href="/en/documents/">Documents Guide</a> to prevent bounced payouts.
+    </p>
+
+    <section id="status-faq">
+      <FAQ items={statusFaqs} lang={lang} title="Status Check Questions & Answers" />
+    </section>
+
+    <SourceList
+      lang={lang}
+      ids={['wb_youth_sports_portal', 'wb_portal', 'wb_cmo_portal', 'wb_yubasathi_portal', 'wb_apas_portal', 'wb_employment_bank', 'uidai_myaadhaar', 'npci_portal', 'etv_bharat_2026_11_23']}
+    />
+  </GuideShell>
+</BaseLayout>

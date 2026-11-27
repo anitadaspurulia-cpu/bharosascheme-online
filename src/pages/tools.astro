@@ -1,0 +1,151 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GuideShell from '@/components/GuideShell.astro';
+import Notice from '@/components/Notice.astro';
+import SourceList from '@/components/SourceList.astro';
+import { REVIEW_DATE } from '@/data/scheme';
+import { SITE } from '@/config/site';
+
+const lang = 'bn' as const;
+const title = 'ভরসা প্রকল্পের সহায়ক টুলস — যোগ্যতা, ভাতা হিসাব ও চেকলিস্ট';
+const description =
+  'ভরসা প্রকল্পের তিনটি সম্পূর্ণ ব্রাউজার-ভিত্তিক টুল: যোগ্যতা যাচাই, ভাতা ক্যালকুলেটর এবং প্রিন্টযোগ্য নথির চেকলিস্ট। কোনো তথ্য সার্ভারে যায় না।';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description,
+    inLanguage: 'bn-IN',
+    url: `${SITE.url}/tools/`,
+    dateModified: REVIEW_DATE
+  }
+];
+
+const kpis = [
+  { label: 'ব্রাউজার টুল সংখ্যা', value: '৩টি স্বাধীন টুল' },
+  { label: 'তথ্য সংগ্রহ ও OTP', value: '০% (সার্ভারে যায় না)' },
+  { label: 'লোকাল সেভ', value: 'শুধুমাত্র নথি চেকলিস্ট' }
+];
+
+const jumps = [
+  { href: '#tools-list', label: 'টুল তালিকা' },
+  { href: '#comparison-table', label: 'তুলনামূলক সারণি' },
+  { href: '#privacy-guarantee', label: 'গোপনীয়তা প্রতিশ্রুতি' }
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  bnPath="/tools/"
+  hasEnglish={true}
+  publishedDate={REVIEW_DATE}
+  lastUpdated={REVIEW_DATE}
+  jsonLd={jsonLd}
+>
+  <GuideShell
+    lang={lang}
+    heading="ভরসা প্রকল্পের সহায়ক টুলস"
+    lede="পাঠকের সুবিধার জন্য তৈরি তিনটি স্বাধীন, সম্পূর্ণ ব্রাউজার-ভিত্তিক টুল — কোনো ফর্ম সার্ভারে ডেটা পাঠায় না, কোনো কুকি সেট করে না এবং কখনোই আধার বা OTP চায় না।"
+    breadcrumbs={[{ href: '/', label: 'প্রথম পাতা' }, { href: '/tools/', label: 'টুলস' }]}
+    kpis={kpis}
+    jumps={jumps}
+  >
+    <Notice variant="announced" lang={lang}>
+      <p>
+        এই টুলগুলো ২৩ নভেম্বর ২০২৬-এর মন্ত্রিসভার ঘোষিত শর্ত ও হার অনুযায়ী তৈরি। চূড়ান্ত সরকারি
+        অনুমোদনের জন্য সর্বদা দপ্তরীয় বিজ্ঞপ্তি ও সরকারি পোর্টালের যাচাই প্রক্রিয়াই চূড়ান্ত।
+      </p>
+    </Notice>
+
+    <h2 class="sec-h" id="tools-list">উপলব্ধ ৩টি ব্রাউজার টুল</h2>
+    <div class="tool-grid">
+      <section class="content-card">
+        <h3>১. যোগ্যতা যাচাই টুল (Eligibility Checker)</h3>
+        <p>
+          বয়সসীমা (২১–৪৫), পশ্চিমবঙ্গের স্থায়ী বাসস্থান, কর্মহীন অবস্থা, শিক্ষাগত শ্রেণি
+          (মাধ্যমিক / স্নাতক / ITI), পারিবারিক সীমা (সর্বোচ্চ ২ জন) এবং অন্নপূর্ণা যোজনা বর্জন
+          শর্তের ভিত্তিতে প্রাথমিক স্ব-মূল্যায়ন করুন।
+        </p>
+        <p style="margin-bottom:0;">
+          <a class="btn-link" href="/eligibility-checker/">যোগ্যতা যাচাই টুল খুলুন →</a>
+        </p>
+      </section>
+
+      <section class="content-card">
+        <h3>২. ভাতা ক্যালকুলেটর (Benefit Calculator)</h3>
+        <p>
+          স্নাতক/সরকারি ভোকেশনাল/ITI (₹২,০০০/মাস) এবং অন্যান্য নন-গ্র্যাজুয়েট (₹১,৫০০/মাস) শ্রেণি
+          অনুযায়ী প্রথম ১৫ মাসের মোট সম্ভাব্য ভাতা এবং ২০২৮–২৯ অর্থবর্ষের প্রস্তাবিত হার আলাদাভাবে
+          হিসাব করুন।
+        </p>
+        <p style="margin-bottom:0;">
+          <a class="btn-link" href="/benefit-calculator/">ভাতা ক্যালকুলেটর খুলুন →</a>
+        </p>
+      </section>
+
+      <section class="content-card">
+        <h3>৩. নথিপত্রের চেকলিস্ট (Document Checklist)</h3>
+        <p>
+          আধার-লিঙ্কড ব্যাঙ্ক, শিক্ষাগত যোগ্যতা এবং বাসস্থানের প্রমাণের তালিকা ব্রাউজারে টিক মার্ক
+          দিয়ে সেভ রাখুন, প্রয়োজনে রিসেট করুন অথবা পরিষ্কার প্রিন্ট নিন।
+        </p>
+        <p style="margin-bottom:0;">
+          <a class="btn-link" href="/document-checklist/">নথি চেকলিস্ট খুলুন →</a>
+        </p>
+      </section>
+    </div>
+
+    <h2 class="sec-h" id="comparison-table">টুলগুলোর তুলনামূলক বিবরণ</h2>
+    <div class="table-scroll" tabindex="0">
+      <table class="info">
+        <thead>
+          <tr>
+            <th>টুলের নাম</th>
+            <th>কী পরীক্ষা/হিসাব করে</th>
+            <th>ডেটা সংরক্ষণ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">যোগ্যতা যাচাই টুল</th>
+            <td>৬টি ঘোষিত শর্ত ও সম্ভাব্য ভাতা শ্রেণি</td>
+            <td>কোনো ডেটা সংরক্ষণ হয় না (কেবল মেমোরি)</td>
+          </tr>
+          <tr>
+            <th scope="row">ভাতা ক্যালকুলেটর</th>
+            <td>১–১৫ মাস ভিত্তিক ₹২,০০০ / ₹১,৫০০ ও প্রস্তাবিত ২০২৮–২৯ হার</td>
+            <td>কোনো ডেটা সংরক্ষণ হয় না</td>
+          </tr>
+          <tr>
+            <th scope="row">নথিপত্রের চেকলিস্ট</th>
+            <td>নথির প্রস্তুতি তালিকা ও প্রিন্টযোগ্য ভিউ</td>
+            <td>শুধুমাত্র আপনার ব্রাউজারের <code>localStorage</code> (<code>bharosa.chk.v1</code>)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="sec-h" id="privacy-guarantee">গোপনীয়তা ও নিরাপত্তা প্রতিশ্রুতি</h2>
+    <p>
+      এই সাইট কোনো সরকারি আবেদন পোর্টাল নয়। আপনার লেখা বয়স, শিক্ষা বা চেকলিস্টের কোনো তথ্যই
+      আমাদের সার্ভারে পৌঁছায় না; কোনো ফর্মেই আধার নম্বর, মোবাইল নম্বর, ব্যাঙ্ক অ্যাকাউন্ট নম্বর
+      বা OTP চাওয়া হয় না। বিস্তারিত জানতে দেখুন <a href="/privacy/">গোপনীয়তা নীতি</a>।
+    </p>
+
+    <SourceList lang={lang} ids={['indian_express_2026_11_23', 'eisamay_2026_11_23', 'etv_bharat_2026_11_23']} />
+  </GuideShell>
+</BaseLayout>
+
+<style>
+  .tool-grid {
+    display: grid;
+    gap: var(--space-4);
+    margin: var(--space-4) 0 var(--space-5);
+  }
+  .tool-grid .content-card {
+    margin: 0;
+  }
+</style>

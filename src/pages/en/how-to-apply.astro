@@ -1,0 +1,176 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GuideShell from '@/components/GuideShell.astro';
+import Notice from '@/components/Notice.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import FAQ, { type FAQItem } from '@/components/FAQ.astro';
+import SourceList from '@/components/SourceList.astro';
+import { REVIEW_DATE, scheme } from '@/data/scheme';
+
+const lang = 'en' as const;
+const title = 'Bharosa Scheme Application Guide and Existing Records';
+const headline = 'Bharosa Scheme application guide';
+const description =
+  'See the announced application routes for new Bharosa applicants, what happens to earlier Banglar Yuva Sathi records and the official portal status.';
+const keywords = [
+  'how to apply for yuva sathi wb government',
+  'bharosa scheme in west bengal'
+];
+
+const verification = scheme.timeline.find((event) => event.id === 'verification');
+const portal = scheme.applicationChannels.officialPortalUrl;
+const kpis = [
+  { label: 'Existing-record verification', value: verification?.dateLabel[lang] ?? '' },
+  { label: 'Dedicated application portal', value: portal.value ? 'Official link published' : 'Official link awaited' }
+].filter(({ value }) => value);
+
+const jumps = [
+  { href: '#which-track', label: 'Decision Table' },
+  { href: '#old-applicants', label: 'Existing Applicants' },
+  { href: '#new-applicants', label: 'New Applicants' },
+  { href: '#scam-alert', label: 'Fake Form Warnings' },
+  { href: '#apply-faq', label: 'Application FAQ' }
+];
+
+const toc = [
+  { id: 'which-track', label: 'Which Process Applies to You? (4 Scenarios)' },
+  { id: 'old-applicants', label: '1. If You Previously Applied Under Banglar Yuva Sathi' },
+  { id: 'new-applicants', label: '2. New Applicants or Dropped Candidates' },
+  { id: 'scam-alert', label: 'Spot Fake Online Forms & Paid Agents' },
+  { id: 'apply-faq', label: 'Application Process FAQ' }
+];
+
+const applyFaqs: FAQItem[] = [
+  {
+    q: 'Should existing Banglar Yuva Sathi applicants submit a brand new form?',
+    a: 'No duplicate form is required per Cabinet briefings. Around 54 lakh existing digitized records are under scrutiny through 31 December 2026, with an open chance for applicants who skipped qualification details to update them.'
+  },
+  {
+    q: 'Has the West Bengal government launched a dedicated Bharosa online apply portal yet?',
+    a: 'As of 25 November 2026, neither wb.gov.in nor sportsandyouth.wb.gov.in has published a standalone Bharosa application URL or downloadable official PDF form. Treat third-party "Apply Now" portals with caution.'
+  },
+  {
+    q: 'How are newly submitted applications added to the beneficiary list?',
+    a: 'Submissions made via Apnar Sarkar Apnar Pashe camps or the CMO grievance cell are forwarded to the Youth Welfare Department, which runs list revisions every 15 days.'
+  },
+  {
+    q: 'What if I am a graduate but my earlier form only showed basic registration?',
+    a: 'Make sure your degree or government ITI certificate is updated during the verification window before 31 December 2026 so your profile qualifies for the Rs 2,000/month Phase-1 tier rather than Rs 1,500.'
+  }
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  headline={headline}
+  description={description}
+  keywords={keywords}
+  bnPath="/how-to-apply/"
+  hasEnglish={true}
+  type="article"
+  publishedDate={REVIEW_DATE}
+  lastUpdated={REVIEW_DATE}
+>
+  <GuideShell
+    lang={lang}
+    heading="Bharosa Scheme application guide"
+    lede="Find the announced routes for new applicants and the steps for people with earlier Banglar Yuva Sathi records."
+    breadcrumbs={[{ href: '/en/', label: 'Home' }, { href: '/en/how-to-apply/', label: 'How to Apply' }]}
+    kpis={kpis}
+    jumps={jumps}
+  >
+    <Notice variant="pending" lang={lang} label="Portal Status Note">
+      <p>
+        As of 25 November 2026, no dedicated Bharosa online portal URL or official application PDF
+        has been published on <code>.gov.in</code> portals. Never submit Aadhaar or OTPs on third-party
+        sites displaying "Apply Online" buttons.
+      </p>
+    </Notice>
+
+    <details class="toc-box" open>
+      <summary>
+        <span>On this page</span>
+        <span class="toc-toggle" aria-hidden="true"></span>
+      </summary>
+      <ol>
+        {toc.map((s) => (
+          <li><a href={`#${s.id}`}>{s.label}</a></li>
+        ))}
+      </ol>
+    </details>
+
+    <h2 class="sec-h" id="which-track">Which Process Applies to You?</h2>
+    <div class="table-scroll" tabindex="0">
+      <table class="info">
+        <thead>
+          <tr>
+            <th scope="col">Applicant Profile</th>
+            <th scope="col">Recommended Action</th>
+            <th scope="col">Timeline / Channel</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Applied under Yuva Sathi with full records</th>
+            <td>Do not re-apply; keep old receipt safe and verify bank NPCI Aadhaar seeding.</td>
+            <td>Under verification until 31 Dec 2026 (<StatusBadge status="announced" lang={lang} />)</td>
+          </tr>
+          <tr>
+            <th scope="row">Earlier application missing education proof</th>
+            <td>Provide Madhyamik / Graduation / Govt ITI records in the update window.</td>
+            <td>Before 31 Dec 2026 (<StatusBadge status="announced" lang={lang} />)</td>
+          </tr>
+          <tr>
+            <th scope="row">Fresh applicant or accidentally omitted</th>
+            <td>Prepare domicile, age 21–45, degree/ITI &amp; bank docs and apply through official outreach.</td>
+            <td>Apnar Sarkar Apnar Pashe / CMO cell (<StatusBadge status="announced" lang={lang} />)</td>
+          </tr>
+          <tr>
+            <th scope="row">Annapurna Yojana beneficiary or below Class 10</th>
+            <td>Filtered out from Bharosa; Annapurna Rs 3,000/month payout continues separately.</td>
+            <td>Excluded during scrutiny (<StatusBadge status="announced" lang={lang} />)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="sec-h" id="old-applicants">1. Existing Beneficiaries (~54 Lakh Digitized Records)</h2>
+    <p>
+      <StatusBadge status={scheme.applicationChannels.existingApplicants.status} lang={lang} />{' '}
+      The Youth Welfare Department holds roughly 54 lakh existing records from the earlier drive.
+      Key priorities before 31 December 2026 include keeping your acknowledgement ID accessible,
+      updating missing qualification certificates so graduates/ITI holders receive Rs 2,000 instead of
+      Rs 1,500, and verifying active <a href="/en/documents/">Aadhaar-NPCI bank seeding</a>.
+    </p>
+
+    <h2 class="sec-h" id="new-applicants">2. New or Excluded Applicants</h2>
+    <p>
+      <StatusBadge status={scheme.applicationChannels.newApplicants.status} lang={lang} />{' '}
+      Unemployed youth aged 21–45 who never registered earlier—or whose names were missed—should
+      confirm baseline rules via our <a href="/en/eligibility-checker/">Eligibility Checker</a>,
+      prepare papers with the <a href="/en/document-checklist/">Document Checklist</a> and{' '}
+      <a href="/en/dbt-link/">DBT Aadhaar Link Guide</a>, and apply via{' '}
+      <strong>Apnar Sarkar Apnar Pashe</strong> camps or{' '}
+      <a href="https://cmo.wb.gov.in/" rel="noopener noreferrer external" target="_blank">cmo.wb.gov.in</a>{' '}
+      (CMO/CMRO grievance cell). Applications route to the Youth Welfare Department for 15-day list cycles.
+      (Note: <code>apas.wb.gov.in</code> hosts <em>Amader Para Amader Samadhan</em> camp/grievance
+      services and is not a standalone Bharosa form portal.)
+    </p>
+
+    <h2 class="sec-h" id="scam-alert">Anti-Fraud Checklist</h2>
+    <ul>
+      <li>Government welfare registration is 100% free—reject anyone asking for agent fees or expedited card printing.</li>
+      <li>Never enter Aadhaar, bank credentials, or OTPs on non-<code>.gov.in</code> domains or WhatsApp APK links.</li>
+      <li>Bookmark verified channels under <a href="/en/status-check/">Status Check Guide</a>.</li>
+    </ul>
+
+    <section id="apply-faq">
+      <FAQ items={applyFaqs} lang={lang} title="Application Questions & Answers" />
+    </section>
+
+    <SourceList
+      lang={lang}
+      ids={['indian_express_2026_11_23', 'etv_bharat_2026_11_23', 'eisamay_2026_11_23', 'wb_cmo_portal', 'wb_youth_sports_portal']}
+    />
+  </GuideShell>
+</BaseLayout>

@@ -1,0 +1,89 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GuideShell from '@/components/GuideShell.astro';
+import Notice from '@/components/Notice.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import SourceList from '@/components/SourceList.astro';
+import { REVIEW_DATE, scheme } from '@/data/scheme';
+import { formatDisplayDate } from '@/i18n/ui';
+
+const lang = 'en' as const;
+const title = 'Bharosa Scheme Updates: Decisions and Official Sources';
+const headline = 'Verified Bharosa Scheme updates';
+const description =
+  'Find dated Bharosa Scheme decisions, earlier Banglar Yuva Sathi verification updates and government order sources in one place.';
+const keywords = [
+  'is the yuva sathi scheme stopped',
+  'bharosa scheme in west bengal',
+  'banglar yuba sathi scheme'
+];
+
+const allSourceIds = Array.from(new Set(scheme.updates.flatMap((u) => u.sourceRefs)));
+
+const cabinet = scheme.timeline.find((event) => event.id === 'cabinet');
+const order = scheme.applicationChannels.officialGoUrl;
+const kpis = [
+  { label: 'Cabinet decision', value: cabinet?.dateLabel[lang] ?? '' },
+  { label: 'Government Order', value: order.value ? 'Published' : 'Awaiting publication' },
+  { label: 'Last portal check', value: formatDisplayDate(order.lastReviewed, lang) }
+].filter(({ value }) => value);
+
+const jumps = [
+  { href: '#update-timeline', label: 'Update Log' },
+  { href: '#pending-checklist', label: 'Awaiting GO Items' },
+  { href: '#sources', label: 'Sources' }
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  headline={headline}
+  description={description}
+  keywords={keywords}
+  bnPath="/updates/"
+  hasEnglish={true}
+  type="article"
+  publishedDate={REVIEW_DATE}
+  lastUpdated={REVIEW_DATE}
+>
+  <GuideShell
+    lang={lang}
+    heading="Verified Bharosa Scheme updates"
+    lede="Follow Cabinet decisions, updates on earlier Banglar Yuva Sathi records and links to government sources."
+    breadcrumbs={[{ href: '/en/', label: 'Home' }, { href: '/en/updates/', label: 'Updates' }]}
+    kpis={kpis}
+    jumps={jumps}
+  >
+    <h2 class="sec-h" id="update-timeline">Verified Update Timeline</h2>
+    <div class="timeline">
+      {scheme.updates.map((u) => (
+        <div class="t-item">
+          <div class="t-date">
+            <time datetime={u.date}>{formatDisplayDate(u.date, lang)}</time>
+            <StatusBadge status={u.status} lang={lang} />
+          </div>
+          <div class="t-title">{u.title.en}</div>
+          <p>{u.summary.en}</p>
+        </div>
+      ))}
+    </div>
+
+    <h2 class="sec-h" id="pending-checklist">What the Pending Government Order (GO) Still Needs to Specify</h2>
+    <Notice variant="pending" lang={lang}>
+      <p>
+        We inspected <a href="https://wb.gov.in/" rel="noopener noreferrer external" target="_blank">wb.gov.in</a>{' '}
+        and <a href="https://sportsandyouth.wb.gov.in/" rel="noopener noreferrer external" target="_blank">sportsandyouth.wb.gov.in</a>{' '}
+        on 25 November 2026. Once the Youth Welfare Department releases its circular, we will update
+        these four awaited parameters:
+      </p>
+    </Notice>
+    <ul>
+      <li>Dedicated Bharosa portal URL (or official offline camp form serial).</li>
+      <li>Reference cut-off date for determining ages 21 and 45.</li>
+      <li>Whether a ratified family income ceiling or BDO income certificate applies.</li>
+      <li>List of state recruitment examinations eligible for the announced fee waiver.</li>
+    </ul>
+
+    <SourceList lang={lang} ids={allSourceIds} />
+  </GuideShell>
+</BaseLayout>

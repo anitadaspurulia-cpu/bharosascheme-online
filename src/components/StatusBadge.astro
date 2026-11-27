@@ -1,0 +1,21 @@
+---
+import { t, type Lang } from '@/i18n/ui';
+import type { VerificationStatus } from '@/data/scheme';
+
+interface Props {
+  status: VerificationStatus;
+  lang: Lang;
+  label?: string;
+}
+
+const { status, lang, label } = Astro.props;
+
+const labels: Record<VerificationStatus, string> = {
+  confirmed: t(lang, 'notice.confirmed'),
+  announced: t(lang, 'notice.announced'),
+  proposed: t(lang, 'notice.proposed'),
+  pending: t(lang, 'notice.pending'),
+  superseded: t(lang, 'notice.superseded')
+};
+---
+<span class={`status-tag status-tag--${status}`}>{label ?? labels[status]}</span>

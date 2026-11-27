@@ -1,0 +1,228 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GuideShell from '@/components/GuideShell.astro';
+import Notice from '@/components/Notice.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import FAQ, { type FAQItem } from '@/components/FAQ.astro';
+import SourceList from '@/components/SourceList.astro';
+import { REVIEW_DATE, scheme } from '@/data/scheme';
+
+const lang = 'bn' as const;
+const title = 'ভরসা প্রকল্পে আবেদন ও আগের নথি যাচাইয়ের গাইড';
+const headline = 'ভরসা প্রকল্পে আবেদন ও আগের নথি যাচাই';
+const description =
+  'নতুন ভরসা আবেদনকারীর জন্য ঘোষিত পথ এবং আগের বাংলার যুবসাথী নথির যাচাইয়ের করণীয় দেখুন। সরকারি আবেদন পোর্টালের অবস্থাও জানুন।';
+const keywords = [
+  'banglar yuba sathi scheme',
+  'bharosa scheme in west bengal'
+];
+
+const verification = scheme.timeline.find((event) => event.id === 'verification');
+const portal = scheme.applicationChannels.officialPortalUrl;
+const kpis = [
+  { label: 'আগের আবেদন যাচাই', value: verification?.dateLabel[lang] ?? '' },
+  { label: 'পৃথক আবেদন পোর্টাল', value: portal.value ? 'সরকারি লিঙ্ক প্রকাশিত' : 'সরকারি লিঙ্কের অপেক্ষায়' }
+].filter(({ value }) => value);
+
+const jumps = [
+  { href: '#which-track', label: 'আপনার আবেদন পথ' },
+  { href: '#old-applicants', label: 'আগে যুবসাথী থাকলে' },
+  { href: '#new-applicants', label: 'নতুন বা বাদ পড়াদের পথ' },
+  { href: '#scam-alert', label: 'নকল ফর্ম সতর্কতা' },
+  { href: '#apply-faq', label: 'আবেদন সংক্রান্ত প্রশ্ন' }
+];
+
+const toc = [
+  { id: 'which-track', label: 'কোন পথে যাবেন? ৪টি পরিস্থিতির তালিকা' },
+  { id: 'old-applicants', label: 'আগে ‘বাংলার যুবসাথী’ করে থাকলে কী করবেন' },
+  { id: 'new-applicants', label: 'নতুন আবেদন বা তালিকা থেকে নাম বাদ পড়লে' },
+  { id: 'scam-alert', label: 'ভুয়ো অনলাইন ফর্ম ও ‘ভরসা কার্ড’ জালিয়াতি চিনুন' },
+  { id: 'apply-faq', label: 'আবেদন প্রক্রিয়া নিয়ে সাধারণ প্রশ্ন' }
+];
+
+const applyFaqs: FAQItem[] = [
+  {
+    q: 'যুবসাথী-র পুরানো ফর্ম থাকলে কি আবার নতুন করে ভরসা প্রকল্পে ফর্ম ফিল-আপ করতে হবে?',
+    a: '২৩ নভেম্বরের মন্ত্রিসভার সিদ্ধান্ত অনুযায়ী, আগের ~৫৪ লক্ষ ডিজিটাইজড আবেদন বাতিল হয়নি—৩১ ডিসেম্বর ২০২৬ পর্যন্ত সেগুলো যাচাই চলছে। তাই নতুন করে ফর্ম তোলার চেয়ে আপনার শিক্ষাগত যোগ্যতা (মাধ্যমিক/স্নাতক/ITI) ও আধার-ব্যাঙ্ক তথ্য ঠিক আছে কিনা যাচাই করাই এখন মূল কাজ।'
+  },
+  {
+    q: 'ভরসা প্রকল্পে অনলাইন আবেদন করার আলাদা কোনো .gov.in ওয়েবসাইট খুলেছে কি?',
+    a: '২৫ নভেম্বর ২০২৬ পর্যন্ত যুব কল্যাণ ও ক্রীড়া দপ্তর বা নবান্ন থেকে ভরসা প্রকল্পের আলাদা কোনো নতুন অনলাইন পোর্টাল URL প্রকাশিত হয়নি। সরকারি বিজ্ঞপ্তি এলে wb.gov.in বা sportsandyouth.wb.gov.in-এ তা প্রকাশিত হবে।'
+  },
+  {
+    q: 'আমার আগের ফর্মে মাধ্যমিক বা গ্র্যাজুয়েশনের তথ্য দেওয়া ছিল না—কত টাকা পাব?',
+    a: 'যাঁরা আগে শিক্ষাগত যোগ্যতার তথ্য দেননি, ৩১ ডিসেম্বরের আগে তাঁদের তথ্য জমা দেওয়ার সুযোগ দেওয়া হচ্ছে। স্নাতক বা সরকারি ITI প্রমাণপত্র আপডেট না থাকলে ₹২,০০০ শ্রেণি ধরা সম্ভব হবে না এবং মাধ্যমিক প্রমাণ ছাড়া আবেদন স্ক্রিনিংয়ে বাদ পড়তে পারে।'
+  },
+  {
+    q: 'নতুন আবেদন জমা দিলে কবে নাগাদ তালিকায় নাম উঠবে?',
+    a: 'মুখ্যমন্ত্রীর ঘোষণা অনুযায়ী যুব কল্যাণ দপ্তর প্রতি ১৫ দিন অন্তর তালিকা সংশোধন করবে। ‘আপনার সরকার আপনার পাশে’ বা CMO গ্রিভেন্স সেলে নথি জমা পড়ার পর দপ্তরীয় যাচাই শেষে পরবর্তী সংশোধিত তালিকায় যোগ্য নাম তোলা হবে।'
+  }
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  headline={headline}
+  description={description}
+  keywords={keywords}
+  bnPath="/how-to-apply/"
+  hasEnglish={true}
+  type="article"
+  publishedDate={REVIEW_DATE}
+  lastUpdated={REVIEW_DATE}
+>
+  <GuideShell
+    lang={lang}
+    heading="ভরসা প্রকল্পে আবেদন ও আগের নথি যাচাই"
+    lede="আগে বাংলার যুবসাথীতে আবেদন করে থাকলে কোন তথ্য যাচাই করবেন এবং নতুনদের জন্য কোন পথের কথা ঘোষণা করা হয়েছে, তা দেখুন।"
+    breadcrumbs={[{ href: '/', label: 'প্রথম পাতা' }, { href: '/how-to-apply/', label: 'আবেদন পদ্ধতি' }]}
+    kpis={kpis}
+    jumps={jumps}
+  >
+    <Notice variant="pending" lang={lang} label="অনলাইন পোর্টাল সম্পর্কিত বাস্তব অবস্থা">
+      <p>
+        ২৫ নভেম্বর ২০২৬ পর্যন্ত নবান্ন বা যুব কল্যাণ দপ্তর ভরসা প্রকল্পের জন্য স্বতন্ত্র কোনো নতুন
+        অনলাইন আবেদন পোর্টাল বা ডাউনলোডযোগ্য অফলাইন ফর্ম PDF প্রকাশ করেনি। কোনো বেসরকারি ব্লগে
+        “Apply Now” বা “Download Bharosa Form” বাটন দেখলে সেটি অফিশিয়াল নয়।
+      </p>
+    </Notice>
+
+    <details class="toc-box" open>
+      <summary>
+        <span>এই পাতার সূচিপত্র</span>
+        <span class="toc-toggle" aria-hidden="true"></span>
+      </summary>
+      <ol>
+        {toc.map((s) => (
+          <li><a href={`#${s.id}`}>{s.label}</a></li>
+        ))}
+      </ol>
+    </details>
+
+    <h2 class="sec-h" id="which-track">কোন পথে যাবেন? ৪টি বাস্তব পরিস্থিতির তুলনা</h2>
+    <p>
+      আবেদন করার আগে দেখে নিন নিচের কোন তালিকায় আপনার অবস্থা পড়ছে। সরকারি ঘোষণায় দুই দলের প্রক্রিয়া আলাদা রাখা হয়েছে:
+    </p>
+    <div class="table-scroll" tabindex="0">
+      <table class="info">
+        <thead>
+          <tr>
+            <th scope="col">আপনার বর্তমান অবস্থা</th>
+            <th scope="col">এখন কী করবেন</th>
+            <th scope="col">সর্বশেষ সময় / মাধ্যম</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">আগে ‘বাংলার যুবসাথী’ জমা দিয়েছেন ও সব নথি ঠিক আছে</th>
+            <td>নতুন করে ফর্ম জমা দেওয়ার প্রয়োজন নেই; আপনার পুরানো রসিদ ও ব্যাঙ্ক NPCI লিঙ্ক সুরক্ষিত রাখুন।</td>
+            <td>ডিজিটাইজড তালিকা যাচাই ৩১ ডিসেম্বর ২০২৬ পর্যন্ত (<StatusBadge status="announced" lang={lang} />)</td>
+          </tr>
+          <tr>
+            <th scope="row">আগে নাম তুলেছিলেন, কিন্তু শিক্ষাগত যোগ্যতা দেননি</th>
+            <td>মাধ্যমিক / স্নাতক / সরকারি ITI পাশের সার্টিফিকেট আপডেটের নির্ধারিত ব্যবস্থায় নথি জমা দিন।</td>
+            <td>৩১ ডিসেম্বর ২০২৬-এর মধ্যে যাচাই পর্বে (<StatusBadge status="announced" lang={lang} />)</td>
+          </tr>
+          <tr>
+            <th scope="row">আগে কখনো আবেদন করেননি বা যোগ্য হয়েও নাম বাদ গেছে</th>
+            <td>বয়স (২১–৪৫), ঠিকানা ও পাশের নথি নিয়ে সরকারি ক্যাম্প বা CMO গ্রিভেন্স চ্যানেলে আবেদন করুন।</td>
+            <td>‘আপনার সরকার আপনার পাশে’ / CMO সেল (<StatusBadge status="announced" lang={lang} />)</td>
+          </tr>
+          <tr>
+            <th scope="row">অন্নপূর্ণা যোজনা (₹৩,০০০) পাচ্ছেন বা মাধ্যমিক পাশ নন</th>
+            <td>ভরসা প্রকল্পের তালিকা থেকে আলাদা করা হচ্ছে; অন্নপূর্ণা প্রাপকদের আগের ₹৩,০০০ ভাতা চালু থাকবে।</td>
+            <td>স্ক্রিনিংয়ে বাদ পড়েছে (<StatusBadge status="announced" lang={lang} />)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="sec-h" id="old-applicants">১. আগে ‘বাংলার যুবসাথী’ ফর্ম জমা দিয়ে থাকলে কী করবেন</h2>
+    <p>
+      <StatusBadge status={scheme.applicationChannels.existingApplicants.status} lang={lang} />{' '}
+      পূর্ববর্তী সরকারের সময় নথিভুক্ত প্রায় <strong>৫৪ লক্ষ আবেদনকারীর</strong> ডেটাবেস যুব কল্যাণ
+      দপ্তরের হাতে রয়েছে এবং ৩১ ডিসেম্বর ২০২৬ পর্যন্ত তা মিলিয়ে দেখা হচ্ছে। যাঁদের নাম ইতিমধ্যে
+      ডিজিটাইজড তালিকায় আছে, তাঁদের মূল করণীয় তিনটি:
+    </p>
+    <ol>
+      <li>
+        <strong>পুরানো অ্যাকনলেজমেন্ট রসিদ বা অ্যাপ্লিকেশন নম্বর হাতে রাখা:</strong> ভবিষ্যতে{' '}
+        <a href="/status-check/">সরকারি স্ট্যাটাস পোর্টাল</a> চালু হলে অথবা ব্লক/পুরসভা অফিসে খোঁজ
+        নিতে হলে ওই রেজিস্ট্রেশন নম্বর কাজে লাগবে।
+      </li>
+      <li>
+        <strong>শিক্ষাগত যোগ্যতার শ্রেণি মিলিয়ে নেওয়া:</strong> ভরসা প্রকল্পে প্রথম ১৫ মাসে স্নাতক ও
+        সরকারি ITI/ভোকেশনাল পাশদের ₹২,০০০ এবং নন-গ্র্যাজুয়েটদের ₹১,৫০০ দেওয়া হবে। যাঁরা আগে
+        মাধ্যমিক বা ডিগ্রির তথ্য দেননি, দপ্তরীয় নির্দেশ অনুযায়ী সেই নথি জমা না দিলে সঠিক ভাতা শ্রেণি
+        নির্ধারণ হবে না।
+      </li>
+      <li>
+        <strong>ব্যাঙ্ক অ্যাকাউন্ট ও আধার সিডিং সক্রিয় রাখা:</strong> যে ব্যাঙ্ক অ্যাকাউন্ট আগে
+        দিয়েছিলেন সেটি যেন কেওয়াইসি (KYC) বাকি থাকার কারণে বন্ধ (dormant) না হয়ে থাকে। এ বিষয়ে
+        দেখুন <a href="/documents/">আধার-NPCI ব্যাঙ্ক লিঙ্ক যাচাই গাইড</a>।
+      </li>
+    </ol>
+
+    <h2 class="sec-h" id="new-applicants">২. নতুন আবেদন বা বাদ পড়া প্রার্থীরা কীভাবে আবেদন করবেন</h2>
+    <p>
+      <StatusBadge status={scheme.applicationChannels.newApplicants.status} lang={lang} />{' '}
+      যাঁরা আগে যুবসাথীতে ফর্ম তোলার সুযোগ পাননি, অথবা যাঁদের নাম ভুলবশত বাদ পড়েছে, তাঁদের জন্য ২৩
+      নভেম্বরের বৈঠকে নির্দিষ্ট সরকারি মাধ্যমের কথা বলা হয়েছে:
+    </p>
+    <ol>
+      <li>
+        <strong>যোগ্যতা মিলিয়ে নিন:</strong> পশ্চিমবঙ্গের স্থায়ী বাসিন্দা হতে হবে, বয়স ২১ থেকে ৪৫-এর
+        মধ্যে থাকতে হবে, ন্যূনতম মাধ্যমিক পাশ হতে হবে এবং পরিবারে দুজনের বেশি এই ভাতা নিতে পারবেন না
+        (আগেই দেখে নিতে ব্যবহার করুন <a href="/eligibility-checker/">যোগ্যতা যাচাই টুল</a>)।
+      </li>
+      <li>
+        <strong>নথিপত্রের ফোল্ডার তৈরি রাখুন:</strong> মাধ্যমিক অ্যাডমিট (বয়সের প্রমাণ), সর্বোচ্চ
+        শিক্ষাগত শংসাপত্র (স্নাতক বা সরকারি ITI হলে সেটি অবশ্যই), আধার কার্ড, ভোটার/রেশন কার্ড ও আধার-যুক্ত
+        ব্যাঙ্ক পাসবইয়ের কপি সাথে রাখুন (<a href="/document-checklist/">নথি চেকলিস্ট দেখুন</a>)।
+      </li>
+      <li>
+        <strong>‘আপনার সরকার আপনার পাশে’ ক্যাম্প বা CMO গ্রিভেন্স সেলে জমা:</strong> ক্যাম্প সূচি বা{' '}
+        <a href="https://cmo.wb.gov.in/" rel="noopener noreferrer external" target="_blank">cmo.wb.gov.in</a>
+        / স্থানীয় BDO ও SDO যুব কল্যাণ দপ্তরের মাধ্যমে আবেদন জমা দিলে যুব কল্যাণ দপ্তর তা খতিয়ে
+        দেখবে। <em>বিঃদ্রঃ:</em> অনেকেই <code>apas.wb.gov.in</code> (আমাদের পাড়া আমাদের সমাধান)-কে
+        যুবসাথীর নতুন অনলাইন ফর্ম পোর্টাল ভেবে খোঁজেন—সেটি মূলত এলাকার ক্যাম্প ও পাড়ার সমস্যার পোর্টাল,
+        ভরসা প্রকল্পের আলাদা ফর্ম সাইট এখনো বিজ্ঞাপিত হয়নি।
+      </li>
+    </ol>
+
+    <h2 class="sec-h" id="scam-alert">ভুয়ো অনলাইন ফর্ম ও ‘ভরসা কার্ড’ জালিয়াতি চেনার উপায়</h2>
+    <p>
+      নতুন সরকারি প্রকল্প ঘোষণার পরেই অনলাইনে প্রতারকদের দৌরাত্ম্য বাড়ে। নিচের সংকেতগুলো দেখলেই বুঝবেন লিঙ্কটি ভুয়ো:
+    </p>
+    <ul>
+      <li>
+        কোনো <code>.com</code>, <code>.in</code> বা <code>.co.in</code> ব্লগে সরাসরি আপনার <strong>আধার নম্বর, OTP, ব্যাঙ্ক অ্যাকাউন্ট বা মোবাইল নম্বর</strong> চাইলে—সরকারি অনুমোদিত <code>.gov.in</code> পোর্টাল ছাড়া কোথাও তা দেবেন না।
+      </li>
+      <li>
+        WhatsApp-এ কোনো <code>.apk</code> অ্যাপ ডাউনলোড করে “ভরসা কার্ড” বানানোর মেসেজ এলে কখনোই ইনস্টল করবেন না।
+      </li>
+      <li>
+        ফর্ম ফিলাপ করে নাম তুলে দেওয়ার বিনিময়ে কেউ ₹৫০ থেকে ₹৫০০ বা কমিশন চাইলে—সব সরকারি কল্যাণ প্রকল্পের আবেদন সম্পূর্ণ বিনামূল্যে হয়।
+      </li>
+    </ul>
+
+    <div class="content-card">
+      <h3>আরও দেখুন</h3>
+      <p style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:0;">
+        <a class="btn-link" href="/eligibility-checker/">যোগ্যতা যাচাই টুল</a>
+        <a class="btn-link btn-link--secondary" href="/status-check/">সরকারি পোর্টাল ও স্ট্যাটাস গাইড</a>
+        <a class="btn-link btn-link--secondary" href="/dbt-link/">DBT আধার-ব্যাঙ্ক লিঙ্ক গাইড</a>
+        <a class="btn-link btn-link--secondary" href="/documents/">প্রয়োজনীয় নথি গাইড</a>
+      </p>
+    </div>
+
+    <section id="apply-faq">
+      <FAQ items={applyFaqs} lang={lang} title="আবেদন পদ্ধতি নিয়ে সচরাচর জিজ্ঞাসিত প্রশ্ন" />
+    </section>
+
+    <SourceList
+      lang={lang}
+      ids={['indian_express_2026_11_23', 'etv_bharat_2026_11_23', 'eisamay_2026_11_23', 'wb_cmo_portal', 'wb_youth_sports_portal']}
+    />
+  </GuideShell>
+</BaseLayout>

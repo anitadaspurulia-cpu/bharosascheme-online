@@ -1,0 +1,179 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GuideShell from '@/components/GuideShell.astro';
+import Notice from '@/components/Notice.astro';
+import FAQ, { type FAQItem } from '@/components/FAQ.astro';
+import SourceList from '@/components/SourceList.astro';
+import { REVIEW_DATE } from '@/data/scheme';
+
+const lang = 'en' as const;
+const title = 'DBT Aadhaar Link Online & NPCI Bank Seeding Status Check 2026';
+const headline =
+  'How to Link DBT with Bank Account & Check NPCI Aadhaar Seeding Status 2026 (Bharosa Guide)';
+const description =
+  'Step-by-step guide to DBT Aadhaar link & NPCI bank seeding status check online via official myaadhaar.uidai.gov.in and npci.org.in for West Bengal Bharosa payouts.';
+const keywords = [
+  'dbt aadhaar link',
+  'dbt link online',
+  'dbt npci link',
+  'npci dbt link bank account',
+  'how to check dbt linked account online',
+  'how to activate dbt in bank account',
+  'bharosa scheme in west bengal'
+];
+
+const kpis = [
+  { label: 'Official Status Check', value: 'myaadhaar.uidai.gov.in' },
+  { label: 'Active Bank Rule', value: 'Only 1 Mapped Account' },
+  { label: 'Bharosa Transfer Window', value: '2nd Week via DBT' }
+];
+
+const jumps = [
+  { href: '#kyc-vs-dbt', label: 'KYC vs DBT Seeding' },
+  { href: '#check-online', label: 'Check Status Online' },
+  { href: '#activate-bank', label: 'Fix Inactive Status' },
+  { href: '#dbt-faq', label: 'DBT Seeding FAQ' }
+];
+
+const toc = [
+  { id: 'kyc-vs-dbt', label: 'Aadhaar KYC Link vs NPCI DBT Mapping — Why Payouts Fail' },
+  { id: 'check-online', label: 'Check DBT Bank Seeding Status on Official UIDAI & NPCI Portals' },
+  { id: 'activate-bank', label: 'How to Activate or Switch Your DBT Bank Account' },
+  { id: 'dbt-faq', label: 'DBT & NPCI Bank Seeding FAQ' }
+];
+
+const dbtFaqs: FAQItem[] = [
+  {
+    q: 'If my Aadhaar is already linked for bank KYC, do I still need NPCI DBT seeding?',
+    a: 'Yes. Standard Aadhaar KYC merely verifies identity with your bank. Receiving Direct Benefit Transfers under Bharosa or other welfare schemes requires active mapping on the NPCI Aadhaar Mapper — and only one bank account stays active at a time.'
+  },
+  {
+    q: 'Where can I check my DBT bank seeding status online safely?',
+    a: 'Check solely via the official UIDAI myAadhaar portal (myaadhaar.uidai.gov.in → Bank Seeding Status) or NPCI BASE (npci.org.in → Consumer → Bharat Aadhaar Seeding Enabler). Never enter Aadhaar or OTPs on third-party blogs.'
+  },
+  {
+    q: 'How do I activate DBT in my bank account before January 2027 payouts?',
+    a: 'Visit your preferred active savings account branch with your Aadhaar copy and passbook, ask for the Aadhaar-NPCI Mapping Consent Form, ensure your KYC is active (not dormant), and submit the seeding request.'
+  },
+  {
+    q: 'I hold two bank accounts — which account receives Bharosa DBT credits?',
+    a: 'Under NPCI Aadhaar-based DBT routing, funds credit automatically to whichever active bank account was last seeded onto the NPCI mapper, not necessarily an older unmapped account.'
+  }
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  headline={headline}
+  description={description}
+  keywords={keywords}
+  bnPath="/dbt-link/"
+  hasEnglish={true}
+  type="article"
+  publishedDate={REVIEW_DATE}
+  lastUpdated={REVIEW_DATE}
+>
+  <GuideShell
+    lang={lang}
+    heading="DBT Aadhaar Link & NPCI Bank Seeding Status Check 2026"
+    lede="Bharosa Scheme monthly transfers are scheduled for the second week of each month via Direct Benefit Transfer (DBT). Make sure your active account is seeded on the NPCI mapper using official government portals—not third-party links."
+    breadcrumbs={[
+      { href: '/en/', label: 'Home' },
+      { href: '/en/documents/', label: 'Documents' },
+      { href: '/en/dbt-link/', label: 'DBT Link' }
+    ]}
+    kpis={kpis}
+    jumps={jumps}
+  >
+    <Notice variant="pending" lang={lang} label="Security Reminder">
+      <p>
+        Never submit your 12-digit Aadhaar, bank account number, or OTPs on third-party websites.
+        Verify bank seeding strictly through official{' '}
+        <a href="https://myaadhaar.uidai.gov.in/" rel="noopener noreferrer external" target="_blank">myaadhaar.uidai.gov.in</a>,{' '}
+        <a href="https://www.npci.org.in/" rel="noopener noreferrer external" target="_blank">npci.org.in</a>,{' '}
+        or directly inside your bank branch.
+      </p>
+    </Notice>
+
+    <details class="toc-box" open>
+      <summary>
+        <span>On this page</span>
+        <span class="toc-toggle" aria-hidden="true"></span>
+      </summary>
+      <ol>
+        {toc.map((s) => (
+          <li><a href={`#${s.id}`}>{s.label}</a></li>
+        ))}
+      </ol>
+    </details>
+
+    <h2 class="sec-h" id="kyc-vs-dbt">Aadhaar KYC Link vs NPCI DBT Seeding</h2>
+    <div class="table-scroll" tabindex="0">
+      <table class="info">
+        <thead>
+          <tr>
+            <th scope="col">Feature</th>
+            <th scope="col">Basic Aadhaar KYC</th>
+            <th scope="col">NPCI Aadhaar DBT Mapping</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Purpose</th>
+            <td>Bank identity compliance for normal transactions</td>
+            <td>Mandatory routing table for receiving Bharosa &amp; state DBT funds</td>
+          </tr>
+          <tr>
+            <th scope="row">Accounts Allowed</th>
+            <td>Multiple bank accounts can hold Aadhaar KYC</td>
+            <td>Strictly <strong>1 account</strong> stays mapped actively at a time</td>
+          </tr>
+          <tr>
+            <th scope="row">Payout Routing</th>
+            <td>Credits fail if DBT mapper is inactive or points to a closed account</td>
+            <td>Credits go automatically to your most recently seeded bank account</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="sec-h" id="check-online">How to Check DBT Linked Bank Account Online</h2>
+    <ol>
+      <li>
+        Open the official UIDAI portal:{' '}
+        <a href="https://myaadhaar.uidai.gov.in/" rel="noopener noreferrer external" target="_blank">myaadhaar.uidai.gov.in</a>{' '}
+        and sign in via Aadhaar + OTP to open <strong>Bank Seeding Status</strong>.
+      </li>
+      <li>
+        Confirm whether your status reads <strong>Active</strong> and check that the displayed bank name matches your active savings account.
+      </li>
+      <li>
+        Alternatively, check consumer seeding history on{' '}
+        <a href="https://www.npci.org.in/" rel="noopener noreferrer external" target="_blank">npci.org.in</a>{' '}
+        under <em>Consumer → Bharat Aadhaar Seeding Enabler (BASE)</em>.
+      </li>
+    </ol>
+
+    <h2 class="sec-h" id="activate-bank">Fixing Inactive Status or Switching Banks</h2>
+    <ul>
+      <li>Visit your preferred active bank branch with Aadhaar copy and savings passbook.</li>
+      <li>Ask for and submit the <strong>Aadhaar-NPCI Mapping Consent Form</strong> and verify KYC is active (not dormant).</li>
+      <li>Recheck <a href="/en/documents/">Documents Required</a> and <a href="/en/status-check/">Status Check Guide</a> once seeding updates.</li>
+    </ul>
+
+    <div class="content-card">
+      <h3>Related Readiness Guides</h3>
+      <p style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:0;">
+        <a class="btn-link" href="/en/document-checklist/">Open Document Checklist</a>
+        <a class="btn-link btn-link--secondary" href="/en/how-to-apply/">How to Apply &amp; Dec 31 Check</a>
+        <a class="btn-link btn-link--secondary" href="/en/status-check/">Status Check Guide</a>
+      </p>
+    </div>
+
+    <section id="dbt-faq">
+      <FAQ items={dbtFaqs} lang={lang} title="DBT & NPCI Seeding FAQ" />
+    </section>
+
+    <SourceList lang={lang} ids={['uidai_myaadhaar', 'npci_portal', 'dbt_bharat_portal', 'eisamay_2026_11_23']} />
+  </GuideShell>
+</BaseLayout>

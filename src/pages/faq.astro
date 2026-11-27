@@ -1,0 +1,83 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GuideShell from '@/components/GuideShell.astro';
+import Notice from '@/components/Notice.astro';
+import FAQ from '@/components/FAQ.astro';
+import SourceList from '@/components/SourceList.astro';
+import { FAQS, REVIEW_DATE } from '@/data/scheme';
+import { formatDisplayDate } from '@/i18n/ui';
+
+const lang = 'bn' as const;
+const title = 'ভরসা প্রকল্পের প্রশ্নোত্তর ও প্রকল্পের পার্থক্য';
+const headline = 'ভরসা প্রকল্পের সাধারণ প্রশ্নোত্তর';
+const description =
+  'ভরসা প্রকল্পের যোগ্যতা, ভাতা ও আবেদনের পথ জানুন। আগের বাংলার যুবসাথী এবং যুবশক্তি ভরসা কার্ডের প্রস্তাবের সঙ্গে পার্থক্য দেখুন।';
+const keywords = [
+  'bharosa scheme in west bengal',
+  'banglar yuba sathi scheme'
+];
+
+const kpis = [
+  { label: 'যাচাইকৃত প্রশ্নোত্তর', value: `${FAQS.bn.length}টি মূল প্রশ্ন` },
+  { label: 'সর্বশেষ তথ্য যাচাই', value: formatDisplayDate(REVIEW_DATE, lang) },
+  { label: 'ভিত্তি', value: '২৩ নভেম্বরের মন্ত্রিসভা সিদ্ধান্ত' }
+];
+
+const jumps = [
+  { href: '#faq-list', label: 'প্রশ্নোত্তর তালিকা' },
+  { href: '#next-tools', label: 'সহায়ক টুলস ও গাইড' },
+  { href: '#sources', label: 'সরকারি ও সংবাদ সূত্র' }
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  headline={headline}
+  description={description}
+  keywords={keywords}
+  bnPath="/faq/"
+  hasEnglish={true}
+  type="article"
+  publishedDate={REVIEW_DATE}
+  lastUpdated={REVIEW_DATE}
+>
+  <GuideShell
+    lang={lang}
+    heading="ভরসা প্রকল্পের সাধারণ প্রশ্নোত্তর"
+    lede="ভরসার ভাতা, আবেদন ও যাচাই নিয়ে প্রশ্নের উত্তর দেখুন। আগের বাংলার যুবসাথী এবং যুবশক্তির প্রস্তাবের সম্পর্কও জানুন।"
+    breadcrumbs={[{ href: '/', label: 'প্রথম পাতা' }, { href: '/faq/', label: 'FAQ' }]}
+    kpis={kpis}
+    jumps={jumps}
+  >
+    <Notice variant="announced" lang={lang}>
+      <p>
+        এই পৃষ্ঠার সমস্ত উত্তর ২৩ নভেম্বর ২০২৬-এ রাজ্য মন্ত্রিসভার ঘোষিত সিদ্ধান্ত ও প্রাথমিক সংবাদ
+        প্রতিবেদনের ভিত্তিতে সংকলিত। যুব কল্যাণ দপ্তরের আনুষ্ঠানিক গেজেট/GO প্রকাশিত হলে অপেক্ষমাণ
+        নিয়মগুলো (যেমন পারিবারিক আয়সীমা) আপডেট করা হবে।
+      </p>
+    </Notice>
+
+    <h2 class="sec-h" id="faq-list">সর্বাধিক জিজ্ঞাসিত প্রশ্নোত্তর</h2>
+    <FAQ items={FAQS.bn} lang={lang} includeHeading={false} />
+
+    <div class="content-card" id="next-tools">
+      <h3>নিজের তথ্য যাচাই করতে চান?</h3>
+      <p>
+        প্রাথমিক যোগ্যতা, ১৫ মাসের ভাতার হিসাব বা নথি প্রস্তুতি যাচাই করতে আমাদের ব্রাউজার-ভিত্তিক
+        টুলগুলো ব্যবহার করুন — কোনো তথ্য সার্ভারে পাঠানো হয় না।
+      </p>
+      <p style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:0;">
+        <a class="btn-link" href="/eligibility-checker/">যোগ্যতা যাচাই টুল</a>
+        <a class="btn-link btn-link--secondary" href="/benefit-calculator/">ভাতা ক্যালকুলেটর</a>
+        <a class="btn-link btn-link--secondary" href="/status-check/">স্ট্যাটাস ও .gov.in গাইড</a>
+      </p>
+    </div>
+
+    <div id="sources">
+      <SourceList
+        lang={lang}
+        ids={['indian_express_2026_11_23', 'the_hindu_2026_11_23', 'eisamay_2026_11_23', 'etv_bharat_2026_11_23']}
+      />
+    </div>
+  </GuideShell>
+</BaseLayout>

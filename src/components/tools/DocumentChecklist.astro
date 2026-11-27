@@ -1,0 +1,231 @@
+---
+import { type Lang } from '@/i18n/ui';
+import { scheme } from '@/data/scheme';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const bn = lang === 'bn';
+const { official, preparatory } = scheme.requiredDocuments;
+---
+<section class="chk" id="document-checklist" data-lang={lang}>
+  <h2>{bn ? 'নথিপত্র প্রস্তুতির চেকলিস্ট' : 'Document Readiness Checklist'}</h2>
+  <p>
+    {bn
+      ? 'এই তালিকাটি আপনার নথি প্রস্তুতির সুবিধার জন্য। কোনো নথি আপলোড হয় না — টিক চিহ্ন কেবল আপনার নিজের ব্রাউজারে (localStorage) সংরক্ষিত থাকে।'
+      : 'Use this checklist to prepare your records. No documents are uploaded — checked items stay strictly in your own browser.'}
+  </p>
+
+  {official.length > 0 && (
+    <div class="chk__group">
+      <h3>{bn ? 'মন্ত্রিসভা / সরকারি ঘোষণায় উল্লিখিত নথি' : 'Referenced in Official Announcements'}</h3>
+      <ul class="chk__list">
+        {official.map((d, i) => (
+          <li>
+            <label>
+              <input type="checkbox" data-key={`off-${i}`} />
+              <span>{d[lang]}</span>
+            </label>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+
+  <div class="chk__group">
+    <h3>{bn ? 'প্রস্তুতির জন্য সহায়ক নথি (চূড়ান্ত GO অপেক্ষমাণ)' : 'Suggested Preparatory Records (Subject to Final GO)'}</h3>
+    <ul class="chk__list">
+      {preparatory.map((d, i) => (
+        <li>
+          <label>
+            <input type="checkbox" data-key={`prep-${i}`} />
+            <span>
+              {d[lang]}
+              {d.note && <small class="chk__sub"> — {d.note[lang]}</small>}
+            </span>
+          </label>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="chk__actions no-print">
+    <button type="button" data-action="print">{bn ? 'প্রিন্ট করুন' : 'Print checklist'}</button>
+    <button type="button" data-action="reset" class="btn-secondary">{bn ? 'রিসেট' : 'Reset'}</button>
+    <span class="chk__progress" aria-live="polite"></span>
+  </div>
+
+  <p class="chk__note">
+    {bn
+      ? 'সতর্কতা: চূড়ান্ত সরকারি নির্দেশিকা (GO) প্রকাশিত হলে অফিসিয়াল নথির তালিকা এখানে হালনাগাদ করা হবে। কোনো বেসরকারি সাইটে আধার বা ব্যাঙ্ক নথি আপলোড করবেন না।'
+      : 'Warning: Final required attachments will be confirmed in the departmental GO. Never upload Aadhaar or bank documents to unofficial websites.'}
+  </p>
+</section>
+
+<script>
+  const root = document.getElementById('document-checklist');
+  if (root) {
+    const key = 'bharosa.chk.v1';
+    const bn = root.dataset.lang === 'bn';
+    const boxes = root.querySelectorAll<HTMLInputElement>('input[type="checkbox"]');
+    const progress = root.querySelector<HTMLElement>('.chk__progress');
+
+    const store = () => {
+      try {
+        const data: Record<string, boolean> = {};
+        boxes.forEach((b) => {
+          if (b.dataset.key) data[b.dataset.key] = b.checked;
+        });
+        localStorage.setItem(key, JSON.stringify(data));
+      } catch {
+        // localStorage unavailable (private browsing)
+      }
+    };
+
+    const restore = () => {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return;
+        const data = JSON.parse(raw) as Record<string, boolean>;
+        boxes.forEach((b) => {
+          if (b.dataset.key && data[b.dataset.key]) b.checked = true;
+        });
+      } catch {
+        // ignore invalid stored payload
+      }
+    };
+
+    const updateProgress = () => {
+      const total = boxes.length;
+      const done = Array.from(boxes).filter((b) => b.checked).length;
+      if (progress) {
+        progress.textContent = bn
+          ? `প্রস্তুত: ${done} / ${total}`
+          : `Ready: ${done} / ${total}`;
+      }
+    };
+
+    boxes.forEach((b) =>
+      b.addEventListener('change', () => {
+        store();
+        updateProgress();
+      })
+    );
+
+    root.querySelector('button[data-action="reset"]')?.addEventListener('click', () => {
+      boxes.forEach((b) => {
+        b.checked = false;
+      });
+      try {
+        localStorage.removeItem(key);
+      } catch {
+        // ignore
+      }
+      updateProgress();
+    });
+
+    root.querySelector('button[data-action="print"]')?.addEventListener('click', () => {
+      window.print();
+    });
+
+    restore();
+    updateProgress();
+  }
+</script>
+
+<style>
+  .chk {
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent-600);
+    background: var(--surface);
+    padding: var(--space-5);
+    border-radius: var(--radius);
+    margin: var(--space-5) 0;
+  }
+  .chk h2 {
+    margin-top: 0;
+  }
+  .chk__group {
+    margin-top: var(--space-5);
+  }
+  .chk__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .chk__list label {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    min-height: 44px;
+    padding: 12px 8px;
+    margin: 0 -8px;
+    border-bottom: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background-color var(--ease);
+  }
+  .chk__list label:hover {
+    background: var(--surface-2);
+  }
+  .chk__list input {
+    margin-top: 4px;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: var(--accent-600);
+  }
+  .chk__sub {
+    color: var(--ink-500);
+    font-size: 13px;
+  }
+  .chk__actions {
+    display: flex;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .chk__actions button {
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 16px;
+    min-height: 44px;
+    border-radius: var(--radius);
+    border: 1px solid var(--accent-600);
+    background: var(--accent-600);
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color var(--ease), border-color var(--ease);
+  }
+  .chk__actions button:hover {
+    background: var(--accent-700);
+    border-color: var(--accent-700);
+  }
+  .chk__actions .btn-secondary {
+    background: var(--surface);
+    color: var(--ink-900);
+    border-color: var(--line-strong);
+  }
+  .chk__actions .btn-secondary:hover {
+    background: var(--surface-2);
+    color: var(--accent-600);
+    border-color: var(--accent-600);
+  }
+  .chk__progress {
+    font-family: var(--font-latin);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-700);
+    margin-left: auto;
+  }
+  .chk__note {
+    color: var(--ink-500);
+    font-size: 13px;
+    margin-top: var(--space-4);
+    margin-bottom: 0;
+  }
+</style>

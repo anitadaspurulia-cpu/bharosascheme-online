@@ -1,0 +1,213 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GuideShell from '@/components/GuideShell.astro';
+import Notice from '@/components/Notice.astro';
+import FAQ, { type FAQItem } from '@/components/FAQ.astro';
+import SourceList from '@/components/SourceList.astro';
+import { REVIEW_DATE, scheme } from '@/data/scheme';
+
+const lang = 'bn' as const;
+const title = 'ভরসা প্রকল্পের আবেদন যাচাই ও স্ট্যাটাস গাইড';
+const headline = 'ভরসা প্রকল্পের স্ট্যাটাস গাইড';
+const description =
+  'ভরসা প্রকল্পের আবেদন যাচাই, আগের যুবসাথীর পোর্টাল এবং সরকারি তথ্য কোথায় পাবেন তা জানুন।';
+const keywords = [
+  'official website of banglar yuva sathi',
+  'banglar yuba sathi scheme',
+  'bharosa scheme in west bengal'
+];
+
+const verification = scheme.timeline.find((event) => event.id === 'verification');
+const statusPortal = scheme.applicationChannels.officialStatusPortalUrl;
+const kpis = [
+  { label: 'আলাদা ভরসা স্ট্যাটাস পোর্টাল', value: statusPortal.value ? 'সরকারি লিঙ্ক প্রকাশিত' : 'সরকারি লিঙ্কের অপেক্ষায়' },
+  { label: 'আগের আবেদন যাচাই', value: verification?.dateLabel[lang] ?? '' }
+].filter(({ value }) => value);
+
+const jumps = [
+  { href: '#portal-status', label: 'আসল .gov.in পোর্টাল' },
+  { href: '#ssl-warning', label: 'সাইট না খুললে কী করবেন' },
+  { href: '#npci-dbt', label: 'ব্যাঙ্ক আধার DBT চেক' },
+  { href: '#status-faq', label: 'স্ট্যাটাস সংক্রান্ত প্রশ্ন' }
+];
+
+const toc = [
+  { id: 'portal-status', label: 'কোন সরকারি পোর্টালে কোন তথ্য পাওয়া যাবে?' },
+  { id: 'ssl-warning', label: 'yubasathi বা cmo সাইট না খুললে / এরর দেখালে কী করবেন' },
+  { id: 'npci-dbt', label: 'জানুয়ারি ২০২৭-এর আগে ব্যাঙ্কের আধার-DBT স্ট্যাটাস কীভাবে দেখবেন' },
+  { id: 'status-faq', label: 'স্ট্যাটাস চেক নিয়ে সাধারণ প্রশ্ন' }
+];
+
+const statusFaqs: FAQItem[] = [
+  {
+    q: 'অনেক ওয়েবসাইটে “আধার নম্বর দিয়ে ভরসা স্ট্যাটাস চেক করুন” দেখাচ্ছে—এগুলো কি আসল?',
+    a: 'না। ২৫ নভেম্বর ২০২৬ পর্যন্ত পশ্চিমবঙ্গ সরকার ভরসা প্রকল্পের জন্য আলাদা কোনো অনলাইন স্ট্যাটাস পোর্টাল চালু করেনি। তাই কোনো বেসরকারি সাইটে আধার নম্বর, রেজিস্ট্রেশন আইডি বা OTP দেবেন না।'
+  },
+  {
+    q: 'yubasathi.wb.gov.in খুলতে গেলে ব্রাউজারে নিরাপত্তা সতর্কতা (SSL error) দেখায় কেন?',
+    a: 'আমাদের প্রযুক্তিগত পরীক্ষায় দেখা গেছে কিছু পুরানো রাজ্য সরকারি সার্ভারে লিগ্যাসি TLS কনফিগারেশন থাকে, যা আধুনিক ব্রাউজার বা টুলে সতর্কতা দেখাতে পারে। এতে পোর্টাল নকল প্রমাণ হয় না, তবে অনলাইন সংযোগ সমস্যা থাকলে সরাসরি স্থানীয় BDO/SDO অফিসে খোঁজ নেওয়া নিরাপদ।'
+  },
+  {
+    q: 'যুবশ্রী (employmentbankwb.gov.in)-র স্ট্যাটাস কি ভরসা প্রকল্পে প্রযোজ্য?',
+    a: 'না। employmentbankwb.gov.in হলো শ্রম দপ্তরের পোর্টাল, আর ভরসা প্রকল্প পরিচালনা করবে যুব কল্যাণ ও ক্রীড়া দপ্তর (sportsandyouth.wb.gov.in)। দুটির লগইন বা স্ট্যাটাস এক নয়।'
+  },
+  {
+    q: 'আমার নাম তালিকায় উঠেছে কিনা কবে জানা যাবে?',
+    a: 'পূর্ববর্তী ~৫৪ লক্ষ আবেদনের যাচাই ৩১ ডিসেম্বর ২০২৬ পর্যন্ত চলবে এবং জানুয়ারি ২০২৭ থেকে ভাতা চালুর ঘোষণা হয়েছে। দপ্তরীয় বিজ্ঞপ্তি (GO) প্রকাশিত হলে স্ট্যাটাস দেখার নির্দিষ্ট সরকারি পদ্ধতি পরিষ্কার হবে।'
+  }
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  headline={headline}
+  description={description}
+  keywords={keywords}
+  bnPath="/status-check/"
+  hasEnglish={true}
+  type="article"
+  publishedDate={REVIEW_DATE}
+  lastUpdated={REVIEW_DATE}
+>
+  <GuideShell
+    lang={lang}
+    heading="ভরসা প্রকল্পের স্ট্যাটাস গাইড"
+    lede="আগের বাংলার যুবসাথী নথির খবর কোথায় পাবেন এবং পৃথক ভরসা স্ট্যাটাস পোর্টালের কী অবস্থা, তা দেখুন।"
+    breadcrumbs={[{ href: '/', label: 'প্রথম পাতা' }, { href: '/status-check/', label: 'স্ট্যাটাস চেক' }]}
+    kpis={kpis}
+    jumps={jumps}
+  >
+    <Notice variant="pending" lang={lang} label="স্ট্যাটাস ট্র্যাকার নিয়ে সত্য তথ্য">
+      <p>
+        ২৫ নভেম্বর ২০২৬ পর্যন্ত ‘ভরসা’ প্রকল্পের জন্য স্বতন্ত্র কোনো সরকারি অনলাইন স্ট্যাটাস চেক পোর্টাল
+        ঘোষিত হয়নি। আমাদের সাইটেও কোনো ভুয়া লগইন বা আধার-ট্র্যাকার বক্স রাখা হয়নি। পূর্ববর্তী যুবসাথী
+        তালিকার যাচাই ৩১ ডিসেম্বর ২০২৬ পর্যন্ত চলবে এবং প্রতি ১৫ দিনে যুব কল্যাণ দপ্তর তালিকা হালনাগাদ করবে।
+      </p>
+    </Notice>
+
+    <details class="toc-box" open>
+      <summary>
+        <span>এই পাতার সূচিপত্র</span>
+        <span class="toc-toggle" aria-hidden="true"></span>
+      </summary>
+      <ol>
+        {toc.map((s) => (
+          <li><a href={`#${s.id}`}>{s.label}</a></li>
+        ))}
+      </ol>
+    </details>
+
+    <h2 class="sec-h" id="portal-status">কোন সরকারি .gov.in পোর্টালে কী দেখবেন?</h2>
+    <p>
+      পশ্চিমবঙ্গের সব সরকারি ওয়েবসাইটের শেষে <code>.gov.in</code> বা <code>.wb.gov.in</code> ডোমেইন
+      থাকে। নিচের পাঁচটি অফিসিয়াল পোর্টালের কোনটি কী কাজের জন্য ব্যবহার করবেন তা স্পষ্টভাবে দেখুন:
+    </p>
+    <div class="table-scroll" tabindex="0">
+      <table class="info">
+        <thead>
+          <tr>
+            <th scope="col">সরকারি পোর্টাল</th>
+            <th scope="col">দপ্তর ও কাজের পরিসর</th>
+            <th scope="col">ভরসা প্রকল্পে ভূমিকা</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">
+              <a href="https://sportsandyouth.wb.gov.in/" rel="noopener noreferrer external" target="_blank">
+                sportsandyouth.wb.gov.in
+              </a>
+            </th>
+            <td>পশ্চিমবঙ্গ যুব কল্যাণ ও ক্রীড়া দপ্তর</td>
+            <td>ভরসা প্রকল্পের নোডাল দপ্তর—আনুষ্ঠানিক সরকারি নির্দেশিকা (GO) ও নোটিশ এখানেই প্রকাশের কথা।</td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <a href="https://wb.gov.in/" rel="noopener noreferrer external" target="_blank">
+                wb.gov.in
+              </a>
+            </th>
+            <td>পশ্চিমবঙ্গ সরকারের মূল রাজ্য পোর্টাল</td>
+            <td>নতুন সরকারি বিজ্ঞপ্তি, প্রকল্প লিঙ্ক ও দপ্তরীয় বিজ্ঞপ্তি যাচাইয়ের মূল উৎস।</td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <a href="https://cmo.wb.gov.in/" rel="noopener noreferrer external" target="_blank">
+                cmo.wb.gov.in
+              </a>
+            </th>
+            <td>মুখ্যমন্ত্রীর দপ্তর / আপনার সরকার আপনার পাশে</td>
+            <td>নতুন বা বাদ পড়া প্রার্থীদের আবেদন ও অভিযোগ (গ্রীভেন্স) জানানোর ঘোষিত মাধ্যম।</td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <a href="https://yubasathi.wb.gov.in/" rel="noopener noreferrer external" target="_blank">
+                yubasathi.wb.gov.in
+              </a>
+            </th>
+            <td>পূর্ববর্তী ‘বাংলার যুবসাথী’ পোর্টাল</td>
+            <td>আগের যুবসাথী পর্বের পুরানো পোর্টাল; ভরসা প্রকল্পের চূড়ান্ত স্ট্যাটাস এখানে উঠবে কিনা এখনো বিজ্ঞাপিত নয়।</td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <a href="https://employmentbankwb.gov.in/" rel="noopener noreferrer external" target="_blank">
+                employmentbankwb.gov.in
+              </a>
+            </th>
+            <td>শ্রম দপ্তর (এমপ্লয়মেন্ট ব্যাঙ্ক / যুবশ্রী)</td>
+            <td>এটি শ্রম দপ্তরের আলাদা প্রকল্প—ভরসা প্রকল্পের স্ট্যাটাসের সাথে এর সম্পর্ক নেই।</td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <a href="https://apas.wb.gov.in/" rel="noopener noreferrer external" target="_blank">
+                apas.wb.gov.in
+              </a>
+            </th>
+            <td>আমাদের পাড়া আমাদের সমাধান (APAS ক্যাম্প ও অভিযোগ পোর্টাল)</td>
+            <td>অনেকে “apas wb gov in yuva sathi” লিখে খোঁজেন; এটি স্থানীয় ক্যাম্প ও পাড়ার সমস্যার পোর্টাল (২৫ নভেম্বরে টাইমআউট দেখা গেছে), আলাদা ভরসা স্ট্যাটাস ট্র্যাকার নয়।</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="sec-h" id="ssl-warning">সরকারি সাইট না খুললে বা SSL সতর্কতা দেখালে কী করবেন?</h2>
+    <p>
+      অনেক সময় <code>yubasathi.wb.gov.in</code> বা <code>cmo.wb.gov.in</code>-এ ঢুকতে গেলে মোবাইলে
+      সংযোগ ধীরে লোড হতে পারে বা পুরানো সার্ভার সার্টিফিকেট/TLS সতর্কতা দেখা দিতে পারে। এই সুযোগে
+      প্রতারকরা গুগলে একই নামের নকল <code>.com</code> বা <code>.org</code> সাইট খুলে রাখে।
+    </p>
+    <ul>
+      <li>কখনোই ব্রাউজার অ্যাড্রেস বারে <code>.gov.in</code> ছাড়া অন্য কোনো ঠিকানায় রেজিস্ট্রেশন বা ফোন নম্বর দেবেন না।</li>
+      <li>অনলাইনে সাইট না খুললে বিডিও (BDO) / এসডিও (SDO) অফিস বা নিকটবর্তী ‘আপনার সরকার আপনার পাশে’ শিবির থেকে সরাসরি যাচাই করুন।</li>
+    </ul>
+
+    <h2 class="sec-h" id="npci-dbt">ভাতা শুরুর আগে ব্যাঙ্কের আধার-DBT স্ট্যাটাস নিরাপদে দেখার নিয়ম</h2>
+    <p>
+      সরকারি তালিকা চূড়ান্ত হওয়ার পরেও টাকা আটকে যাওয়ার সবচেয়ে বড় কারণ হলো ব্যাঙ্ক অ্যাকাউন্টের সাথে
+      <strong>NPCI Aadhaar DBT Mapping</strong> না থাকা। এটি আপনি সরকারি পোর্টাল চালু হওয়ার আগেই
+      দু’ভাবে দেখে নিতে পারেন:
+    </p>
+      <ol>
+      <li>নিজের ব্যাঙ্কের শাখায় গিয়ে পাসবুক আপডেট ও e-KYC অবস্থা দেখে জিজ্ঞাসা করুন আপনার অ্যাকাউন্টে “Aadhaar Seeding / NPCI DBT Mapper” সক্রিয় আছে কিনা।</li>
+      <li>অনলাইনে দেখলে কেবলমাত্র ভারত সরকারের <a href="https://myaadhaar.uidai.gov.in/" rel="noopener noreferrer external" target="_blank">myaadhaar.uidai.gov.in</a> বা <a href="https://www.npci.org.in/" rel="noopener noreferrer external" target="_blank">npci.org.in</a> পোর্টালই ব্যবহার করুন—সম্পূর্ণ ধাপ দেখুন <a href="/dbt-link/">DBT আধার-ব্যাঙ্ক লিঙ্ক গাইডে</a>।</li>
+    </ol>
+
+    <div class="content-card">
+      <h3>আগাম প্রস্তুতি নিন</h3>
+      <p style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:0;">
+        <a class="btn-link" href="/how-to-apply/">আবেদন ও ৩১ ডিসেম্বরের যাচাই গাইড</a>
+        <a class="btn-link btn-link--secondary" href="/document-checklist/">নথি চেকলিস্ট খুলুন</a>
+        <a class="btn-link btn-link--secondary" href="/official-resources/">সব সরকারি সূত্র দেখুন</a>
+      </p>
+    </div>
+
+    <section id="status-faq">
+      <FAQ items={statusFaqs} lang={lang} title="স্ট্যাটাস ও পোর্টাল সংক্রান্ত সাধারণ প্রশ্ন" />
+    </section>
+
+    <SourceList
+      lang={lang}
+      ids={['wb_youth_sports_portal', 'wb_portal', 'wb_cmo_portal', 'wb_yubasathi_portal', 'wb_apas_portal', 'wb_employment_bank', 'uidai_myaadhaar', 'npci_portal', 'etv_bharat_2026_11_23']}
+    />
+  </GuideShell>
+</BaseLayout>

@@ -1,0 +1,149 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GuideShell from '@/components/GuideShell.astro';
+import Notice from '@/components/Notice.astro';
+import SourceList from '@/components/SourceList.astro';
+import { REVIEW_DATE } from '@/data/scheme';
+import { SITE } from '@/config/site';
+
+const lang = 'en' as const;
+const title = 'Bharosa Scheme Tools — Checker, Calculator & Checklist';
+const description =
+  'Browser-only Bharosa Scheme tools: preliminary eligibility checker, tiered benefit calculator, and printable document readiness checklist. Zero server tracking.';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description,
+    inLanguage: 'en-IN',
+    url: `${SITE.url}/en/tools/`,
+    dateModified: REVIEW_DATE
+  }
+];
+
+const kpis = [
+  { label: 'Client-Side Utilities', value: '3 Private Tools' },
+  { label: 'Server Uploads & OTP', value: 'Zero Collection' },
+  { label: 'Local Storage', value: 'Checklist Only' }
+];
+
+const jumps = [
+  { href: '#tools-list', label: 'Available Tools' },
+  { href: '#comparison-table', label: 'Comparison Table' },
+  { href: '#privacy-guarantee', label: 'Privacy Promise' }
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  bnPath="/tools/"
+  hasEnglish={true}
+  publishedDate={REVIEW_DATE}
+  lastUpdated={REVIEW_DATE}
+  jsonLd={jsonLd}
+>
+  <GuideShell
+    lang={lang}
+    heading="Bharosa Scheme Browser-Only Tools"
+    lede="Three private, client-side utilities designed around the 23 November 2026 Cabinet parameters — zero server transmission, zero cookies, and no Aadhaar or OTP input."
+    breadcrumbs={[{ href: '/en/', label: 'Home' }, { href: '/en/tools/', label: 'Tools' }]}
+    kpis={kpis}
+    jumps={jumps}
+  >
+    <Notice variant="announced" lang={lang}>
+      <p>
+        These utilities interpret Cabinet-announced parameters and organize your readiness checks.
+        Final eligibility and disbursement remain subject to official departmental verification.
+      </p>
+    </Notice>
+
+    <h2 class="sec-h" id="tools-list">Interactive Utilities</h2>
+    <div class="tool-grid">
+      <section class="content-card">
+        <h3>1. Eligibility Checker</h3>
+        <p>
+          Checks West Bengal residency, age band (21–45), baseline education tier, unemployment status,
+          2-per-family cap, and Annapurna Yojana exclusion locally inside your browser.
+        </p>
+        <p style="margin-bottom:0;">
+          <a class="btn-link" href="/en/eligibility-checker/">Open Eligibility Checker →</a>
+        </p>
+      </section>
+
+      <section class="content-card">
+        <h3>2. Benefit Calculator</h3>
+        <p>
+          Estimates Phase-1 payouts (Rs 2,000 for graduates/govt vocational/ITI and Rs 1,500 for
+          non-graduates over up to 15 months), separating proposed FY 2028–29 rates clearly.
+        </p>
+        <p style="margin-bottom:0;">
+          <a class="btn-link" href="/en/benefit-calculator/">Open Benefit Calculator →</a>
+        </p>
+      </section>
+
+      <section class="content-card">
+        <h3>3. Document Readiness Checklist</h3>
+        <p>
+          Track preparatory documents locally in browser storage with one-click reset and clean print
+          output omitting site navigation chrome.
+        </p>
+        <p style="margin-bottom:0;">
+          <a class="btn-link" href="/en/document-checklist/">Open Document Checklist →</a>
+        </p>
+      </section>
+    </div>
+
+    <h2 class="sec-h" id="comparison-table">How Each Tool Works</h2>
+    <div class="table-scroll" tabindex="0">
+      <table class="info">
+        <thead>
+          <tr>
+            <th>Utility</th>
+            <th>What It Evaluates</th>
+            <th>Data Storage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Eligibility Checker</th>
+            <td>6 Cabinet-announced rules and tentative stipend tier</td>
+            <td>None (in-memory browser evaluation only)</td>
+          </tr>
+          <tr>
+            <th scope="row">Benefit Calculator</th>
+            <td>1–15 month Phase-1 projections &amp; optional FY 2028–29 reference</td>
+            <td>None (no cookies or server requests)</td>
+          </tr>
+          <tr>
+            <th scope="row">Document Checklist</th>
+            <td>Preparatory document items &amp; clean print view</td>
+            <td>Local browser only (<code>bharosa.chk.v1</code>)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="sec-h" id="privacy-guarantee">Privacy &amp; Safety Commitment</h2>
+    <p>
+      BharosaScheme.online never collects Aadhaar numbers, mobile OTPs, bank account numbers, or
+      personal PDFs. Everything runs inside your browser tab; see our{' '}
+      <a href="/en/privacy/">Privacy Policy</a> for full details.
+    </p>
+
+    <SourceList lang={lang} ids={['indian_express_2026_11_23', 'eisamay_2026_11_23', 'etv_bharat_2026_11_23']} />
+  </GuideShell>
+</BaseLayout>
+
+<style>
+  .tool-grid {
+    display: grid;
+    gap: var(--space-4);
+    margin: var(--space-4) 0 var(--space-5);
+  }
+  .tool-grid .content-card {
+    margin: 0;
+  }
+</style>

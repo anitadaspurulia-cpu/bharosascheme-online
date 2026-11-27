@@ -1,0 +1,233 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { SITE } from '@/config/site';
+import { localizePath, t, type Lang } from '@/i18n/ui';
+
+interface Props { lang: Lang }
+
+const { lang } = Astro.props;
+const bn = lang === 'bn';
+const p = (path: string) => localizePath(path, lang);
+const title = bn ? 'যোগাযোগ ও তথ্য সংশোধন' : 'Contact and report a correction';
+const description = bn
+  ? 'ভুল বা পুরোনো তথ্য, সরকারি নির্দেশিকার লিঙ্ক, ওয়েবসাইটে সমস্যা বা গোপনীয়তা সংক্রান্ত প্রশ্ন জানাতে ভরসা প্রকল্পের প্রকাশকের সঙ্গে যোগাযোগ করুন।'
+  : 'Contact BharosaScheme.online to report outdated information, share a government source, flag a broken link or ask a privacy question.';
+const topics = bn
+  ? ['তথ্য সংশোধন / সরকারি GO লিঙ্ক', 'ভাঙা লিঙ্ক বা টুলের ত্রুটি', 'গোপনীয়তা / বিজ্ঞাপন সংক্রান্ত', 'সাধারণ জিজ্ঞাসা']
+  : ['Fact Correction / Official GO Link', 'Broken Link / Tool Issue', 'Privacy / Legal / Advertising', 'General Inquiry'];
+---
+<BaseLayout lang={lang} title={title} description={description} bnPath="/contact/" hasEnglish={true}>
+  <article class="wrap article article--wide">
+    <Breadcrumbs lang={lang} items={[{ href: p('/'), label: t(lang, 'nav.home') }, { href: p('/contact/'), label: t(lang, 'nav.contact') }]} />
+    <header class="article__hdr">
+      <h1>{title}</h1>
+      <p class="lede">{description}</p>
+    </header>
+
+    <div class="contact-grid">
+      <section id="corrections" class="contact-card" aria-labelledby="correction-title">
+        <h2 id="correction-title">{t(lang, 'nav.correction')}</h2>
+        <p>{bn ? 'পৃষ্ঠার লিঙ্ক, যে তথ্যটি বদলানো দরকার এবং সরকারি সূত্র থাকলে সেটির লিঙ্ক দিন।' : 'Include the page link, the claim that needs updating and a government source link if you have one.'}</p>
+        <p>{bn ? 'আপনার বার্তা ও ইমেইল ঠিকানা কীভাবে ব্যবহার করা হয়, জানতে পড়ুন ' : 'For how we use your message and email address, read our '}<a href={p('/privacy/')}>{t(lang, 'nav.privacy')}</a>{bn ? '।' : '.'}</p>
+        <p class="contact-form__hint">
+          {bn ? 'আধার নম্বর, OTP, ব্যাঙ্কের তথ্য বা পরিচয়পত্র পাঠাবেন না।' : 'Please leave Aadhaar numbers, OTPs, bank details and identity documents out of your message.'}
+        </p>
+        {SITE.contactEndpoint ? (
+          <form class="contact-form" action={SITE.contactEndpoint} method="POST">
+            <div class="contact-form-row">
+              <label for="c-name">
+                <span>{bn ? 'আপনার নাম' : 'Your Name'}</span>
+                <input
+                  id="c-name"
+                  type="text"
+                  name="name"
+                  maxlength="100"
+                  autocomplete="name"
+                  placeholder={bn ? 'যেমন: অনির্বাণ দাস' : 'e.g. Anirban Das'}
+                />
+              </label>
+              <label for="c-email">
+                <span>{bn ? 'আপনার ইমেইল' : 'Your Email'}</span>
+                <input
+                  id="c-email"
+                  type="email"
+                  name="email"
+                  required
+                  maxlength="160"
+                  autocomplete="email"
+                  placeholder={bn ? 'আপনার ইমেইল লিখুন' : 'Your email address'}
+                />
+              </label>
+            </div>
+            <label for="c-topic">
+              <span>{bn ? 'বিষয়' : 'Topic'}</span>
+              <select id="c-topic" name="topic" required>
+                {topics.map((topic) => <option value={topic}>{topic}</option>)}
+              </select>
+            </label>
+            <label for="c-msg">
+              <span>{bn ? 'বার্তা ও সূত্রের লিঙ্ক' : 'Message & Source URL'}</span>
+              <textarea
+                id="c-msg"
+                name="message"
+                rows="5"
+                required
+                maxlength="2000"
+                placeholder={bn ? 'আপনার বার্তা লিখুন (সরকারি বিজ্ঞপ্তি থাকলে লিঙ্ক যোগ করুন)...' : 'Write your message cleanly (include official .gov.in notice link if reporting a correction)...'}
+              ></textarea>
+            </label>
+            <div class="contact-actions">
+              <button type="submit">{bn ? 'বার্তা জমা দিন' : 'Submit Message →'}</button>
+              <button type="reset" class="btn-secondary">{bn ? 'রিসেট করুন' : 'Reset'}</button>
+            </div>
+          </form>
+        ) : (
+          <form
+            class="contact-form"
+            id="contact-mailto-form"
+            data-target-email={SITE.email}
+            data-ok-text={bn ? 'আপনার ইমেইল অ্যাপ খোলা হয়েছে। অ্যাপ না খুললে পাশের ঠিকানায় কপি করে পাঠান: ' : 'Email compose draft prepared for your mail app. If no mail client opens, send directly to: '}
+          >
+            <div class="contact-form-row">
+              <label for="c-name">
+                <span>{bn ? 'আপনার নাম' : 'Your Name'}</span>
+                <input
+                  id="c-name"
+                  type="text"
+                  name="name"
+                  required
+                  maxlength="100"
+                  autocomplete="name"
+                  placeholder={bn ? 'যেমন: অনির্বাণ দাস' : 'e.g. Anirban Das'}
+                />
+              </label>
+              <label for="c-email">
+                <span>{bn ? 'আপনার ইমেইল' : 'Your Email'}</span>
+                <input
+                  id="c-email"
+                  type="email"
+                  name="email"
+                  required
+                  maxlength="160"
+                  autocomplete="email"
+                  placeholder={bn ? 'আপনার ইমেইল লিখুন' : 'Your email address'}
+                />
+              </label>
+            </div>
+            <label for="c-topic">
+              <span>{bn ? 'বিষয়' : 'Topic'}</span>
+              <select id="c-topic" name="topic" required>
+                {topics.map((topic) => <option value={topic}>{topic}</option>)}
+              </select>
+            </label>
+            <label for="c-msg">
+              <span>{bn ? 'বার্তা ও সূত্রের লিঙ্ক' : 'Message & Source URL'}</span>
+              <textarea
+                id="c-msg"
+                name="message"
+                rows="5"
+                required
+                maxlength="2000"
+                placeholder={bn ? 'আপনার বার্তা লিখুন (সরকারি বিজ্ঞপ্তি থাকলে লিঙ্ক যোগ করুন)...' : 'Write your message cleanly (include official .gov.in notice link if reporting a correction)...'}
+              ></textarea>
+            </label>
+            <div class="contact-actions">
+              <button type="submit">{bn ? 'ইমেইলে বার্তা পাঠান →' : 'Send via Email App →'}</button>
+              <button type="reset" class="btn-secondary">{bn ? 'রিসেট করুন' : 'Reset'}</button>
+            </div>
+            <p id="c-status" class="contact-status" role="status" hidden></p>
+          </form>
+        )}
+      </section>
+
+      <aside class="contact-sidebar" aria-label={bn ? 'ইমেইল ও সরকারি সহায়তা' : 'Email and government assistance'}>
+        <div class="contact-card">
+          <h2>{bn ? 'সরাসরি ইমেইল' : 'Direct email'}</h2>
+          <p>{bn ? 'সম্পাদনা, গোপনীয়তা ও প্রকাশক সংক্রান্ত প্রশ্নের জন্য এই ঠিকানায় লিখুন।' : 'Use this address for corrections, privacy requests and publisher inquiries.'}</p>
+          <div class="email-pill">
+            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            <button
+              type="button"
+              class="copy-btn"
+              data-copy-email={SITE.email}
+              data-copied={bn ? 'কপি হয়েছে' : 'Copied'}
+              data-copy-failed={bn ? 'ঠিকানাটি নির্বাচন করে কপি করুন।' : 'Select and copy the address manually.'}
+              hidden
+            >{bn ? 'ইমেইল কপি' : 'Copy email'}</button>
+          </div>
+          <p id="contact-copy-status" role="status"></p>
+        </div>
+        <div class="contact-card">
+          <h2>{bn ? 'সরকারি প্রকল্পের সহায়তা' : 'Government scheme assistance'}</h2>
+          <p>{bn ? 'আবেদন, স্ট্যাটাস বা ব্যাঙ্কের সমস্যার জন্য যাচাই করা সরকারি সূত্র ব্যবহার করুন।' : 'For applications, status or bank-link issues, use the verified government resources.'}</p>
+          <a href={p('/official-resources/')}>{t(lang, 'nav.officialResources')} →</a>
+        </div>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-copy-email]');
+  const copyStatus = document.getElementById('contact-copy-status');
+  if (button && copyStatus && navigator.clipboard) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copyEmail ?? '');
+        copyStatus.textContent = button.dataset.copied ?? '';
+      } catch {
+        copyStatus.textContent = button.dataset.copyFailed ?? '';
+      }
+    });
+  }
+
+  const mailtoForm = document.getElementById('contact-mailto-form');
+  const formStatus = document.getElementById('c-status');
+  if (mailtoForm instanceof HTMLFormElement) {
+    mailtoForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!mailtoForm.reportValidity()) return;
+      const fd = new FormData(mailtoForm);
+      const name = String(fd.get('name') ?? '').trim();
+      const email = String(fd.get('email') ?? '').trim();
+      const topic = String(fd.get('topic') ?? '').trim();
+      const message = String(fd.get('message') ?? '').trim();
+      const targetEmail = mailtoForm.dataset.targetEmail ?? '';
+      const subject = `[BharosaScheme.online] ${topic}`;
+      const body = `Name: ${name}\nReply Email: ${email}\nTopic: ${topic}\n\n${message}`;
+      if (formStatus) {
+        formStatus.textContent = `${mailtoForm.dataset.okText ?? ''}${targetEmail}`;
+        formStatus.hidden = false;
+      }
+      window.location.href = `mailto:${targetEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+    mailtoForm.addEventListener('reset', () => {
+      if (formStatus) {
+        formStatus.hidden = true;
+        formStatus.textContent = '';
+      }
+    });
+  }
+</script>
+
+<style>
+  #corrections {
+    scroll-margin-top: 76px;
+  }
+  .contact-card h2 {
+    margin-top: 0;
+  }
+  .contact-grid {
+    align-items: start;
+  }
+  .contact-form {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+  #contact-copy-status:empty {
+    margin: 0;
+  }
+</style>

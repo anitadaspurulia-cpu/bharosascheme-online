@@ -1,0 +1,33 @@
+---
+import { formatDisplayDate, t, type Lang } from '@/i18n/ui';
+import { REVIEW_DATE } from '@/data/scheme';
+
+interface Props {
+  lang: Lang;
+  published?: string;
+  updated?: string;
+  effective?: string;
+}
+
+const { lang, published = REVIEW_DATE, updated = REVIEW_DATE, effective } = Astro.props;
+---
+{effective ? (
+  <p class="meta">
+    {lang === 'bn' ? 'কার্যকর' : 'Effective'}{' '}
+    <time datetime={effective}>{formatDisplayDate(effective, lang)}</time>
+  </p>
+) : (
+<div class="meta">
+  <span>
+    {t(lang, 'meta.published')}:{' '}
+    <time datetime={published}>{formatDisplayDate(published, lang)}</time>
+  </span>
+  <span class="meta__dot" aria-hidden="true">·</span>
+  <span>
+    {t(lang, 'meta.lastUpdated')}:{' '}
+    <time datetime={updated}>{formatDisplayDate(updated, lang)}</time>
+  </span>
+  <span class="meta__dot" aria-hidden="true">·</span>
+  <span>{t(lang, 'meta.reviewedBy')}</span>
+</div>
+)}

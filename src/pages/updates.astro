@@ -1,0 +1,98 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GuideShell from '@/components/GuideShell.astro';
+import Notice from '@/components/Notice.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import SourceList from '@/components/SourceList.astro';
+import { REVIEW_DATE, scheme } from '@/data/scheme';
+import { formatDisplayDate } from '@/i18n/ui';
+
+const lang = 'bn' as const;
+const title = 'ভরসা প্রকল্পের আপডেট ও সরকারি নির্দেশিকার খবর';
+const headline = 'ভরসা প্রকল্পের যাচাই করা আপডেট';
+const description =
+  'ভরসা কর্মসূচি, আগের বাংলার যুবসাথী আবেদনের যাচাই এবং সরকারি নির্দেশিকা নিয়ে তারিখসহ তথ্যসূত্র দেখুন।';
+const keywords = [
+  'bharosa scheme in west bengal',
+  'banglar yuba sathi scheme'
+];
+
+const allSourceIds = Array.from(new Set(scheme.updates.flatMap((u) => u.sourceRefs)));
+
+const cabinet = scheme.timeline.find((event) => event.id === 'cabinet');
+const order = scheme.applicationChannels.officialGoUrl;
+const kpis = [
+  { label: 'মন্ত্রিসভার সিদ্ধান্ত', value: cabinet?.dateLabel[lang] ?? '' },
+  { label: 'সরকারি নির্দেশিকা', value: order.value ? 'প্রকাশিত' : 'প্রকাশের অপেক্ষায়' },
+  { label: 'পোর্টাল সর্বশেষ যাচাই', value: formatDisplayDate(order.lastReviewed, lang) }
+].filter(({ value }) => value);
+
+const jumps = [
+  { href: '#update-timeline', label: 'আপডেট টাইমলাইন' },
+  { href: '#pending-checklist', label: 'কী কী ঘোষণা এখনো বাকি' },
+  { href: '#sources', label: 'তথ্যের মূল সূত্র' }
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  headline={headline}
+  description={description}
+  keywords={keywords}
+  bnPath="/updates/"
+  hasEnglish={true}
+  type="article"
+  publishedDate={REVIEW_DATE}
+  lastUpdated={REVIEW_DATE}
+>
+  <GuideShell
+    lang={lang}
+    heading="ভরসা প্রকল্পের যাচাই করা আপডেট"
+    lede="ভরসা কর্মসূচি ও আগের বাংলার যুবসাথী আবেদন নিয়ে ঘোষিত সিদ্ধান্তের তারিখ ও তথ্যসূত্র দেখুন।"
+    breadcrumbs={[{ href: '/', label: 'প্রথম পাতা' }, { href: '/updates/', label: 'আপডেট' }]}
+    kpis={kpis}
+    jumps={jumps}
+  >
+    <h2 class="sec-h" id="update-timeline">যাচাইকৃত আপডেট টাইমলাইন</h2>
+    <div class="timeline">
+      {scheme.updates.map((u) => (
+        <div class="t-item">
+          <div class="t-date">
+            <time datetime={u.date}>{formatDisplayDate(u.date, lang)}</time>
+            <StatusBadge status={u.status} lang={lang} />
+          </div>
+          <div class="t-title">{u.title.bn}</div>
+          <p>{u.summary.bn}</p>
+        </div>
+      ))}
+    </div>
+
+    <h2 class="sec-h" id="pending-checklist">চূড়ান্ত সরকারি বিজ্ঞপ্তিতে (GO) কোন ৪টি বিষয় পরিষ্কার হওয়া বাকি?</h2>
+    <Notice variant="pending" lang={lang}>
+      <p>
+        আমরা ২৫ নভেম্বর ২০২৬ তারিখে{' '}
+        <a href="https://wb.gov.in/" rel="noopener noreferrer external" target="_blank">wb.gov.in</a>{' '}
+        এবং{' '}
+        <a href="https://sportsandyouth.wb.gov.in/" rel="noopener noreferrer external" target="_blank">sportsandyouth.wb.gov.in</a>{' '}
+        সরাসরি পরীক্ষা করেছি। নিচের চারটি বিষয়ে আনুষ্ঠানিক সরকারি গেজেট প্রকাশ হলে এই পাতা আপডেট হবে:
+      </p>
+    </Notice>
+    <ul>
+      <li>যুব কল্যাণ দপ্তরের স্বতন্ত্র ভরসা পোর্টাল URL বা নির্দিষ্ট অফলাইন আবেদন ফর্ম নম্বর।</li>
+      <li>২১ ও ৪৫ বছর বয়স গণনার নির্দিষ্ট কাট-অফ তারিখ (যেমন ১ জানুয়ারি নাকি আবেদনের তারিখ)।</li>
+      <li>কোনো নির্দিষ্ট পারিবারিক বার্ষিক আয়সীমা বা ইনকাম সার্টিফিকেট লাগবে কিনা তার দপ্তরীয় বিবরণ।</li>
+      <li>রাজ্য সরকারি চাকরির পরীক্ষার ফি মকুবের আওতাভুক্ত নিয়োগ পর্ষদ ও পরীক্ষার তালিকা।</li>
+    </ul>
+
+    <div class="content-card">
+      <h3>প্রতিদিনের প্রস্তুতি</h3>
+      <p style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:0;">
+        <a class="btn-link" href="/how-to-apply/">আবেদন ও ৩১ ডিসেম্বরের যাচাই</a>
+        <a class="btn-link btn-link--secondary" href="/status-check/">আসল .gov.in পোর্টাল তালিকা</a>
+        <a class="btn-link btn-link--secondary" href="/official-resources/">সরকারি সূত্র ডিরেক্টরি</a>
+      </p>
+    </div>
+
+    <SourceList lang={lang} ids={allSourceIds} />
+  </GuideShell>
+</BaseLayout>

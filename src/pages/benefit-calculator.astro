@@ -1,0 +1,140 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GuideShell from '@/components/GuideShell.astro';
+import Notice from '@/components/Notice.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import SourceList from '@/components/SourceList.astro';
+import BenefitCalculator from '@/components/tools/BenefitCalculator.astro';
+import { REVIEW_DATE } from '@/data/scheme';
+import { SITE } from '@/config/site';
+
+const lang = 'bn' as const;
+const title = 'ভরসা প্রকল্প ভাতা ক্যালকুলেটর — ১৫ মাস ও প্রস্তাবিত হার';
+const description =
+  'স্নাতক/ITI (₹২,০০০/মাস) এবং নন-গ্র্যাজুয়েট (₹১,৫০০/মাস) শ্রেণি অনুযায়ী ভরসা প্রকল্পের প্রথম ১৫ মাসের মোট ভাতা ব্রাউজারে হিসাব করুন।';
+
+const pageUrl = `${SITE.url}/benefit-calculator/`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'ভরসা প্রকল্প ভাতা ক্যালকুলেটর (Benefit Calculator)',
+    description,
+    url: pageUrl,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'All',
+    browserRequirements: 'Requires JavaScript',
+    isAccessibleForFree: true,
+    inLanguage: 'bn-IN',
+    dateModified: REVIEW_DATE,
+    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url }
+  }
+];
+
+const kpis = [
+  { label: 'স্নাতক ও সরকারি ITI', value: '₹২,০০০ / মাস (১৫ মাসে ₹৩০,০০০)' },
+  { label: 'অন্যান্য নন-গ্র্যাজুয়েট', value: '₹১,৫০০ / মাস (১৫ মাসে ₹২২,৫০০)' },
+  { label: 'প্রথম পর্যায় সময়সীমা', value: 'জানু ২০২৭ – মার্চ ২০২৮' }
+];
+
+const jumps = [
+  { href: '#calculator-tool', label: 'ভাতা ক্যালকুলেটর' },
+  { href: '#payout-table', label: 'মাসিক ও ১৫ মাসের চার্ট' },
+  { href: '#dbt-schedule', label: 'DBT সময়সূচি ও নিয়ম' },
+  { href: '#stop-triggers', label: 'ভাতা বন্ধের শর্ত' }
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  bnPath="/benefit-calculator/"
+  hasEnglish={true}
+  type="article"
+  publishedDate={REVIEW_DATE}
+  lastUpdated={REVIEW_DATE}
+  jsonLd={jsonLd}
+>
+  <GuideShell
+    lang={lang}
+    heading="ভরসা প্রকল্প ভাতা ক্যালকুলেটর"
+    lede="আপনার শিক্ষাগত শ্রেণি ও সময়কাল বেছে নিয়ে প্রথম পর্যায়ের (জানুয়ারি ২০২৭ – মার্চ ২০২৮, মোট ১৫ মাস) সম্ভাব্য ভাতা হিসাব করুন এবং প্রস্তাবিত ২০২৮–২৯ হারের পার্থক্য দেখুন।"
+    breadcrumbs={[
+      { href: '/', label: 'প্রথম পাতা' },
+      { href: '/tools/', label: 'টুলস' },
+      { href: '/benefit-calculator/', label: 'ভাতা ক্যালকুলেটর' }
+    ]}
+    kpis={kpis}
+    jumps={jumps}
+  >
+    <div id="calculator-tool">
+      <BenefitCalculator lang={lang} />
+    </div>
+
+    <h2 class="sec-h" id="payout-table">এক নজরে শ্রেণি অনুযায়ী সম্ভাব্য মোট ভাতা</h2>
+    <div class="table-scroll" tabindex="0">
+      <table class="info">
+        <thead>
+          <tr>
+            <th>শিক্ষাগত শ্রেণি</th>
+            <th>মাসিক (প্রথম পর্যায় <StatusBadge status="announced" lang={lang} />)</th>
+            <th>৬ মাসে</th>
+            <th>১৫ মাসে (জানু ২০২৭ – মার্চ ২০২৮)</th>
+            <th>প্রস্তাবিত ২০২৮–২৯ <StatusBadge status="proposed" lang={lang} /></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">স্নাতক ও সরকারি ভোকেশনাল / ITI</th>
+            <td>₹২,০০০</td>
+            <td>₹১২,০০০</td>
+            <td>₹৩০,০০০</td>
+            <td>₹৩,০০০/মাস (প্রস্তাবিত)</td>
+          </tr>
+          <tr>
+            <th scope="row">অন্যান্য যোগ্য নন-গ্র্যাজুয়েট (অন্তত মাধ্যমিক)</th>
+            <td>₹১,৫০০</td>
+            <td>₹৯,০০০</td>
+            <td>₹২২,৫০০</td>
+            <td>₹২,০০০/মাস (প্রস্তাবিত)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="sec-h" id="dbt-schedule">ক্যালকুলেটরের নিয়ম ও DBT সময়সূচি</h2>
+    <p>
+      ২৩ নভেম্বর ২০২৬-এর মন্ত্রিসভার সিদ্ধান্তে ভরসা প্রকল্পকে দুটি আর্থিক পর্যায়ে ভাগ করা হয়েছে।
+      প্রথম পর্যায় চলবে মোট ১৫ মাস (২০২৭ সালের ১২ মাস ও ২০২৮ সালের প্রথম ৩ মাস), যেখানে
+      উপভোক্তার আধার-সংযুক্ত ব্যাঙ্ক অ্যাকাউন্টে সরাসরি DBT-এর মাধ্যমে প্রতি মাসের দ্বিতীয় সপ্তাহে
+      টাকা পাঠানোর পরিকল্পনা ঘোষিত হয়েছে (<StatusBadge status="announced" lang={lang} />)।
+    </p>
+    <p>
+      প্রস্তাবিত ২০২৮–২৯ অর্থবর্ষের বর্ধিত হার (₹৩,০০০ ও ₹২,০০০) ক্যালকুলেটরে আলাদা টগল বক্সের
+      মাধ্যমে ‘প্রস্তাবিত’ হিসেবে দেখানো হয়েছে, যাতে বর্তমান ঘোষিত প্রাপ্য ও ভবিষ্যৎ প্রতিশ্রুতির
+      মধ্যে কোনো বিভ্রান্তি তৈরি না হয়।
+    </p>
+
+    <h2 class="sec-h" id="stop-triggers">ভাতা মাঝপথে বন্ধ হতে পারে কখন?</h2>
+    <Notice variant="announced" lang={lang}>
+      <p>
+        ১৫ দিনের নিয়মিত পর্যালোচনায় নিম্নলিখিত কারণে ১৫ মাস পূর্ণ হওয়ার আগেই মাসিক ভাতা বন্ধ
+        হতে পারে: (১) সরকারি বা নিয়মিত কর্মসংস্থান লাভ, (২) ৪৫ বছর বয়স অতিক্রম করা,
+        (৩) অন্নপূর্ণা যোজনা বা অন্য কোনো নিষিদ্ধ সমান্তরাল প্রকল্পের সুবিধা গ্রহণ, অথবা
+        (৪) আধার-সংযুক্ত ব্যাঙ্ক অ্যাকাউন্ট নিষ্ক্রিয় থাকা।
+      </p>
+    </Notice>
+
+    <div class="content-card">
+      <h3>আরও দেখুন</h3>
+      <p>আপনার যোগ্যতা যাচাই করতে বা নথিপত্রের তালিকা প্রিন্ট করতে নিচের টুল ব্যবহার করুন।</p>
+      <p style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:0;">
+        <a class="btn-link" href="/eligibility-checker/">যোগ্যতা যাচাই টুল</a>
+        <a class="btn-link btn-link--secondary" href="/document-checklist/">নথি চেকলিস্ট</a>
+        <a class="btn-link btn-link--secondary" href="/benefits/">ভাতার সম্পূর্ণ বিবরণ</a>
+      </p>
+    </div>
+
+    <SourceList lang={lang} ids={['indian_express_2026_11_23', 'eisamay_2026_11_23', 'etv_bharat_2026_11_23']} />
+  </GuideShell>
+</BaseLayout>

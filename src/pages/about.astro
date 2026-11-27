@@ -1,0 +1,80 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import ArticleMeta from '@/components/ArticleMeta.astro';
+import Notice from '@/components/Notice.astro';
+import { POLICY_EFFECTIVE_DATE, SITE } from '@/config/site';
+
+const lang = 'bn' as const;
+const title = 'আমাদের সম্পর্কে — BharosaScheme.online (About Us)';
+const description =
+  'BharosaScheme.online একটি স্বাধীন বাংলা-প্রধান তথ্য ওয়েবসাইট। আমাদের প্রকাশনা উদ্দেশ্য, ৫-স্তরীয় তথ্য যাচাই পদ্ধতি, মালিকানা ও যোগাযোগ বিবরণ।';
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  bnPath="/about/"
+  hasEnglish={true}
+  lastUpdated={POLICY_EFFECTIVE_DATE}
+>
+  <article class="wrap article article--wide">
+    <Breadcrumbs lang={lang} items={[{ href: '/', label: 'প্রথম পাতা' }, { href: '/about/', label: 'আমাদের সম্পর্কে' }]} />
+
+    <header class="article__hdr">
+      <h1>BharosaScheme.online সম্পর্কে (About Us)</h1>
+      <p class="lede">
+        পশ্চিমবঙ্গের ভরসা প্রকল্প সম্পর্কিত স্বাধীন, সহজবোধ্য এবং সরাসরি সরকারি ও সংবাদ সূত্র-নির্ভর
+        তথ্য পরিবেশনের উদ্দেশ্যে পরিচালিত বাংলা-প্রধান রেফারেন্স প্রকাশনা।
+      </p>
+      <ArticleMeta lang={lang} updated={POLICY_EFFECTIVE_DATE} />
+    </header>
+
+    <Notice variant="confirmed" lang={lang} label="স্বাধীন ও অ-সরকারি প্রকাশনা">
+      <p>
+        <strong>BharosaScheme.online</strong> একটি সম্পূর্ণ স্বাধীন, একক-প্রকাশক পরিচালিত তথ্যমূলক
+        ওয়েবসাইট। পশ্চিমবঙ্গ সরকার, যুব কল্যাণ ও ক্রীড়া দপ্তর বা কোনো রাজনৈতিক দলের সাথে এই সাইটের
+        কোনো প্রাতিষ্ঠানিক সম্পর্ক বা অনুমোদন নেই।
+      </p>
+    </Notice>
+
+    <h2>কেন এই ওয়েবসাইট তৈরি করা হয়েছে</h2>
+    <p>
+      অনলাইনে পশ্চিমবঙ্গের বেকার ভাতা নিয়ে বহু ব্লগে পুরানো ‘বাংলার যুবসাথী’, নির্বাচনী ইস্তাহারের
+      ‘যুবশক্তি’ প্রতিশ্রুতি এবং শ্রম দপ্তরের পৃথক ‘যুবশ্রী’ প্রকল্পকে একসাথে গুলিয়ে ফেলা হয়।
+      ভুল তারিখ বা বিভ্রান্তিকর আবেদনের লিঙ্কের হাত থেকে পাঠকদের বাঁচাতে প্রতিটি নিয়মকে{' '}
+      <strong>নিশ্চিত (Confirmed)</strong>, <strong>ঘোষিত (Announced)</strong>,{' '}
+      <strong>প্রস্তাবিত (Proposed)</strong>, <strong>অপেক্ষমাণ (Pending)</strong> এবং{' '}
+      <strong>পূর্ববর্তী (Superseded)</strong> স্তরে ভাগ করে প্রকাশ করা হয়।
+    </p>
+
+    <h2>তথ্য যাচাই ও অর্থায়নের স্বচ্ছতা</h2>
+    <ul>
+      <li>কোনো সরকারি পোর্টালের অনুকরণ বা সরকারি সিল ব্যবহার না করা।</li>
+      <li>কখনোই পাঠকের আধার নম্বর, OTP, ব্যাঙ্ক অ্যাকাউন্ট তথ্য বা ব্যক্তিগত নথি সংগ্রহ না করা।</li>
+      <li>প্রতিটি সহায়ক টুলস (যোগ্যতা যাচাই, ভাতা হিসাব ও চেকলিস্ট) সম্পূর্ণ পাঠকের ব্রাউজারে অফলাইন-সুরক্ষিতভাবে কাজ করে।</li>
+      <li>সাইটের হোস্টিং ও গবেষণা ব্যয় মেটাতে ভবিষ্যতে অনুমোদিত ও নীতি-সম্মত বিজ্ঞাপন প্রদর্শিত হলেও সম্পাদকীয় তথ্য সর্বদা নিরপেক্ষ ও বিনামূল্যে রাখা হয়।</li>
+      <li>বিস্তারিত জানতে পড়ুন <a href="/editorial-policy/">সম্পাদনা ও সংশোধন নীতি</a>।</li>
+    </ul>
+
+    <h2>আমাদের লোগো ও পরিচয়</h2>
+    <p>নিচের স্বাধীন ডিজাইন চিহ্নটি কেবল BharosaScheme.online প্রকাশনার পরিচয়—এটি কোনো সরকারি প্রতীক নয়:</p>
+    <div class="brand-showcase">
+      <div class="brand-swatch brand-swatch--light">
+        <img src="/brand/logo-dark.webp" alt="Bharosa Scheme Light Logo" width="280" height="75" loading="lazy" decoding="async" />
+        <span>হালকা পটভূমির লোগো</span>
+      </div>
+      <div class="brand-swatch brand-swatch--dark">
+        <img src="/brand/logo-light.webp" alt="Bharosa Scheme Dark Logo" width="280" height="75" loading="lazy" decoding="async" />
+        <span>গাঢ় পটভূমির লোগো</span>
+      </div>
+    </div>
+
+    <h2>প্রকাশকের সাথে যোগাযোগ</h2>
+    <p>
+      কোনো তথ্যে ভুল দেখলে, নতুন সরকারি গেজেট PDF লিঙ্ক পাঠাতে চাইলে অথবা গোপনীয়তা সংক্রান্ত প্রশ্নে
+      সরাসরি ইমেইল করুন <a href={`mailto:${SITE.email}`}>{SITE.email}</a> অথবা ব্যবহার করুন আমাদের{' '}
+      <a href="/contact/">যোগাযোগ পৃষ্ঠা →</a>
+    </p>
+  </article>
+</BaseLayout>

@@ -1,0 +1,56 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import ArticleMeta from '@/components/ArticleMeta.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import { POLICY_EFFECTIVE_DATE, SITE } from '@/config/site';
+
+const lang = 'en' as const;
+const title = 'Editorial & Corrections Policy — BharosaScheme.online';
+const description =
+  'Source verification tiers, anti-fabrication rules, single-scheme clarity standards, and correction contacts at BharosaScheme.online.';
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  bnPath="/editorial-policy/"
+  hasEnglish={true}
+  lastUpdated={POLICY_EFFECTIVE_DATE}
+>
+  <article class="wrap article">
+    <Breadcrumbs lang={lang} items={[{ href: '/en/', label: 'Home' }, { href: '/en/editorial-policy/', label: 'Editorial Policy' }]} />
+
+    <header class="article__hdr">
+      <h1>Editorial &amp; Corrections Policy</h1>
+      <p class="lede">How facts are sourced, labeled, separated across scheme revisions, and corrected.</p>
+      <ArticleMeta lang={lang} effective={POLICY_EFFECTIVE_DATE} />
+    </header>
+
+    <h2>Five Verification States</h2>
+    <ul>
+      <li><StatusBadge status="confirmed" lang={lang} /> Verified in a published Gazette, Government Order (GO), or live <code>.gov.in</code> document.</li>
+      <li><StatusBadge status="announced" lang={lang} /> Cabinet-approved or briefing-announced across reputable press, awaiting formal departmental GO.</li>
+      <li><StatusBadge status="proposed" lang={lang} /> Future-year pledge (never presented as currently payable).</li>
+      <li><StatusBadge status="pending" lang={lang} /> Not yet officially clarified or published.</li>
+      <li><StatusBadge status="superseded" lang={lang} /> Prior policy replaced by the newer framework.</li>
+    </ul>
+
+    <h2>Anti-Conflation &amp; Primary Citation Standards</h2>
+    <p>
+      Guides distinguish <strong>Bharosa Scheme</strong>, the earlier <strong>Banglar Yuva Sathi</strong> scheme, the <em>Yuvashakti / Bharosa Card</em> proposal and the separate <em>Yuvashree</em> programme. Speculative portal URLs, income caps,
+      or unannounced timelines are never published as confirmed facts.
+    </p>
+
+    <h2>Advertising and editorial decisions</h2>
+    <p>The publisher chooses sources and writes the guides. Advertisers have no role in assigning verification labels, giving application instructions or deciding corrections. When a reader flags an error, we check the source and update both language editions wherever the correction applies.</p>
+
+    <h2>Review Dates &amp; Reader Corrections</h2>
+    <p>
+      Review dates change strictly when factual verification against government portals or press
+      notices occurs. Submit correction links directly to{' '}
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or through our{' '}
+      <a href="/en/contact/#corrections">contact page</a>.
+    </p>
+  </article>
+</BaseLayout>

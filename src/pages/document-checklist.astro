@@ -1,0 +1,123 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GuideShell from '@/components/GuideShell.astro';
+import Notice from '@/components/Notice.astro';
+import SourceList from '@/components/SourceList.astro';
+import DocumentChecklist from '@/components/tools/DocumentChecklist.astro';
+import { REVIEW_DATE } from '@/data/scheme';
+import { SITE } from '@/config/site';
+
+const lang = 'bn' as const;
+const title = 'ভরসা প্রকল্প নথি চেকলিস্ট — প্রিন্ট ও সেভ করুন';
+const description =
+  'ভরসা প্রকল্পের নথিপত্র প্রস্তুত রাখার প্রিন্টযোগ্য ও ব্রাউজার-সেভ চেকলিস্ট: আধার-লিঙ্কড ব্যাঙ্ক, শিক্ষাগত সার্টিফিকেট ও বাসস্থান প্রমাণ।';
+
+const pageUrl = `${SITE.url}/document-checklist/`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'ভরসা প্রকল্প নথি চেকলিস্ট (Document Readiness Checklist)',
+    description,
+    url: pageUrl,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'All',
+    browserRequirements: 'Requires JavaScript',
+    isAccessibleForFree: true,
+    inLanguage: 'bn-IN',
+    dateModified: REVIEW_DATE,
+    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url }
+  }
+];
+
+const kpis = [
+  { label: 'তথ্য সংরক্ষণ', value: 'শুধুমাত্র আপনার ব্রাউজারে' },
+  { label: 'আধার/ব্যাঙ্ক নম্বর', value: 'কোনো ইনপুট লাগে না' },
+  { label: 'প্রিন্ট সুবিধা', value: 'পরিষ্কার কাগজে প্রিন্টযোগ্য' }
+];
+
+const jumps = [
+  { href: '#checklist-tool', label: 'চেকলিস্ট ব্যবহার' },
+  { href: '#doc-guide', label: 'নথিপত্রের ব্যাখ্যা' },
+  { href: '#npci-check', label: 'আধার-ব্যাঙ্ক DBT যাচাই' },
+  { href: '#print-privacy', label: 'প্রিন্ট ও গোপনীয়তা' }
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  bnPath="/document-checklist/"
+  hasEnglish={true}
+  type="article"
+  publishedDate={REVIEW_DATE}
+  lastUpdated={REVIEW_DATE}
+  jsonLd={jsonLd}
+>
+  <GuideShell
+    lang={lang}
+    heading="ভরসা প্রকল্প নথি প্রস্তুতি চেকলিস্ট"
+    lede="আপনার প্রয়োজনীয় নথি গুছিয়ে রাখতে ব্রাউজারে টিক চিহ্ন দিন এবং প্রয়োজনে রিসেট বা প্রিন্ট করুন। কোনো ফাইল, ছবি বা পরিচয়পত্র নম্বর সার্ভারে আপলোড হয় না।"
+    breadcrumbs={[
+      { href: '/', label: 'প্রথম পাতা' },
+      { href: '/tools/', label: 'টুলস' },
+      { href: '/document-checklist/', label: 'নথি চেকলিস্ট' }
+    ]}
+    kpis={kpis}
+    jumps={jumps}
+  >
+    <div id="checklist-tool">
+      <DocumentChecklist lang={lang} />
+    </div>
+
+    <h2 class="sec-h" id="doc-guide">প্রতিটি নথি কেন প্রস্তুত রাখবেন</h2>
+    <ul>
+      <li>
+        <strong>আধার কার্ড ও সক্রিয় মোবাইল নম্বর:</strong> e-KYC বা দপ্তরীয় রেকর্ড মিলিয়ে দেখার
+        সময় নামের বানান ও জন্মতারিখ যেন শিক্ষাগত সার্টিফিকেটের সাথে হুবহু মেলে তা নিশ্চিত করুন।
+      </li>
+      <li>
+        <strong>আধার-সংযুক্ত ব্যাঙ্ক অ্যাকাউন্ট (NPCI/DBT সক্রিয়):</strong> ২৩ নভেম্বরের ঘোষণায়
+        স্পষ্ট বলা হয়েছে যে মাসিক ভাতা সরাসরি ব্যাঙ্ক অ্যাকাউন্টে (DBT) পাঠানো হবে এবং আধার-ব্যাঙ্ক
+        যাচাই আবশ্যক।
+      </li>
+      <li>
+        <strong>মাধ্যমিক অ্যাডমিট ও শিক্ষাগত শংসাপত্র:</strong> জন্মতারিখের প্রমাণ এবং আপনি
+        নন-গ্র্যাজুয়েট (₹১,৫০০) নাকি স্নাতক/সরকারি ITI/ভোকেশনাল (₹২,০০০) শ্রেণিতে পড়েন তা
+        নির্ধারণের জন্য আসল মার্কশিট ও সার্টিফিকেট হাতে রাখুন।
+      </li>
+      <li>
+        <strong>পশ্চিমবঙ্গের স্থায়ী বাসস্থান প্রমাণ ও পুরানো রসিদ:</strong> পূর্বে ‘বাংলার যুবসাথী’
+        বা এমপ্লয়মেন্ট ব্যাঙ্কে নাম নথিভুক্ত থাকলে পুরানো রেজিস্ট্রেশন বা অ্যাকনলেজমেন্ট রসিদ সংরক্ষণ করুন।
+      </li>
+    </ul>
+
+    <h2 class="sec-h" id="npci-check">নিরাপদভাবে ব্যাঙ্ক আধার-DBT স্ট্যাটাস কীভাবে দেখবেন</h2>
+    <Notice variant="pending" lang={lang} label="নিরাপত্তা নির্দেশিকা">
+      <p>
+        ব্যাঙ্ক অ্যাকাউন্টের সাথে আধার DBT ম্যাপিং আছে কি না তা দেখতে কখনোই কোনো অজানা ব্লগ বা
+        বেসরকারি লিঙ্কে আধার বা অ্যাকাউন্ট নম্বর দেবেন না। সরাসরি আপনার ব্যাঙ্কের শাখায় পাসবুক
+        আপডেট করুন অথবা সরকারি UIDAI / NPCI-এর আনুষ্ঠানিক পোর্টাল ব্যবহার করুন।
+      </p>
+    </Notice>
+
+    <h2 class="sec-h" id="print-privacy">প্রিন্ট ও লোকাল স্টোরেজ বিবরণ</h2>
+    <p>
+      আপনি যখন কোনো ঘরে টিক চিহ্ন দেন, সেটি কেবল আপনার ব্রাউজারের নিজস্ব স্টোরেজ কী{' '}
+      <code>bharosa.chk.v1</code>-এ সংরক্ষিত হয়। ‘রিসেট’ বাটনে চাপ দিলে সমস্ত টিক মুছে যায় এবং
+      ‘প্রিন্ট করুন’ বাটন ব্যবহার করলে সাইটের মেনু ও সাইডবার বাদ দিয়ে শুধু নথির তালিকা কাগজে বা
+      PDF হিসেবে প্রিন্ট হয়।
+    </p>
+
+    <div class="content-card">
+      <h3>অন্যান্য প্রস্তুতি গাইড</h3>
+      <p style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:0;">
+        <a class="btn-link" href="/documents/">পূর্ণ নথিপত্র গাইড</a>
+        <a class="btn-link btn-link--secondary" href="/how-to-apply/">আবেদন ও ৩১ ডিসেম্বরের যাচাই</a>
+        <a class="btn-link btn-link--secondary" href="/eligibility-checker/">যোগ্যতা যাচাই টুল</a>
+      </p>
+    </div>
+
+    <SourceList lang={lang} ids={['eisamay_2026_11_23', 'etv_bharat_2026_11_23']} />
+  </GuideShell>
+</BaseLayout>

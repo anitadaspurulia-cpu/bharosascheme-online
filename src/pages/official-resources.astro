@@ -1,0 +1,101 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GuideShell from '@/components/GuideShell.astro';
+import Notice from '@/components/Notice.astro';
+import { REVIEW_DATE, SOURCE_REGISTER } from '@/data/scheme';
+import { formatDisplayDate } from '@/i18n/ui';
+
+const lang = 'bn' as const;
+const title = 'ভরসা প্রকল্পের সরকারি সূত্র ও সংবাদ প্রতিবেদন';
+const description = 'ভরসা কর্মসূচি ও আগের বাংলার যুবসাথী নিয়ে তথ্য যাচাইয়ের জন্য দপ্তরের পোর্টাল ও প্রকাশিত সংবাদ প্রতিবেদন দেখুন। প্রতিটি সূত্রের সঙ্গে যাচাইয়ের তারিখ দেওয়া আছে।';
+const keywords = [
+  'official website of banglar yuva sathi',
+  'bharosa scheme in west bengal',
+  'yuva shakti bharosa card scheme'
+];
+
+const entries = Object.values(SOURCE_REGISTER);
+const govtPortals = entries.filter((s) => s.type === 'govt-portal');
+const pressSources = entries.filter((s) => s.type !== 'govt-portal');
+
+const kpis = [
+  { label: 'নথিভুক্ত অফিশিয়াল পোর্টাল', value: `${govtPortals.length}টি সরকারি/NPCI সাইট` },
+  { label: 'প্রাথমিক সংবাদ প্রতিবেদন', value: `${pressSources.length}টি তারিখযুক্ত সূত্র` },
+  { label: 'সর্বশেষ সরাসরি যাচাই', value: formatDisplayDate(REVIEW_DATE, lang) }
+];
+
+const jumps = [
+  { href: '#govt-domains', label: 'সরকারি .gov.in পোর্টাল' },
+  { href: '#press-links', label: 'প্রাথমিক সংবাদ সূত্র' },
+  { href: '#fake-check', label: 'নকল সাইট চেনার কৌশল' }
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  headline={title}
+  description={description}
+  keywords={keywords}
+  bnPath="/official-resources/"
+  hasEnglish={true}
+  type="article"
+  publishedDate={REVIEW_DATE}
+  lastUpdated={REVIEW_DATE}
+>
+  <GuideShell
+    lang={lang}
+    heading={title}
+    lede={description}
+    breadcrumbs={[{ href: '/', label: 'প্রথম পাতা' }, { href: '/official-resources/', label: 'সরকারি সূত্র' }]}
+    kpis={kpis}
+    jumps={jumps}
+  >
+    <Notice variant="pending" lang={lang}>
+      <p>
+        BharosaScheme.online একটি স্বাধীন তথ্যমূলক সাইট—পশ্চিমবঙ্গ সরকারের অফিসিয়াল পোর্টাল নয়।
+        যে কোনো সরকারি ফর্ম বা ব্যক্তিগত নথি কেবলমাত্র নিচের <code>.gov.in</code> ঠিকানায় বা সরকারি শিবিরে জমা দিন।
+      </p>
+    </Notice>
+
+    <h2 class="sec-h" id="govt-domains">সরকারি পোর্টাল ও জনপরিষেবার সূত্র</h2>
+    <ul>
+      {govtPortals.map((s) => (
+        <li>
+          <a href={s.url} rel="noopener noreferrer external" target="_blank">
+            {s.title.bn}
+          </a>{' '}
+          (<code>{new URL(s.url).hostname}</code>)
+          <br />
+          <span class="src-note">
+            দপ্তর: {s.publisher} · যাচাই: {formatDisplayDate(s.verifiedOn, lang)}
+            {s.notes ? ` · ${s.notes.bn}` : ''}
+          </span>
+        </li>
+      ))}
+    </ul>
+
+    <h2 class="sec-h" id="press-links">তারিখ অনুযায়ী সংবাদ প্রতিবেদন</h2>
+    <ul>
+      {pressSources.map((s) => (
+        <li>
+          <a href={s.url} rel="noopener noreferrer external" target="_blank">
+            {s.title.bn}
+          </a>
+          <br />
+          <span class="src-note">
+            সংবাদমাধ্যম: {s.publisher}
+            {s.publishedOn ? ` · প্রকাশিত: ${formatDisplayDate(s.publishedOn, lang)}` : ''}
+            · সর্বশেষ যাচাই: {formatDisplayDate(s.verifiedOn, lang)}
+          </span>
+        </li>
+      ))}
+    </ul>
+
+    <h2 class="sec-h" id="fake-check">নিজেই কীভাবে আসল সরকারি সাইট বনাম নকল ব্লগ চিনবেন?</h2>
+    <ol>
+      <li><strong>ডোমেইনের শেষ অংশ দেখুন:</strong> প্রকৃত পশ্চিমবঙ্গ সরকারি পোর্টাল সর্বদা <code>.gov.in</code> বা <code>.nic.in</code>-এ শেষ হয়—<code>yubashakti.co.in</code>, <code>bharosascheme.com</code> বা <code>bharosascheme.online</code> সরকারি পোর্টাল নয়।</li>
+      <li><strong>আগের পুরানো তারিখ মিলিয়ে নিন:</strong> অনেক ব্লগ এখনো অক্টোবর ২০২৬ বা ভুল বয়সসীমা দেখাচ্ছে; ২৩ নভেম্বরের পর প্রকাশিত বিজ্ঞপ্তির তারিখ ও উৎস দেখুন।</li>
+      <li><strong>অর্থ বা OTP দাবি:</strong> কোনো ওয়েবসাইট “অ্যাপ্লিকেশন ফি” বা সরাসরি OTP চাইলে সঙ্গে সঙ্গে বন্ধ করুন (<a href="/status-check/">স্ট্যাটাস গাইড দেখুন</a>)।</li>
+    </ol>
+  </GuideShell>
+</BaseLayout>

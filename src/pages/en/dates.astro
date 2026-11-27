@@ -1,0 +1,109 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GuideShell from '@/components/GuideShell.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import Notice from '@/components/Notice.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import FAQ, { type FAQItem } from '@/components/FAQ.astro';
+import SourceList from '@/components/SourceList.astro';
+import { REVIEW_DATE, scheme } from '@/data/scheme';
+
+const lang = 'en' as const;
+const title = 'Bharosa Scheme Dates: Verification and Payment Timeline';
+const headline = 'Bharosa Scheme dates and payment timeline';
+const description =
+  'See the announced Bharosa Scheme timeline, earlier Banglar Yuva Sathi verification and the proposal for later rates in West Bengal.';
+const keywords = [
+  'is the yuva sathi application still open',
+  'bharosa scheme in west bengal'
+];
+
+const verification = scheme.timeline.find((event) => event.id === 'verification');
+const payment = scheme.timeline.find((event) => event.id === 'first-payment');
+const reviewDays = scheme.benefitTiers.reviewCadenceDays.toLocaleString('en-IN');
+const kpis = [
+  { label: 'Record verification', value: verification?.dateLabel[lang] ?? '' },
+  { label: 'Announced payment start', value: payment?.dateLabel[lang] ?? '' },
+  { label: 'List review cadence', value: `Every ${reviewDays} days` }
+].filter(({ value }) => value);
+
+const jumps = [
+  { href: '#timeline-list', label: 'Full Timeline' },
+  { href: '#jan-vs-feb', label: 'Jan vs Feb Cycle' },
+  { href: '#biweekly-cycle', label: '15-Day Review Cadence' },
+  { href: '#dates-faq', label: 'Dates FAQ' }
+];
+
+const datesFaqs: FAQItem[] = [
+  {
+    q: 'What happens if a fresh application is submitted after 31 December 2026?',
+    a: 'December 31 is the verification milestone for the existing ~54 lakh digitized files. New or omitted candidates enrolled later enter through Youth Welfare Department 15-day review updates.'
+  },
+  {
+    q: 'Why do some blogs claim payments started in October 2026?',
+    a: 'Those are outdated pre-Cabinet articles referencing pre-announcement estimates. The 23 November 2026 Cabinet clearance set January 2027 as the Phase-1 rollout window.'
+  }
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  headline={headline}
+  description={description}
+  keywords={keywords}
+  bnPath="/dates/"
+  hasEnglish={true}
+  type="article"
+  publishedDate={REVIEW_DATE}
+  lastUpdated={REVIEW_DATE}
+>
+  <GuideShell
+    lang={lang}
+    heading="Bharosa Scheme dates and payment timeline"
+    lede="See the announced timeline for existing Banglar Yuva Sathi records and the first phase of Bharosa payments."
+    breadcrumbs={[{ href: '/en/', label: 'Home' }, { href: '/en/dates/', label: 'Important Dates' }]}
+    kpis={kpis}
+    jumps={jumps}
+  >
+    <h2 class="sec-h" id="timeline-list">Chronological Timeline</h2>
+    <div class="timeline">
+      {scheme.timeline.map((ev) => (
+        <div class="t-item">
+          <div class="t-date">
+            <span>{ev.dateLabel.en}</span>
+            <StatusBadge status={ev.status} lang={lang} />
+          </div>
+          <div class="t-title">{ev.title.en}</div>
+          <p>{ev.detail.en}</p>
+        </div>
+      ))}
+    </div>
+
+    <AdSlot lang={lang} />
+
+    <h2 class="sec-h" id="jan-vs-feb">January vs February 2027 First Credit Clarification</h2>
+    <Notice variant="announced" lang={lang}>
+      <p>
+        Primary press briefings describe the 15-month Phase 1 commencing in January 2027 (with
+        disbursements slated for the second week of each month, causing some outlets to cite January
+        benefits crediting in February). Exact first payout dates await the formal GO.
+      </p>
+    </Notice>
+
+    <h2 class="sec-h" id="biweekly-cycle">Monthly 2nd-Week DBT &amp; 15-Day Review Cadence</h2>
+    <ul>
+      <li><strong>Legacy Verification Last Date:</strong> Scrutiny and pending certificate updates for ~54 lakh earlier Banglar Yuva Sathi files run through <strong>31 December 2026</strong>.</li>
+      <li><strong>Monthly DBT Payment Window:</strong> Second week of each month starting early 2027 into <a href="/en/dbt-link/">NPCI-seeded bank accounts</a>.</li>
+      <li><strong>Every 15 Days:</strong> Youth Welfare Department reconciles additions (from <a href="/en/how-to-apply/">Apnar Sarkar / CMO submissions</a>) and drops recipients turning 45 or gaining jobs.</li>
+    </ul>
+
+    <section id="dates-faq">
+      <FAQ items={datesFaqs} lang={lang} title="Schedule & Timing FAQ" />
+    </section>
+
+    <SourceList
+      lang={lang}
+      ids={['indian_express_2026_11_23', 'eisamay_2026_11_23', 'etv_bharat_2026_11_23', 'the_hindu_2026_02_23']}
+    />
+  </GuideShell>
+</BaseLayout>

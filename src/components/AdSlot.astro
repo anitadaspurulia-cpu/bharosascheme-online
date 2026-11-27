@@ -1,0 +1,58 @@
+---
+import { SITE } from '@/config/site';
+import { t, type Lang } from '@/i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+{SITE.adsense.enabled && (
+  <aside
+    class="ad-slot no-print"
+    aria-label={t(lang, 'ad.label')}
+  >
+    <p class="ad-slot__label">{t(lang, 'ad.label')}</p>
+    <script
+      is:inline
+      async
+      src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsense.client}`}
+      crossorigin="anonymous"
+    ></script>
+    <ins
+      class="adsbygoogle"
+      style="display:block"
+      data-ad-client={SITE.adsense.client}
+      data-ad-slot={SITE.adsense.datesSlot}
+      data-ad-format="auto"
+      data-full-width-responsive="true"
+    />
+    <script is:inline>
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </aside>
+)}
+
+<style>
+  .ad-slot {
+    margin: var(--space-6) 0;
+    padding: var(--space-3);
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    border-radius: var(--radius);
+    text-align: center;
+    min-height: 112px;
+  }
+  .ad-slot__label {
+    font-family: var(--font-latin);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-500);
+    margin: 0 0 var(--space-2);
+  }
+  .ad-slot :global(ins) {
+    min-height: 250px;
+  }
+</style>

@@ -1,0 +1,68 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import ArticleMeta from '@/components/ArticleMeta.astro';
+import Notice from '@/components/Notice.astro';
+import { POLICY_EFFECTIVE_DATE, SITE } from '@/config/site';
+
+const lang = 'en' as const;
+const title = 'Disclaimer & Non-Govt Status — BharosaScheme.online';
+const description =
+  'BharosaScheme.online is an independent informational portal not affiliated with the Government of West Bengal. Read accuracy, liability, and fraud warnings.';
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  bnPath="/disclaimer/"
+  hasEnglish={true}
+  lastUpdated={POLICY_EFFECTIVE_DATE}
+>
+  <article class="wrap article">
+    <Breadcrumbs lang={lang} items={[{ href: '/en/', label: 'Home' }, { href: '/en/disclaimer/', label: 'Disclaimer' }]} />
+
+    <header class="article__hdr">
+      <h1>Disclaimer</h1>
+      <p class="lede">Independence, verification boundaries, and fraud protection notice.</p>
+      <ArticleMeta lang={lang} effective={POLICY_EFFECTIVE_DATE} />
+    </header>
+
+    <Notice variant="pending" lang={lang} label="Non-Government Website">
+      <p>
+        <strong>BharosaScheme.online is an independent informational website.</strong> It is not
+        affiliated with, endorsed by, or operated on behalf of the Government of West Bengal or the
+        Department of Youth Services and Sports.
+      </p>
+    </Notice>
+
+    <h2>Accuracy &amp; Official Circulars</h2>
+    <p>
+      Every scheme parameter is classified as Confirmed, Announced, Proposed, Pending, or Superseded
+      against cited news briefings and public portals. Because government policies and GO circulars
+      may change after initial press briefings, always confirm final requirements directly on verified{' '}
+      <a href="/en/official-resources/">.gov.in websites</a>.
+    </p>
+
+    <h2>Not Financial or Legal Advice</h2>
+    <p>
+      Guides, tools, and calculators here are strictly informational aids and do not constitute legal
+      counsel or binding administrative guidance. Only state authorities determine actual eligibility.
+    </p>
+
+    <h2>Anti-Fraud Commitment</h2>
+    <p>
+      We never request Aadhaar numbers, OTPs, bank account credentials, or service fees. Reject anyone
+      claiming guaranteed Bharosa Scheme approval in exchange for payment.
+    </p>
+
+    <h2>Recognising official links and advertisements</h2>
+    <p>To find a government notice, start with our <a href="/en/official-resources/">official resources directory</a>. A placement labelled “Advertisement” is paid space. Clicking it does not submit an application or verify a payment. If an ad promises approval, send us the page address and advertiser’s name.</p>
+
+    <h2>Report Corrections</h2>
+    <p>
+      If you spot an error or have an updated official link, contact us at{' '}
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or via our{' '}
+      <a href="/en/contact/#corrections">contact page</a>.
+    </p>
+  </article>
+</BaseLayout>

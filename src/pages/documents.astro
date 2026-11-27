@@ -1,0 +1,155 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GuideShell from '@/components/GuideShell.astro';
+import Notice from '@/components/Notice.astro';
+import FAQ, { type FAQItem } from '@/components/FAQ.astro';
+import SourceList from '@/components/SourceList.astro';
+import DocumentChecklist from '@/components/tools/DocumentChecklist.astro';
+import { REVIEW_DATE, scheme } from '@/data/scheme';
+
+const lang = 'bn' as const;
+const title = 'ভরসা প্রকল্পের নথিপত্র ও প্রস্তুতির তালিকা';
+const headline = 'ভরসা প্রকল্পের প্রয়োজনীয় নথি ও চেকলিস্ট';
+const description =
+  'ভরসা প্রকল্পের জন্য কোন নথির কথা ঘোষণায় বলা হয়েছে এবং সরকারি নির্দেশিকার আগে কোন নথিগুলি প্রস্তুত রাখতে পারেন, তা দেখুন।';
+const keywords = [
+  'bharosa scheme in west bengal',
+  'ভরসা প্রকল্প ডকুমেন্ট'
+];
+
+const kpis = [
+  { label: 'ঘোষিত বাধ্যতামূলক নথি', value: 'বয়স/শিক্ষা + আধার-ব্যাঙ্ক' },
+  { label: 'পেমেন্ট মাধ্যম', value: 'NPCI Aadhaar DBT' },
+  { label: 'চেকলিস্ট সেভ', value: 'ব্রাউজারে লোকাল ও প্রিন্টযোগ্য' }
+];
+
+const jumps = [
+  { href: '#doc-list', label: 'ঘোষিত নথির তালিকা' },
+  { href: '#mismatch-fix', label: 'ভুল থাকলে আটকে যায় কেন' },
+  { href: '#checklist-box', label: 'ইন্টারঅ্যাক্টিভ চেকলিস্ট' },
+  { href: '#doc-faq', label: 'নথি সংক্রান্ত প্রশ্ন' }
+];
+
+const toc = [
+  { id: 'doc-list', label: '২৩ নভেম্বরের ঘোষণায় থাকা নথি ও প্রস্তুতির কাগজ' },
+  { id: 'mismatch-fix', label: 'কেন আবেদন বাতিল বা DBT আটকে যায় (সাধারণ ভুল ও সমাধান)' },
+  { id: 'checklist-box', label: 'আপনার ডকুমেন্ট প্রস্তুতি চেকলিস্ট (টিক ও প্রিন্ট করুন)' },
+  { id: 'doc-faq', label: 'নথিপত্র নিয়ে সাধারণ প্রশ্ন' }
+];
+
+const docFaqs: FAQItem[] = [
+  {
+    q: 'আমার ব্যাঙ্ক অ্যাকাউন্টে আধার কার্ড জমা দেওয়া আছে—তবু কি NPCI DBT আলাদা করে দেখতে হবে?',
+    a: 'হ্যাঁ। সাধারণ e-KYC থাকা মানেই ব্যাঙ্কে NPCI DBT Mapper সক্রিয় আছে তা নয়, বিশেষ করে যদি আপনার একাধিক ব্যাঙ্ক অ্যাকাউন্ট থাকে। সর্বশেষ যে অ্যাকাউন্টে আধার DBT ম্যাপ করা থাকে, সরকারি টাকা সেখানেই যায়—বা পুরানো অ্যাকাউন্ট বন্ধ হয়ে গেলে টাকা ফেরত চলে যায়।'
+  },
+  {
+    q: 'আধার কার্ড আর মাধ্যমিকের অ্যাডমিট কার্ডে জন্মতারিখ বা বানান আলাদা হলে কী করব?',
+    a: '২৩ নভেম্বরের ঘোষণায় বয়স (২১–৪৫) ও আধার-ব্যাঙ্ক যাচাই দুটির ওপরই জোর দেওয়া হয়েছে। নামের বানান বা জন্মতারিখে অমিল থাকলে তথ্য মিলিয়ে নেওয়ার সময় আবেদন আটকে যেতে পারে, তাই চূড়ান্ত GO আসার আগেই তথ্য সংশোধন করিয়ে রাখা নিরাপদ।'
+  },
+  {
+    q: 'ইনকাম সার্টিফিকেট কি এখনই বিডিও অফিস থেকে তুলতে হবে?',
+    a: '২৩ নভেম্বরের প্রাথমিক সংবাদ বিবৃতিগুলোতে এখনো নির্দিষ্ট পারিবারিক আয়সীমা বা ইনকাম সার্টিফিকেট বাধ্যতামূলক করার কথা চূড়ান্ত হয়নি। সরকারি গেজেট (GO) প্রকাশের পরই তা নিশ্চিত হবে।'
+  }
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  headline={headline}
+  description={description}
+  keywords={keywords}
+  bnPath="/documents/"
+  hasEnglish={true}
+  type="article"
+  publishedDate={REVIEW_DATE}
+  lastUpdated={REVIEW_DATE}
+>
+  <GuideShell
+    lang={lang}
+    heading="ভরসা প্রকল্পের প্রয়োজনীয় নথি ও চেকলিস্ট"
+    lede="ঘোষিত নথিপত্র ও প্রস্তুতির তালিকা আলাদা করে দেখুন। ব্যাঙ্কে আধার লিঙ্ক যাচাইয়ের গাইডও এখানে পাবেন।"
+    breadcrumbs={[{ href: '/', label: 'প্রথম পাতা' }, { href: '/documents/', label: 'প্রয়োজনীয় নথি' }]}
+    kpis={kpis}
+    jumps={jumps}
+  >
+    <Notice variant="announced" lang={lang}>
+      <p>
+        ২৩ নভেম্বর ২০২৬-এর মন্ত্রিসভা ঘোষণায় আধার-সংযুক্ত ব্যাঙ্ক অ্যাকাউন্ট এবং বয়স ও শিক্ষাগত
+        যোগ্যতার প্রমাণপত্র উল্লেখ করা হয়েছে; ডকুমেন্ট আপলোডের বিস্তারিত ফর্ম্যাট দপ্তরীয় GO-তে নিশ্চিত হবে।
+      </p>
+    </Notice>
+
+    <details class="toc-box" open>
+      <summary>
+        <span>এই পাতার সূচিপত্র</span>
+        <span class="toc-toggle" aria-hidden="true"></span>
+      </summary>
+      <ol>
+        {toc.map((s) => (
+          <li><a href={`#${s.id}`}>{s.label}</a></li>
+        ))}
+      </ol>
+    </details>
+
+    <h2 class="sec-h" id="doc-list">ঘোষিত নথি বনাম আগাম গুছিয়ে রাখার কাগজপত্র</h2>
+    <ul>
+      {scheme.requiredDocuments.official.map((d) => (
+        <li><strong>সরকারি ঘোষণায় উল্লিখিত:</strong> {d.bn}</li>
+      ))}
+    </ul>
+    <p>
+      এ ছাড়াও আগে থেকে <a href="/how-to-apply/">যুবসাথী ফর্ম যাচাই</a> বা{' '}
+      ‘আপনার সরকার আপনার পাশে’ শিবিরে নতুন আবেদনের জন্য নিচের কাগজগুলো ফোল্ডারে গুছিয়ে রাখতে পারেন:
+    </p>
+    <ul>
+      {scheme.requiredDocuments.preparatory.map((d) => (
+        <li>{d.bn}</li>
+      ))}
+    </ul>
+
+    <h2 class="sec-h" id="mismatch-fix">কেন আবেদন বাতিল বা DBT-র টাকা আটকে যায়? (৪টি সাধারণ ভুল)</h2>
+    <div class="table-scroll" tabindex="0">
+      <table class="info">
+        <thead>
+          <tr>
+            <th scope="col">সাধারণ সমস্যা</th>
+            <th scope="col">কী ক্ষতি হতে পারে</th>
+            <th scope="col">এখনই কী করবেন</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">শিক্ষাগত সার্টিফিকেট আপডেট না থাকা</th>
+            <td>মাধ্যমিক তথ্য না থাকলে স্ক্রিনিংয়ে বাদ পড়তে পারেন; স্নাতক/ITI না দেখালে ₹২,০০০ হার মিলবে না।</td>
+            <td>৩১ ডিসেম্বরের মধ্যে যাচাই পর্বে মার্কশিট ও পাশের শংসাপত্র প্রস্তুত রাখুন।</td>
+          </tr>
+          <tr>
+            <th scope="row">ব্যাঙ্কে NPCI DBT Mapper সক্রিয় না থাকা</th>
+            <td>তালিকায় নাম উঠলেও মাসের দ্বিতীয় সপ্তাহে ব্যাঙ্কে টাকা ঢুকবে না।</td>
+            <td>নিজের ব্যাঙ্ক শাখায় গিয়ে বা অফিশিয়াল পোর্টালে যাচাই করুন (<a href="/dbt-link/">DBT আধার লিঙ্ক গাইড →</a>)।</td>
+          </tr>
+          <tr>
+            <th scope="row">আধার ও মাধ্যমিক অ্যাডমিটে নাম/বয়সের অমিল</th>
+            <td>ভেরিফিকেশনে বয়সসীমা (২১–৪৫) বা পরিচয় যাচাই আটকে থাকতে পারে।</td>
+            <td>আধার ও অ্যাকাউন্টের বানান যেন মাধ্যমিক অ্যাডমিটের সাথে মেলে তা মিলিয়ে নিন।</td>
+          </tr>
+          <tr>
+            <th scope="row">দীর্ঘদিন লেনদেন না করা নিষ্ক্রিয় অ্যাকাউন্ট</th>
+            <td>DBT পেমেন্ট ব্যর্থ (bounce) হয়ে ফেরত যায়।</td>
+            <td>অ্যাকাউন্টে সামান্য লেনদেন ও KYC আপডেট করে সচল রাখুন।</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="checklist-box">
+      <DocumentChecklist lang={lang} />
+    </div>
+
+    <section id="doc-faq">
+      <FAQ items={docFaqs} lang={lang} title="নথিপত্র সংক্রান্ত সাধারণ প্রশ্ন" />
+    </section>
+
+    <SourceList lang={lang} ids={['eisamay_2026_11_23', 'etv_bharat_2026_11_23', 'indian_express_2026_11_23']} />
+  </GuideShell>
+</BaseLayout>

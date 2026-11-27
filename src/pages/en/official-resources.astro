@@ -1,0 +1,102 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GuideShell from '@/components/GuideShell.astro';
+import Notice from '@/components/Notice.astro';
+import { REVIEW_DATE, SOURCE_REGISTER } from '@/data/scheme';
+import { formatDisplayDate } from '@/i18n/ui';
+
+const lang = 'en' as const;
+const title = 'Government sources and reporting on the Bharosa Scheme';
+const description = 'Find the government and public-service portals and dated press reports cited in our Bharosa guides. Each entry identifies the publisher and when we last checked it.';
+const keywords = [
+  'what is the official website of banglar yuva sathi',
+  'bharosa scheme in west bengal',
+  'yuva shakti bharosa card scheme'
+];
+
+const entries = Object.values(SOURCE_REGISTER);
+const govtPortals = entries.filter((s) => s.type === 'govt-portal');
+const pressSources = entries.filter((s) => s.type !== 'govt-portal');
+
+const kpis = [
+  { label: 'Verified Official Portals', value: `${govtPortals.length} Govt / NPCI Sites` },
+  { label: 'Primary Dated Press Reports', value: `${pressSources.length} Reports` },
+  { label: 'Last Direct Check', value: formatDisplayDate(REVIEW_DATE, lang) }
+];
+
+const jumps = [
+  { href: '#govt-domains', label: '.gov.in Portals' },
+  { href: '#press-links', label: 'Primary News' },
+  { href: '#fake-check', label: 'How to Spot Fake Sites' }
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  headline={title}
+  description={description}
+  keywords={keywords}
+  bnPath="/official-resources/"
+  hasEnglish={true}
+  type="article"
+  publishedDate={REVIEW_DATE}
+  lastUpdated={REVIEW_DATE}
+>
+  <GuideShell
+    lang={lang}
+    heading={title}
+    lede={description}
+    breadcrumbs={[{ href: '/en/', label: 'Home' }, { href: '/en/official-resources/', label: 'Official Resources' }]}
+    kpis={kpis}
+    jumps={jumps}
+  >
+    <Notice variant="pending" lang={lang}>
+      <p>
+        BharosaScheme.online is a non-government informational site. Submit
+        applications or personal records strictly through verified <code>.gov.in</code> portals or
+        authorized outreach camps.
+      </p>
+    </Notice>
+
+    <h2 class="sec-h" id="govt-domains">Government and public-service portals</h2>
+    <ul>
+      {govtPortals.map((s) => (
+        <li>
+          <a href={s.url} rel="noopener noreferrer external" target="_blank">
+            {s.title.en}
+          </a>{' '}
+          (<code>{new URL(s.url).hostname}</code>)
+          <br />
+          <span class="src-note">
+            Authority: {s.publisher} · Verified: {formatDisplayDate(s.verifiedOn, lang)}
+            {s.notes ? ` · ${s.notes.en}` : ''}
+          </span>
+        </li>
+      ))}
+    </ul>
+
+    <h2 class="sec-h" id="press-links">Primary Dated News Citations</h2>
+    <ul>
+      {pressSources.map((s) => (
+        <li>
+          <a href={s.url} rel="noopener noreferrer external" target="_blank">
+            {s.title.en}
+          </a>
+          <br />
+          <span class="src-note">
+            Publisher: {s.publisher}
+            {s.publishedOn ? ` · Published: ${formatDisplayDate(s.publishedOn, lang)}` : ''}
+            · Verified: {formatDisplayDate(s.verifiedOn, lang)}
+          </span>
+        </li>
+      ))}
+    </ul>
+
+    <h2 class="sec-h" id="fake-check">3 Quick Ways to Spot Unofficial Lookalike Blogs</h2>
+    <ol>
+      <li><strong>Verify the suffix:</strong> Real state government URLs end in <code>.gov.in</code> or <code>.nic.in</code> — domains ending in <code>.com</code>, <code>.co.in</code>, or <code>.online</code> are private.</li>
+      <li><strong>Check Cabinet consistency:</strong> Check a report’s date and cited notice before relying on a payment claim.</li>
+      <li><strong>Zero fee or OTP tolerance:</strong> Close any page demanding fees, APK downloads, or Aadhaar/OTP entry (<a href="/en/status-check/">status safety guide</a>).</li>
+    </ol>
+  </GuideShell>
+</BaseLayout>

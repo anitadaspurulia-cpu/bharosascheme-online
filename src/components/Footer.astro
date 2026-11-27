@@ -1,0 +1,184 @@
+---
+import { SITE } from '@/config/site';
+import { localizePath, t, type Lang } from '@/i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const bn = lang === 'bn';
+const p = (path: string) => localizePath(path, lang);
+const year = new Date().getUTCFullYear();
+---
+<footer class="ftr">
+  <div class="wrap ftr__grid">
+    <div>
+      <a class="ftr__logo" href={p('/')} aria-label="Bharosa Scheme">
+        <img src="/brand/logo-light.webp" alt="Bharosa Scheme" width="230" height="62" loading="lazy" decoding="async" />
+      </a>
+      <p class="ftr__tag">
+        {bn
+          ? 'পশ্চিমবঙ্গের ভরসা প্রকল্প সম্পর্কিত যাচাই-নির্ভর ও স্পষ্ট তথ্য।'
+          : "Verification-first public information about West Bengal's Bharosa Scheme."}
+      </p>
+      <p class="ftr__email">
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </p>
+      <a class="ftr__correction" href={`${p('/contact/')}#corrections`}>Report a correction</a>
+    </div>
+
+    <nav aria-label="Guides">
+      <h2 class="ftr__h">Guides</h2>
+      <ul>
+        <li><a href={p('/eligibility/')}>Eligibility</a></li>
+        <li><a href={p('/benefits/')}>Benefits</a></li>
+        <li><a href={p('/how-to-apply/')}>How to Apply</a></li>
+        <li><a href={p('/documents/')}>Documents</a></li>
+        <li><a href={p('/dbt-link/')}>DBT Link</a></li>
+        <li><a href={p('/tools/')}>Tools</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Official Resources">
+      <h2 class="ftr__h">Official Resources</h2>
+      <ul>
+        <li><a href={p('/official-resources/')}>Official portal list</a></li>
+        <li><a href={p('/status-check/')}>Status Guide</a></li>
+        <li><a href={p('/dates/')}>Dates</a></li>
+        <li><a href={p('/updates/')}>Updates</a></li>
+        <li><a href={p('/faq/')}>FAQ</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="About and Policies">
+      <h2 class="ftr__h">About &amp; Policies</h2>
+      <ul>
+        <li><a href={p('/contact/')}>Contact Us</a></li>
+        <li><a href={p('/privacy/')}>Privacy Policy</a></li>
+        <li><a href={p('/about/')}>About Us</a></li>
+        <li><a href={p('/terms/')}>Terms</a></li>
+        <li><a href={p('/disclaimer/')}>Disclaimer</a></li>
+        <li><a href={p('/editorial-policy/')}>Editorial Policy</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="wrap ftr__bottom">
+    <p class="ftr__disc">{t(lang, 'common.disclaimer')}</p>
+    <p class="ftr__copy">
+      © {year} BharosaScheme.online · {bn ? 'বেসরকারি তথ্য ওয়েবসাইট' : 'Non-government information site'}
+    </p>
+  </div>
+</footer>
+
+<style>
+  .ftr {
+    border-top: 3px solid var(--accent-600);
+    background: var(--navy-950);
+    color: #e2e8f0;
+    margin-top: var(--space-8);
+  }
+  .ftr__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    padding-block: var(--space-7);
+  }
+  .ftr__h {
+    font-size: 13px;
+    font-family: inherit;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #fbbf24;
+    margin: 0 0 var(--space-3);
+    font-weight: 700;
+  }
+  .ftr__tag {
+    color: #cbd5e1;
+    margin: 0 0 8px;
+    max-width: 34ch;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .ftr__logo {
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+  .ftr__logo img {
+    max-width: 220px;
+    height: auto;
+  }
+  .ftr__email {
+    margin: 0;
+    font-size: 13.5px;
+    font-family: var(--font-latin);
+  }
+  .ftr__email a {
+    color: #fbbf24;
+    text-decoration: none;
+  }
+  .ftr__email a:hover {
+    color: #ffffff;
+  }
+  .ftr__correction {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #ffffff;
+    font-weight: 600;
+  }
+  .ftr ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .ftr li {
+    margin-bottom: 6px;
+  }
+  .ftr li a {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 4px 6px;
+    margin-left: -6px;
+    border-radius: var(--radius-sm);
+    transition: color var(--ease), background-color var(--ease);
+  }
+  .ftr li a:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .ftr__bottom {
+    padding-bottom: var(--space-6);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding-top: var(--space-5);
+  }
+  .ftr__disc {
+    color: #94a3b8;
+    font-size: 13px;
+    max-width: 72ch;
+    margin-bottom: var(--space-2);
+  }
+  .ftr__copy {
+    color: #94a3b8;
+    font-size: 13px;
+    margin: 0;
+  }
+
+  @media (min-width: 640px) {
+    .ftr__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1120px) {
+    .ftr__grid {
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    }
+  }
+</style>

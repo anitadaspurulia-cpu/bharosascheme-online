@@ -1,0 +1,213 @@
+---
+import Breadcrumbs, { type Crumb } from '@/components/Breadcrumbs.astro';
+import ArticleMeta from '@/components/ArticleMeta.astro';
+import Sidebar from '@/components/Sidebar.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import { REVIEW_DATE, scheme } from '@/data/scheme';
+import { t, type Lang } from '@/i18n/ui';
+
+export interface KpiTile {
+  label: string;
+  value: string;
+}
+
+export interface JumpLink {
+  href: string;
+  label: string;
+}
+
+export interface HeroAction {
+  href: string;
+  label: string;
+  variant?: 'primary' | 'secondary' | 'ghost';
+  external?: boolean;
+}
+
+interface Props {
+  lang: Lang;
+  heading: string;
+  lede: string;
+  breadcrumbs?: Crumb[];
+  published?: string;
+  updated?: string;
+  kpis?: KpiTile[];
+  kpiTitle?: string;
+  kpiLinks?: JumpLink[];
+  jumps?: JumpLink[];
+  actions?: HeroAction[];
+  eyebrow?: string;
+}
+
+const {
+  lang,
+  heading,
+  lede,
+  breadcrumbs,
+  published = REVIEW_DATE,
+  updated = REVIEW_DATE,
+  kpis = [],
+  kpiTitle,
+  kpiLinks = [],
+  jumps = [],
+  actions,
+  eyebrow
+} = Astro.props;
+
+const bn = lang === 'bn';
+const p = (path: string) => (bn ? path : `/en${path === '/' ? '/' : path}`);
+const curPath = Astro.url.pathname;
+const isApplyPage = curPath.includes('/how-to-apply');
+const isStatusPage = curPath.includes('/status-check');
+const isCheckerPage = curPath.includes('/eligibility-checker');
+
+const officialPortal = scheme.applicationChannels.officialPortalUrl;
+const officialPortalUrl = officialPortal.value;
+const portalConfirmed = officialPortal.status === 'confirmed' && officialPortalUrl !== null;
+const showPortalPending = !portalConfirmed && !isApplyPage;
+
+const applyAction: HeroAction =
+  officialPortalUrl && portalConfirmed
+    ? {
+        href: officialPortalUrl,
+        label: bn ? 'অনলাইনে আবেদন →' : 'Apply Online →',
+        variant: 'primary',
+        external: true
+      }
+    : {
+        href: p('/how-to-apply/'),
+        label: bn ? 'আবেদন গাইড →' : 'Apply Guide →',
+        variant: 'primary'
+      };
+
+const defaultActions: HeroAction[] = [
+  isApplyPage
+    ? {
+        href: p('/status-check/'),
+        label: `${t(lang, 'nav.status')} →`,
+        variant: 'primary'
+      }
+    : applyAction,
+  isCheckerPage
+    ? {
+        href: p('/benefit-calculator/'),
+        label: bn ? 'ভাতা ক্যালকুলেটর' : 'Benefit Calculator',
+        variant: 'secondary'
+      }
+    : {
+        href: p('/eligibility-checker/'),
+        label: bn ? 'যোগ্যতা যাচাই করুন' : 'Check Eligibility Free',
+        variant: 'secondary'
+      },
+  isStatusPage
+    ? {
+        href: p('/dbt-link/'),
+        label: bn ? 'DBT আধার-ব্যাঙ্ক লিঙ্ক →' : 'DBT Aadhaar Bank Link →',
+        variant: 'ghost'
+      }
+    : {
+        href: p('/status-check/'),
+        label: `${t(lang, 'nav.status')} →`,
+        variant: 'ghost'
+      }
+];
+
+const heroActions = actions ?? defaultActions;
+const cabinet = scheme.timeline.find((event) => event.id === 'cabinet');
+const heroContext = bn ? 'মন্ত্রিসভা সিদ্ধান্ত · তথ্য ও যাচাই' : 'Cabinet decision · Facts and verification';
+const eyebrowLabel =
+  eyebrow ?? [cabinet?.dateLabel[lang], heroContext].filter(Boolean).join(' · ');
+---
+<section class="intro-band">
+  <div class="wrap">
+    {breadcrumbs && breadcrumbs.length > 0 && (
+      <div class="hero-crumbs">
+        <Breadcrumbs lang={lang} items={breadcrumbs} />
+      </div>
+    )}
+
+    <div class={kpis.length > 0 ? 'hero-grid' : 'hero-single'}>
+      <div class="hero-main">
+        <span class="hero-eyebrow">{eyebrowLabel}</span>
+        <h1>{heading}</h1>
+        <p class="lede">{lede}</p>
+
+        <div class="hero-actions">
+          {heroActions.map((a) => (
+            <a
+              class={`hero-btn hero-btn--${a.variant ?? 'secondary'}`}
+              href={a.href}
+              target={a.external ? '_blank' : undefined}
+              rel={a.external ? 'noopener noreferrer external' : undefined}
+            >
+              {a.label}
+            </a>
+          ))}
+        </div>
+
+        {showPortalPending && (
+          <p class="hero-cta-note">
+            <StatusBadge
+              status="pending"
+              lang={lang}
+              label={bn ? 'পোর্টাল অপেক্ষমাণ' : 'Portal awaited'}
+            />
+          </p>
+        )}
+
+        <ArticleMeta lang={lang} published={published} updated={updated} />
+      </div>
+
+      {kpis.length > 0 && (
+        <div class="kpi-panel" aria-label={bn ? 'প্রকল্পের মূল তথ্য' : 'Key scheme highlights'}>
+          <div class="kpi-panel__title">
+            {kpiTitle ?? (bn ? 'এক নজরে প্রকল্পের মূল তথ্য' : 'Key Scheme Snapshot')}
+          </div>
+          <div class={kpis.length >= 4 ? 'kpi-grid kpi-grid--dense' : 'kpi-grid'}>
+            {kpis.map((k) => (
+              <div class="kpi">
+                <span>{k.label}</span>
+                <strong>{k.value}</strong>
+              </div>
+            ))}
+          </div>
+          {kpiLinks.length > 0 && (
+            <div class="kpi-panel__foot">
+              {kpiLinks.map((lnk) => (
+                <a href={lnk.href}>{lnk.label}</a>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+
+    {jumps.length > 0 && (
+      <nav class="jump" aria-label={bn ? 'দ্রুত পরিভ্রমণ' : 'Quick section links'}>
+        {jumps.map((j) => (
+          <a href={j.href}>{j.label}</a>
+        ))}
+      </nav>
+    )}
+  </div>
+</section>
+
+<div class="wrap page-grid">
+  <article class="main-col">
+    <slot />
+  </article>
+  <Sidebar lang={lang} />
+</div>
+
+<style>
+  .hero-cta-note {
+    margin: -4px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero-cta-note :global(.status-tag) {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(253, 230, 138, 0.35);
+    color: #fde68a;
+  }
+</style>

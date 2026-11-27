@@ -1,0 +1,104 @@
+---
+import { t, type Lang } from '@/i18n/ui';
+import { safeJsonLd } from '@/utils/seo';
+
+export interface FAQItem {
+  q: string;
+  a: string;
+}
+
+interface Props {
+  items: FAQItem[];
+  lang: Lang;
+  title?: string;
+  includeHeading?: boolean;
+}
+
+const { items, lang, title, includeHeading = true } = Astro.props;
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((it) => ({
+    '@type': 'Question',
+    name: it.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: it.a
+    }
+  }))
+};
+---
+<section class="faq" aria-labelledby={includeHeading ? 'faq-heading' : undefined}>
+  {includeHeading && <h2 class="sec-h" id="faq-heading">{title ?? t(lang, 'faq.title')}</h2>}
+  <div class="faq__list">
+    {items.map((it) => (
+      <details>
+        <summary>{it.q}</summary>
+        <div class="faq__a">
+          <p>{it.a}</p>
+        </div>
+      </details>
+    ))}
+  </div>
+</section>
+<script type="application/ld+json" set:html={safeJsonLd(faqJsonLd)} />
+
+<style>
+  .faq__list {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .faq details {
+    border-bottom: 1px solid var(--line);
+  }
+  .faq details:last-child {
+    border-bottom: 0;
+  }
+  .faq summary {
+    cursor: pointer;
+    padding: var(--space-4) 40px var(--space-4) var(--space-4);
+    min-height: 56px;
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    color: var(--ink-900);
+    list-style: none;
+    position: relative;
+    transition: background-color var(--ease), color var(--ease);
+  }
+  .faq summary:hover {
+    background: var(--surface-2);
+    color: var(--accent-600);
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary::after {
+    content: '+';
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-500);
+    font-family: var(--font-latin);
+    font-size: 19px;
+    font-weight: 400;
+  }
+  .faq details[open] summary {
+    background: var(--surface-2);
+    color: var(--accent-700);
+  }
+  .faq details[open] summary::after {
+    content: '−';
+  }
+  .faq__a {
+    padding: var(--space-3) var(--space-4) var(--space-4);
+    color: var(--ink-700);
+    border-top: 1px solid var(--line);
+  }
+  .faq__a :global(p:last-child) {
+    margin-bottom: 0;
+  }
+</style>

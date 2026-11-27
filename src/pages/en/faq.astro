@@ -1,0 +1,83 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GuideShell from '@/components/GuideShell.astro';
+import Notice from '@/components/Notice.astro';
+import FAQ from '@/components/FAQ.astro';
+import SourceList from '@/components/SourceList.astro';
+import { FAQS, REVIEW_DATE } from '@/data/scheme';
+import { formatDisplayDate } from '@/i18n/ui';
+
+const lang = 'en' as const;
+const title = 'Bharosa Scheme FAQ: Applying, Eligibility and Scheme Names';
+const headline = 'Bharosa Scheme questions and answers';
+const description =
+  'Read answers about West Bengal Bharosa Scheme eligibility, application routes and verification, plus the distinction from Banglar Yuva Sathi and Yuvashakti.';
+const keywords = [
+  'bharosa scheme in west bengal',
+  'banglar yuba sathi scheme'
+];
+
+const kpis = [
+  { label: 'Verified Questions', value: `${FAQS.en.length} Core FAQs` },
+  { label: 'Last Fact Check', value: formatDisplayDate(REVIEW_DATE, lang) },
+  { label: 'Source Basis', value: '23 Nov 2026 Cabinet' }
+];
+
+const jumps = [
+  { href: '#faq-list', label: 'FAQ Answers' },
+  { href: '#next-tools', label: 'Interactive Tools' },
+  { href: '#sources', label: 'Official Sources' }
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  headline={headline}
+  description={description}
+  keywords={keywords}
+  bnPath="/faq/"
+  hasEnglish={true}
+  type="article"
+  publishedDate={REVIEW_DATE}
+  lastUpdated={REVIEW_DATE}
+>
+  <GuideShell
+    lang={lang}
+    heading="Bharosa Scheme questions and answers"
+    lede="Find answers about Bharosa payments, applications and verification, its Banglar Yuva Sathi predecessor and the Yuvashakti proposal."
+    breadcrumbs={[{ href: '/en/', label: 'Home' }, { href: '/en/faq/', label: 'FAQ' }]}
+    kpis={kpis}
+    jumps={jumps}
+  >
+    <Notice variant="announced" lang={lang}>
+      <p>
+        Every answer below reflects the 23 November 2026 Cabinet briefing and primary reporting.
+        Pending items — such as any formal income ceiling — will be updated once the Youth Welfare
+        Department publishes the official Government Order (GO).
+      </p>
+    </Notice>
+
+    <h2 class="sec-h" id="faq-list">Frequently Asked Questions</h2>
+    <FAQ items={FAQS.en} lang={lang} includeHeading={false} />
+
+    <div class="content-card" id="next-tools">
+      <h3>Verify Your Own Profile Locally</h3>
+      <p>
+        Use our private browser-only utilities to evaluate Cabinet criteria, project Phase-1 stipends,
+        and organize readiness paperwork without sharing personal numbers.
+      </p>
+      <p style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:0;">
+        <a class="btn-link" href="/en/eligibility-checker/">Open Eligibility Checker</a>
+        <a class="btn-link btn-link--secondary" href="/en/benefit-calculator/">Benefit Calculator</a>
+        <a class="btn-link btn-link--secondary" href="/en/status-check/">Status Check Guide</a>
+      </p>
+    </div>
+
+    <div id="sources">
+      <SourceList
+        lang={lang}
+        ids={['indian_express_2026_11_23', 'the_hindu_2026_11_23', 'eisamay_2026_11_23', 'etv_bharat_2026_11_23']}
+      />
+    </div>
+  </GuideShell>
+</BaseLayout>

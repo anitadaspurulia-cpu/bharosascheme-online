@@ -1,0 +1,88 @@
+---
+import { t, type Lang } from '@/i18n/ui';
+
+export type NoticeVariant = 'confirmed' | 'announced' | 'proposed' | 'pending' | 'superseded';
+
+interface Props {
+  variant?: NoticeVariant;
+  lang: Lang;
+  label?: string;
+}
+
+const { variant = 'pending', lang, label } = Astro.props;
+
+const keyMap = {
+  confirmed: 'notice.confirmed',
+  announced: 'notice.announced',
+  proposed: 'notice.proposed',
+  pending: 'notice.pending',
+  superseded: 'notice.superseded'
+} as const;
+---
+<aside class="notice" data-variant={variant} role="note">
+  <strong class="notice__label">{label ?? t(lang, keyMap[variant])}</strong>
+  <div class="notice__body"><slot /></div>
+</aside>
+
+<style>
+  .notice {
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--line-strong);
+    background: var(--paper);
+    padding: 12px 16px;
+    margin: 0 0 var(--space-4);
+    border-radius: var(--radius);
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+  .notice[data-variant='confirmed'] {
+    border-color: var(--ok-border);
+    border-left-color: var(--ok-700);
+    background: var(--ok-bg);
+  }
+  .notice[data-variant='announced'] {
+    border-color: var(--warn-border);
+    border-left-color: var(--warn-700);
+    background: var(--warn-bg);
+  }
+  .notice[data-variant='proposed'] {
+    border-color: #f0c9b5;
+    border-left-color: var(--accent-600);
+    background: var(--accent-50);
+  }
+  .notice[data-variant='pending'] {
+    border-color: var(--danger-border);
+    border-left-color: var(--danger-700);
+    background: var(--danger-bg);
+  }
+  .notice[data-variant='superseded'] {
+    border-left-color: var(--ink-500);
+  }
+  .notice__label {
+    display: inline-block;
+    font-family: var(--font-latin);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+  .notice[data-variant='confirmed'] .notice__label {
+    color: var(--ok-700);
+  }
+  .notice[data-variant='announced'] .notice__label {
+    color: var(--warn-700);
+  }
+  .notice[data-variant='proposed'] .notice__label {
+    color: var(--accent-600);
+  }
+  .notice[data-variant='pending'] .notice__label {
+    color: var(--danger-700);
+  }
+  .notice[data-variant='superseded'] .notice__label {
+    color: var(--ink-700);
+  }
+  .notice__body :global(p:last-child) {
+    margin-bottom: 0;
+  }
+</style>

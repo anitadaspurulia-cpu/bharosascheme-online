@@ -1,0 +1,285 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GuideShell from '@/components/GuideShell.astro';
+import Notice from '@/components/Notice.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import SourceList from '@/components/SourceList.astro';
+import FAQ from '@/components/FAQ.astro';
+import BenefitCalculator from '@/components/tools/BenefitCalculator.astro';
+import EligibilityChecker from '@/components/tools/EligibilityChecker.astro';
+import { FAQS, REVIEW_DATE, scheme } from '@/data/scheme';
+import { formatDisplayDate, localizePath, toBnDigits, type Lang } from '@/i18n/ui';
+
+interface Props { lang: Lang }
+
+const { lang } = Astro.props;
+const bn = lang === 'bn';
+const p = (path: string) => localizePath(path, lang);
+const { eligibility, benefitTiers, applicationChannels, operationalStatus } = scheme;
+const { officialGoUrl, officialPortalUrl } = applicationChannels;
+const number = new Intl.NumberFormat(bn ? 'bn-IN' : 'en-IN');
+const money = (amount: number) => `₹${number.format(amount)}`;
+const monthly = benefitTiers.tiers.map((tier) => money(tier.phase1MonthlyInr)).join(' / ');
+const age = `${number.format(eligibility.minAge.value)}–${number.format(eligibility.maxAge.value)}`;
+const cap = number.format(eligibility.familyCapMembers.value);
+const title = bn
+  ? 'পশ্চিমবঙ্গ ভরসা প্রকল্প: ভাতা, তারিখ, যোগ্যতা ও যাচাই তথ্য'
+  : 'West Bengal Bharosa Scheme: Allowance, Dates & Eligibility';
+const cabinet = scheme.timeline.find((event) => event.id === 'cabinet');
+const year = cabinet?.isoDate?.slice(0, 4) ?? '';
+const edition = bn ? toBnDigits(year) : year;
+const heading = bn
+  ? `পশ্চিমবঙ্গ ভরসা প্রকল্প ${edition} (Bharosa Scheme): ভাতা, তারিখ, যোগ্যতা ও যাচাই তথ্য`
+  : `West Bengal Bharosa Scheme ${edition}: Allowance, Dates, Eligibility & Verification`;
+const description = bn
+  ? 'পশ্চিমবঙ্গের ভরসা কর্মসূচির ঘোষিত ভাতা, যোগ্যতা, আবেদনের পথ এবং আগের বাংলার যুবসাথী আবেদনের যাচাইয়ের তথ্য দেখুন। যুবশক্তি ভরসা কার্ডের প্রস্তাবের সঙ্গে পার্থক্য জানুন।'
+  : 'Check West Bengal Bharosa Scheme allowance, eligibility, application routes and verification for former Banglar Yuva Sathi applicants. Understand the separate Yuvashakti proposal.';
+const sections = {
+  benefits: [bn ? 'মাসিক ভাতা ও মোট হিসাব' : 'Monthly allowances and estimated totals', bn ? 'ভাতা ও হিসাব' : 'Payout tiers'],
+  overview: [bn ? 'ভরসা প্রকল্পের মূল তথ্য' : 'Bharosa Scheme at a glance', bn ? 'মূল তথ্য ছক' : 'Reference table'],
+  dates: [bn ? 'যাচাই ও ভাতা চালুর সময়সূচি' : 'Verification and payment timeline', bn ? 'তারিখ ও কিস্তি' : 'Rollout dates'],
+  eligibility: [bn ? 'যোগ্যতা ও কারা বাদ পড়বেন' : 'Eligibility and exclusions', bn ? 'যোগ্যতার নিয়ম' : 'Eligibility rules'],
+  tools: [bn ? 'নিজের প্রাথমিক যোগ্যতা যাচাই করুন' : 'Check your preliminary eligibility', bn ? 'যোগ্যতা যাচাই টুল' : 'Eligibility checker'],
+  documents: [bn ? 'নথিপত্র ও ব্যাঙ্ক অ্যাকাউন্টের প্রস্তুতি' : 'Prepare documents and check your bank link'],
+  comparison: [bn ? 'ভরসা, আগের বাংলার যুবসাথী ও যুবশক্তি প্রস্তাবের পার্থক্য' : 'Bharosa, its Yuva Sathi predecessor and the Yuvashakti proposal'],
+  'reality-check': [bn ? 'পুরোনো ভাতার খবর কীভাবে যাচাই করবেন' : 'How to read older reports about the allowance'],
+  'action-tracks': [bn ? 'আগে আবেদন করে থাকলে ও নতুনদের করণীয়' : 'What existing and new applicants can do', bn ? 'আপনার করণীয়' : 'What to do now'],
+  updates: [bn ? 'সাম্প্রতিক সিদ্ধান্ত ও আপডেট' : 'Recent decisions and updates'],
+  sources: [bn ? 'সরকারি পোর্টাল ও তথ্যসূত্র' : 'Government portals and sources'],
+  faq: [bn ? 'ভরসা প্রকল্প নিয়ে সাধারণ প্রশ্ন' : 'Bharosa Scheme questions and answers']
+} as const;
+const entries = Object.entries(sections);
+const jumps = entries.flatMap(([id, [, label]]) => label ? [{ href: `#${id}`, label }] : []);
+const verification = scheme.timeline.find((event) => event.id === 'verification');
+const firstPayment = scheme.timeline.find((event) => event.id === 'first-payment');
+const proposedIncrease = scheme.timeline.find((event) => event.id === 'proposed-increase');
+const kpis = [
+  { label: bn ? 'ঘোষিত মাসিক ভাতা' : 'Announced monthly benefit', value: monthly },
+  { label: bn ? 'বয়স ও পরিবারপিছু সীমা' : 'Age and household cap', value: bn ? `${age} বছর · সর্বোচ্চ ${cap} জন` : `${age} years · up to ${cap} per family` },
+  { label: bn ? 'আগের আবেদন যাচাই' : 'Existing-record verification', value: verification?.dateLabel[lang] ?? '' },
+  { label: bn ? 'ঘোষিত ভাতা শুরুর সময়' : 'Announced payment start', value: firstPayment?.dateLabel[lang] ?? '' },
+  { label: bn ? 'ভাতা পাঠানোর মাধ্যম' : 'Payment method', value: benefitTiers.paymentMethod[lang] },
+  {
+    label: bn ? 'সরকারি আবেদন পোর্টাল' : 'Official application portal',
+    value: officialPortalUrl.status === 'confirmed' && officialPortalUrl.value
+      ? (bn ? 'সরকারি লিঙ্ক প্রকাশিত' : 'Official link published')
+      : (bn ? 'সরকারি লিঙ্কের অপেক্ষায়' : 'Official link awaited')
+  }
+].filter(({ value }) => value);
+const sources = [...new Set([
+  ...operationalStatus.sourceRefs,
+  ...scheme.relatedNames.flatMap(({ sourceRefs }) => sourceRefs),
+  ...officialGoUrl.sourceRefs,
+  ...officialPortalUrl.sourceRefs,
+  ...applicationChannels.newApplicants.sourceRefs
+])];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  bnPath="/"
+  hasEnglish={true}
+  type="article"
+  publishedDate={REVIEW_DATE}
+  lastUpdated={REVIEW_DATE}
+>
+  <GuideShell lang={lang} heading={heading} lede={scheme.officialTitleNote.value[lang]} kpis={kpis} jumps={jumps}>
+    <Notice variant={operationalStatus.status} lang={lang}>
+      <p>{operationalStatus.value[lang]}</p>
+    </Notice>
+
+    <details class="toc-box">
+      <summary>
+        <span>{bn ? 'এই গাইডের বিষয়' : 'On this page'}</span>
+        <span class="toc-toggle" aria-hidden="true"></span>
+      </summary>
+      <ol>
+        {entries.map(([id, [label]]) => <li><a href={`#${id}`}>{label}</a></li>)}
+      </ol>
+    </details>
+
+    <h2 class="sec-h" id="benefits">{sections.benefits[0]}</h2>
+    <p>{benefitTiers.phase1Window[lang]} · <a href={p('/benefits/')}>{bn ? 'ভাতার বিস্তারিত গাইড' : 'Read the benefits guide'}</a></p>
+    <div class="tier-grid">
+      {benefitTiers.tiers.map((tier) => (
+        <div class:list={['tier-card', { 'tier-card--featured': tier.id === 'graduate_tech' }]}>
+          <StatusBadge status={tier.statusPhase1} lang={lang} />
+          <h3>{tier.label[lang]}</h3>
+          <div class="tier-amount">{money(tier.phase1MonthlyInr)} <span>{bn ? '/ মাস' : '/ month'}</span></div>
+          <p>
+            {bn ? 'প্রথম পর্যায়ের আনুমানিক সর্বোচ্চ মোট' : 'Estimated first-phase maximum'}{' '}
+            <strong>{money(tier.phase1MonthlyInr * scheme.phase1DurationMonths)}</strong>
+          </p>
+          <p>
+            {bn ? 'পরবর্তী পর্যায়ের প্রস্তাবিত মাসিক হার' : 'Proposed later monthly rate'}{' '}
+            <strong>{money(tier.phase2ProposedMonthlyInr)}</strong>
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <h2 class="sec-h" id="overview">{sections.overview[0]}</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="overview">
+      <table class="info">
+        <caption>{bn ? 'প্রকল্পের তথ্য পর্যালোচনা' : 'Scheme facts reviewed'} {formatDisplayDate(operationalStatus.lastReviewed, lang)}</caption>
+        <thead>
+          <tr><th scope="col">{bn ? 'বিষয়' : 'Topic'}</th><th scope="col">{bn ? 'বিবরণ' : 'Details'}</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">{bn ? 'প্রকল্পের নাম' : 'Scheme name'}</th><td>{scheme.name[lang]}</td></tr>
+          <tr><th scope="row">{bn ? 'দায়িত্বে থাকা দপ্তর' : 'Department'}</th><td>{scheme.administeredBy.value[lang]}</td></tr>
+          <tr><th scope="row">{bn ? 'ঘোষিত মাসিক ভাতা' : 'Announced monthly rates'}</th><td>{monthly} · {benefitTiers.phase1Window[lang]}</td></tr>
+          <tr><th scope="row">{bn ? 'পরবর্তী পর্যায়' : 'Future phase'}</th><td>{benefitTiers.phase2Window[lang]}</td></tr>
+          <tr><th scope="row">{bn ? 'ভাতা পাঠানোর সময়' : 'Payment schedule'}</th><td>{benefitTiers.disbursementSchedule[lang]}</td></tr>
+          {[
+            { label: bn ? 'সরকারি আদেশ' : 'Government Order', field: officialGoUrl },
+            { label: bn ? 'আবেদন পোর্টাল' : 'Application portal', field: officialPortalUrl }
+          ].map(({ label, field }) => (
+            <tr>
+              <th scope="row">{label}</th>
+              <td>
+                <StatusBadge status={field.status} lang={lang} />{' '}
+                {field.value ? <a href={field.value}>{label}</a> : field.note?.[lang]}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="sec-h" id="dates">{sections.dates[0]}</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="dates">
+      <table class="info">
+        <thead>
+          <tr>
+            <th scope="col">{bn ? 'সময়' : 'Date or window'}</th>
+            <th scope="col">{bn ? 'কী ঘটবে' : 'Milestone'}</th>
+            <th scope="col">{bn ? 'অবস্থা' : 'Status'}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {scheme.timeline.map((event) => (
+            <tr>
+              <th scope="row">{event.dateLabel[lang]}</th>
+              <td>{event.title[lang]}</td>
+              <td><StatusBadge status={event.status} lang={lang} /></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p><a href={p('/dates/')}>{bn ? 'সম্পূর্ণ সময়সূচি দেখুন' : 'See the full timeline'} →</a></p>
+    <BenefitCalculator lang={lang} />
+
+    <h2 class="sec-h" id="eligibility">{sections.eligibility[0]}</h2>
+    <div class="rule-grid">
+  <div class="rule-card">
+        <h3>{bn ? `বয়স ${age} বছর ও বাসস্থান` : `Age ${age} and residency`}</h3>
+        <p>{eligibility.residency.value[lang]}</p>
+      </div>
+      <div class="rule-card">
+        <h3>{bn ? 'পড়াশোনা ও কাজের অবস্থা' : 'Education and employment'}</h3>
+        <p>{eligibility.education.value[lang]} {eligibility.employmentStatus.value[lang]}</p>
+      </div>
+      <div class="rule-card">
+        <h3>{bn ? `পরিবারপিছু সর্বোচ্চ ${cap} জন` : `Up to ${cap} per family`}</h3>
+        <p>{eligibility.excludedSchemes.shortValue?.[lang] ?? eligibility.excludedSchemes.value[lang]}</p>
+      </div>
+      <div class="rule-card">
+        <h3>{bn ? 'পরিবারের আয়সীমা' : 'Household income limit'}</h3>
+        <p><StatusBadge status={eligibility.familyIncomeLimit.status} lang={lang} /> {eligibility.familyIncomeLimit.note?.[lang]}</p>
+      </div>
+    </div>
+    <p><a href={p('/eligibility/')}>{bn ? 'যোগ্যতার বিস্তারিত নিয়ম' : 'Read the full eligibility guide'} →</a></p>
+
+    <h2 class="sec-h" id="tools">{sections.tools[0]}</h2>
+    <p>{bn ? 'ঘোষিত নিয়ম অনুযায়ী ব্রাউজারেই প্রাথমিক যোগ্যতা দেখে নিন।' : 'Compare your circumstances with the announced criteria in your browser.'}</p>
+    <EligibilityChecker lang={lang} />
+
+    <h2 class="sec-h" id="documents">{sections.documents[0]}</h2>
+    <p>{eligibility.aadhaarBankLink.value[lang]}</p>
+    <ul>
+      <li><a href={p('/documents/')}>{bn ? 'প্রয়োজনীয় নথি ও প্রস্তুতি' : 'Document requirements and preparation'}</a></li>
+      <li><a href={p('/dbt-link/')}>{bn ? 'আধার ও ব্যাঙ্ক লিঙ্ক যাচাই' : 'Aadhaar and bank-link guide'}</a></li>
+      <li><a href={p('/document-checklist/')}>{bn ? 'প্রিন্ট করার মতো নথির তালিকা' : 'Printable document checklist'}</a></li>
+    </ul>
+
+    <h2 class="sec-h" id="comparison">{sections.comparison[0]}</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="comparison">
+      <table class="info">
+        <thead>
+          <tr>
+            <th scope="col">{bn ? 'নাম' : 'Name'}</th>
+            <th scope="col">{bn ? 'সম্পর্ক' : 'Relationship'}</th>
+            <th scope="col">{bn ? 'অবস্থা' : 'Status'}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {scheme.relatedNames.map((item) => (
+            <tr>
+              <th scope="row">{item.name[lang]}</th>
+              <td>{item.relationship[lang]}</td>
+              <td><StatusBadge status={item.status} lang={lang} /></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="sec-h" id="reality-check">{sections['reality-check'][0]}</h2>
+    <p>{firstPayment?.detail[lang]}</p>
+    <p>{proposedIncrease?.detail[lang]}</p>
+
+    <h2 class="sec-h" id="action-tracks">{sections['action-tracks'][0]}</h2>
+    <div class="track-grid">
+      <div class="track-card track-card--primary">
+        <h3>{bn ? 'আগে বাংলার যুবসাথীতে আবেদন করেছি' : 'I applied through Banglar Yuva Sathi'}</h3>
+        <p>{applicationChannels.existingApplicants.value[lang]}</p>
+        <a class="card-action" href={`${p('/how-to-apply/')}#old-applicants`}>
+          {bn ? 'পুরোনো আবেদন যাচাইয়ের ধাপ' : 'See steps for existing applicants'} →
+        </a>
+      </div>
+      <div class="track-card">
+        <h3>{bn ? 'প্রথমবার আবেদন করব' : 'I’m applying for the first time'}</h3>
+        <p>{applicationChannels.newApplicants.value[lang]}</p>
+        <a class="card-action" href={`${p('/how-to-apply/')}#new-applicants`}>
+          {bn ? 'নতুন আবেদনের পথ দেখুন' : 'Read the new applicant guide'} →
+        </a>
+      </div>
+      <div class="track-card track-card--muted">
+        <h3>{bn ? 'যোগ্যতার শর্ত নিয়ে প্রশ্ন আছে' : 'I have a question about eligibility'}</h3>
+        <p>{eligibility.excludedSchemes.value[lang]}</p>
+        <a class="card-action" href={`${p('/eligibility/')}#exclusions`}>
+          {bn ? 'কারা বাদ পড়বেন দেখুন' : 'Read the exclusion rules'} →
+        </a>
+      </div>
+    </div>
+
+    <h2 class="sec-h" id="updates">{sections.updates[0]}</h2>
+    <div class="timeline">
+      {scheme.updates.map((update) => (
+        <div class="t-item">
+          <div class="t-date">
+            <time datetime={update.date}>{formatDisplayDate(update.date, lang)}</time>
+            <StatusBadge status={update.status} lang={lang} />
+          </div>
+          <div class="t-title">{update.title[lang]}</div>
+          <p>{update.summary[lang]}</p>
+        </div>
+      ))}
+    </div>
+    <p><a href={p('/updates/')}>{bn ? 'সব আপডেট দেখুন' : 'See all updates'} →</a></p>
+
+    <SourceList lang={lang} heading={sections.sources[0]} ids={sources} />
+    <section id="faq"><FAQ items={FAQS[lang]} lang={lang} title={sections.faq[0]} /></section>
+    <Notice lang={lang} label={bn ? 'অ-সরকারি তথ্য ডিসক্লেইমার' : 'Non-Government Notice'}>
+      <p>
+        {bn
+          ? 'BharosaScheme.online কোনো সরকারি ওয়েবসাইট বা রাজ্য দপ্তরের পোর্টাল নয়। আবেদন ও ব্যক্তিগত নথির জন্য কেবল যাচাই করা সরকারি মাধ্যম ব্যবহার করুন।'
+          : 'BharosaScheme.online is a non-government information site not affiliated with the Government of West Bengal. Use verified government channels for applications and personal documents.'}
+        {' '}<a href={p('/official-resources/')}>{bn ? 'সরকারি সূত্র' : 'Official resources'}</a>
+      </p>
+    </Notice>
+  </GuideShell>
+</BaseLayout>

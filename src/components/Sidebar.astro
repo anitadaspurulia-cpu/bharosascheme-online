@@ -1,0 +1,192 @@
+---
+import { SOURCE_REGISTER, scheme } from '@/data/scheme';
+import { t, toBnDigits, type Lang } from '@/i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const bn = lang === 'bn';
+const p = (path: string) => (bn ? path : `/en${path === '/' ? '/' : path}`);
+const grad = scheme.benefitTiers.tiers.find((t) => t.id === 'graduate_tech')!;
+const nonGrad = scheme.benefitTiers.tiers.find((t) => t.id === 'non_graduate')!;
+const firstPayment = scheme.timeline.find((event) => event.id === 'first-payment');
+---
+<aside class="side-col" aria-label={bn ? 'দ্রুত তথ্য ও সতর্কতা' : 'Quick summary and alerts'}>
+  <div class="s-card">
+    <h3>{bn ? 'এক নজরে (At a Glance)' : 'Scheme at a Glance'}</h3>
+    <div class="s-kv">
+      <div><span>{bn ? 'রাজ্য' : 'State'}</span><strong>{bn ? 'পশ্চিমবঙ্গ' : 'West Bengal'}</strong></div>
+      <div><span>{bn ? 'পূর্ববর্তী প্রকল্প' : 'Earlier Scheme'}</span><strong>{bn ? 'বাংলার যুবসাথী' : 'Banglar Yuva Sathi'}</strong></div>
+      <div>
+        <span>{bn ? 'প্রথম পর্যায় (স্নাতক/ITI)' : 'Phase 1 (Grad/ITI)'}</span>
+        <strong>
+          {bn ? `₹${grad.phase1MonthlyInr.toLocaleString('bn-IN')}/মাস` : `Rs ${grad.phase1MonthlyInr.toLocaleString('en-IN')}/mo`}
+        </strong>
+      </div>
+      <div>
+        <span>{bn ? 'প্রথম পর্যায় (অন্যান্য)' : 'Phase 1 (Others)'}</span>
+        <strong>
+          {bn ? `₹${nonGrad.phase1MonthlyInr.toLocaleString('bn-IN')}/মাস` : `Rs ${nonGrad.phase1MonthlyInr.toLocaleString('en-IN')}/mo`}
+        </strong>
+      </div>
+      <div>
+        <span>{bn ? 'বয়সসীমা' : 'Age Limit'}</span>
+        <strong>
+          {bn
+            ? `${toBnDigits(scheme.eligibility.minAge.value)}–${toBnDigits(scheme.eligibility.maxAge.value)} বছর`
+            : `${scheme.eligibility.minAge.value}–${scheme.eligibility.maxAge.value} yrs`}
+        </strong>
+      </div>
+      <div>
+        <span>{bn ? 'পারিবারিক সীমা' : 'Family Cap'}</span>
+        <strong>
+          {bn
+            ? `সর্বোচ্চ ${toBnDigits(scheme.eligibility.familyCapMembers.value)} জন`
+            : `Max ${scheme.eligibility.familyCapMembers.value} / family`}
+        </strong>
+      </div>
+      {firstPayment && (
+        <div><span>{bn ? 'ঘোষিত শুরু' : 'Rollout target'}</span><strong>{firstPayment.dateLabel[lang]}</strong></div>
+      )}
+    </div>
+  </div>
+
+  <div class="s-card s-alert">
+    <h3>{bn ? 'প্রতারণা সতর্কতা' : 'Fraud Warning'}</h3>
+    <p>
+      {bn
+        ? 'কোনো বেসরকারি সাইটে আধার, OTP বা টাকা দেবেন না। BharosaScheme.online একটি বেসরকারি তথ্য পোর্টাল।'
+        : 'Never share Aadhaar, OTP, bank details, or fees on third-party sites. BharosaScheme.online is a non-government information site.'}
+    </p>
+  </div>
+
+  <div class="s-card">
+    <h3>{bn ? 'সহায়ক টুলস ও গাইড' : 'Guides & Tools'}</h3>
+    <ul class="s-links">
+      <li><a href={p('/eligibility-checker/')}>{bn ? 'যোগ্যতা যাচাই টুল →' : 'Eligibility Checker →'}</a></li>
+      <li><a href={p('/benefit-calculator/')}>{bn ? 'ভাতা ক্যালকুলেটর →' : 'Benefit Calculator →'}</a></li>
+      <li><a href={p('/document-checklist/')}>{bn ? 'নথি চেকলিস্ট (প্রিন্ট) →' : 'Document Checklist →'}</a></li>
+      <li><a href={p('/eligibility/')}>{bn ? 'যোগ্যতা ও অন্নপূর্ণা নিয়ম →' : 'Eligibility & Exclusions →'}</a></li>
+      <li><a href={p('/how-to-apply/')}>{bn ? 'আবেদন ও যাচাই প্রক্রিয়া →' : 'How to Apply & Verify →'}</a></li>
+      <li><a href={p('/status-check/')}>{t(lang, 'nav.status')} →</a></li>
+      <li><a href={p('/dbt-link/')}>{bn ? 'DBT আধার-ব্যাঙ্ক লিঙ্ক গাইড →' : 'DBT Aadhaar Bank Link →'}</a></li>
+    </ul>
+  </div>
+
+  <div class="s-card">
+    <h3>{bn ? 'সরকারি পোর্টাল (.gov.in)' : 'Official Portals (.gov.in)'}</h3>
+    <ul class="s-links">
+      <li>
+        <a href={SOURCE_REGISTER.wb_portal.url} rel="noopener noreferrer external" target="_blank">
+          wb.gov.in — {bn ? 'মূল রাজ্য পোর্টাল' : 'State Portal'}
+        </a>
+      </li>
+      <li>
+        <a href={SOURCE_REGISTER.wb_youth_sports_portal.url} rel="noopener noreferrer external" target="_blank">
+          {bn ? 'যুব কল্যাণ ও ক্রীড়া দপ্তর পোর্টাল' : 'WB Youth Welfare Dept (Nodal)'}
+        </a>
+      </li>
+      <li>
+        <a href={SOURCE_REGISTER.wb_cmo_portal.url} rel="noopener noreferrer external" target="_blank">
+          cmo.wb.gov.in — {bn ? 'আপনার সরকার' : 'CMO Portal'}
+        </a>
+      </li>
+      <li><a href={p('/official-resources/')}>{bn ? 'সমস্ত সরকারি ও সংবাদ সূত্র →' : 'All Official Sources →'}</a></li>
+    </ul>
+  </div>
+</aside>
+
+<style>
+  .s-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .s-card:hover {
+    border-color: var(--line-strong);
+  }
+  .s-card h3 {
+    margin: 0 0 12px;
+    font-size: 13px;
+    font-family: var(--font-latin);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--navy-900);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 8px;
+  }
+  .s-kv {
+    display: grid;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .s-kv div {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px dashed var(--line);
+    padding-bottom: 6px;
+  }
+  .s-kv div:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .s-kv span {
+    color: var(--ink-500);
+  }
+  .s-kv strong {
+    text-align: right;
+    color: var(--navy-950);
+    font-weight: 600;
+  }
+  .s-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 14.5px;
+  }
+  .s-links li {
+    border-bottom: 1px solid var(--line);
+    margin: 0;
+  }
+  .s-links li:last-child {
+    border-bottom: 0;
+  }
+  .s-links a {
+    display: block;
+    min-height: 44px;
+    padding: 12px 8px;
+    margin: 0 -8px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--ink-700);
+    font-weight: 500;
+  }
+  .s-links a:hover {
+    color: var(--accent-600);
+    background: var(--accent-50);
+  }
+  .s-alert {
+    background: var(--danger-bg);
+    border: 1px solid var(--danger-border);
+    border-top: 3px solid var(--danger-700);
+    border-left: 4px solid var(--danger-700);
+  }
+  .s-alert:hover {
+    border-color: var(--danger-700);
+  }
+  .s-alert h3 {
+    color: var(--danger-700);
+    border-bottom-color: var(--danger-border);
+  }
+  .s-alert p {
+    margin: 0;
+    font-size: 14px;
+    color: #7f1d1d;
+    line-height: 1.55;
+  }
+</style>

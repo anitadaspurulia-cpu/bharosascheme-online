@@ -1,0 +1,57 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import ArticleMeta from '@/components/ArticleMeta.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import { POLICY_EFFECTIVE_DATE, SITE } from '@/config/site';
+
+const lang = 'bn' as const;
+const title = 'সম্পাদনা ও সংশোধন নীতি — BharosaScheme.online';
+const description =
+  'BharosaScheme.online-এর তথ্য যাচাই স্তর (নিশ্চিত, ঘোষিত, প্রস্তাবিত, অপেক্ষমাণ), সূত্র বাছাই, নাম বিভ্রান্তি নিরসন ও ভুল সংশোধন প্রক্রিয়া।';
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  bnPath="/editorial-policy/"
+  hasEnglish={true}
+  lastUpdated={POLICY_EFFECTIVE_DATE}
+>
+  <article class="wrap article">
+    <Breadcrumbs lang={lang} items={[{ href: '/', label: 'প্রথম পাতা' }, { href: '/editorial-policy/', label: 'সম্পাদনা নীতি' }]} />
+
+    <header class="article__hdr">
+      <h1>সম্পাদনা, তথ্য যাচাই ও সংশোধন নীতি</h1>
+      <p class="lede">আমরা কীভাবে সরকারি ঘোষণা ও সংবাদ সূত্র যাচাই করি এবং পাঠকের বিভ্রান্তি এড়াই।</p>
+      <ArticleMeta lang={lang} effective={POLICY_EFFECTIVE_DATE} />
+    </header>
+
+    <h2>তথ্য যাচাইয়ের ৫টি স্তর</h2>
+    <ul>
+      <li><StatusBadge status="confirmed" lang={lang} /> প্রকাশিত সরকারি গেজেট, GO PDF বা <code>.gov.in</code> পোর্টালে সরাসরি যাচাইকৃত।</li>
+      <li><StatusBadge status="announced" lang={lang} /> মন্ত্রিসভা বা মুখ্যমন্ত্রীর আনুষ্ঠানিক বিবৃতি ও একাধিক প্রধান সংবাদপত্রে প্রকাশিত, কিন্তু চূড়ান্ত GO অপেক্ষমাণ।</li>
+      <li><StatusBadge status="proposed" lang={lang} /> ভবিষ্যৎ অর্থবর্ষের প্রতিশ্রুতি বা প্রস্তাব (বর্তমান প্রদেয় হিসেবে দেখানো হয় না)।</li>
+      <li><StatusBadge status="pending" lang={lang} /> এখনো সরকারি সূত্রে অপ্রকাশিত বা অমীমাংসিত।</li>
+      <li><StatusBadge status="superseded" lang={lang} /> পূর্ববর্তী প্রকল্প বা নিয়ম যা নতুন সিদ্ধান্তে পরিবর্তিত হয়েছে।</li>
+    </ul>
+
+    <h2>নাম বিভ্রান্তি ও অনুমান-বিরোধী নীতি</h2>
+    <p>
+      <strong>ভরসা কর্মসূচি</strong>, পূর্ববর্তী <strong>বাংলার যুবসাথী</strong>, ২০২৬ নির্বাচনী{' '}
+      <strong>যুবশক্তি</strong> প্রস্তাব এবং শ্রম দপ্তরের পৃথক <strong>যুবশ্রী (Employment Bank)</strong>{' '}
+      কখনোই একসাথে গুলিয়ে লেখা হয় না। কোনো তারিখ বা পোর্টাল URL নিশ্চিত না হওয়া পর্যন্ত সেটিকে
+      “অপেক্ষমাণ” হিসেবে চিহ্নিত রাখা হয়।
+    </p>
+
+    <h2>বিজ্ঞাপন ও সম্পাদকীয় সিদ্ধান্ত</h2>
+    <p>প্রকাশক সরকারি নথি ও প্রকাশিত প্রতিবেদন দেখে গাইডের ভাষা ও সূত্র বেছে নেন। বিজ্ঞাপনদাতারা কোনো তথ্যের যাচাই স্তর, আবেদনের নির্দেশ বা সংশোধন নির্ধারণ করেন না। পাঠকের পাঠানো নতুন নির্দেশিকা যাচাই করে প্রয়োজনে দুই ভাষার গাইডই সংশোধন করা হয়।</p>
+
+    <h2>তারিখ ও সংশোধন প্রক্রিয়া</h2>
+    <p>
+      কোনো পৃষ্ঠায় “সর্বশেষ হালনাগাদ” তারিখ কেবল তখনই পরিবর্তন করা হয় যখন প্রকৃতপক্ষে তথ্য বা উৎস
+      যাচাই ও হালনাগাদ হয়। কোনো সংশোধনের তথ্য জানাতে ইমেইল করুন{' '}
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a> অথবা দেখুন <a href="/contact/">যোগাযোগ পৃষ্ঠা</a>।
+    </p>
+  </article>
+</BaseLayout>

@@ -1,0 +1,157 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GuideShell from '@/components/GuideShell.astro';
+import Notice from '@/components/Notice.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import SourceList from '@/components/SourceList.astro';
+import EligibilityChecker from '@/components/tools/EligibilityChecker.astro';
+import { REVIEW_DATE } from '@/data/scheme';
+import { SITE } from '@/config/site';
+
+const lang = 'bn' as const;
+const title = 'ভরসা প্রকল্প যোগ্যতা যাচাই টুল (Eligibility Checker)';
+const description =
+  'বয়স (২১–৪৫), শিক্ষাগত যোগ্যতা, পরিবারে সদস্য সংখ্যা ও অন্নপূর্ণা যোজনার শর্ত অনুযায়ী ভরসা প্রকল্পে আপনার সম্ভাব্য যোগ্যতা ব্রাউজারে যাচাই করুন।';
+
+const pageUrl = `${SITE.url}/eligibility-checker/`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'ভরসা প্রকল্প যোগ্যতা যাচাই টুল (Eligibility Checker)',
+    description,
+    url: pageUrl,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'All',
+    browserRequirements: 'Requires JavaScript',
+    isAccessibleForFree: true,
+    inLanguage: 'bn-IN',
+    dateModified: REVIEW_DATE,
+    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url }
+  }
+];
+
+const kpis = [
+  { label: 'পরীক্ষিত শর্ত', value: '৬টি ঘোষিত মাপকাঠি' },
+  { label: 'বয়স ও পারিবারিক সীমা', value: '২১–৪৫ বছর · সর্বোচ্চ ২ জন' },
+  { label: 'তথ্য নিরাপত্তা', value: '১০০% ব্রাউজার-ভিত্তিক' }
+];
+
+const jumps = [
+  { href: '#checker-tool', label: 'যোগ্যতা যাচাই করুন' },
+  { href: '#methodology', label: 'কীভাবে কাজ করে' },
+  { href: '#worked-examples', label: 'বাস্তব উদাহরণ' },
+  { href: '#pending-rules', label: 'অপেক্ষমাণ নিয়ম' }
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  bnPath="/eligibility-checker/"
+  hasEnglish={true}
+  type="article"
+  publishedDate={REVIEW_DATE}
+  lastUpdated={REVIEW_DATE}
+  jsonLd={jsonLd}
+>
+  <GuideShell
+    lang={lang}
+    heading="ভরসা প্রকল্প যোগ্যতা যাচাই টুল"
+    lede="২৩ নভেম্বর ২০২৬-এর মন্ত্রিসভার ঘোষিত মাপকাঠি অনুযায়ী নিজের সম্ভাব্য যোগ্যতা ও মাসিক ভাতার শ্রেণি (₹২,০০০ বনাম ₹১,৫০০) যাচাই করুন — কোনো ব্যক্তিগত নম্বর বা OTP ছাড়াই।"
+    breadcrumbs={[
+      { href: '/', label: 'প্রথম পাতা' },
+      { href: '/tools/', label: 'টুলস' },
+      { href: '/eligibility-checker/', label: 'যোগ্যতা যাচাই' }
+    ]}
+    kpis={kpis}
+    jumps={jumps}
+  >
+    <div id="checker-tool">
+      <EligibilityChecker lang={lang} />
+    </div>
+
+    <h2 class="sec-h" id="methodology">এই টুল কীভাবে ৬টি শর্ত যাচাই করে</h2>
+    <p>
+      যোগ্যতা যাচাই টুলটি আপনার ব্রাউজারের ভেতরেই সম্পূর্ণ অফলাইন লজিকে কাজ করে। আপনি নিচের ছয়টি
+      ঘোষিত শর্ত বেছে নেওয়ার সঙ্গে সঙ্গে ফলাফল হিসাব করা হয় — কোনো তথ্য সার্ভারে পাঠানো বা সেভ
+      করা হয় না:
+    </p>
+    <ul>
+      <li>
+        <strong>পশ্চিমবঙ্গের স্থায়ী বাসস্থান (<StatusBadge status="announced" lang={lang} />):</strong>{' '}
+        প্রকল্পটি কেবল পশ্চিমবঙ্গের স্থায়ী বাসিন্দাদের জন্য প্রযোজ্য।
+      </li>
+      <li>
+        <strong>বয়সসীমা ২১–৪৫ বছর (<StatusBadge status="announced" lang={lang} />):</strong>{' '}
+        যুব কল্যাণ দপ্তর প্রতি ১৫ দিনে তালিকা পর্যালোচনা করে ৪৫ বছর পূর্ণ হওয়া নাম বাদ দেবে বলে জানানো হয়েছে।
+      </li>
+      <li>
+        <strong>ন্যূনতম শিক্ষা ও শ্রেণি (<StatusBadge status="announced" lang={lang} />):</strong>{' '}
+        মাধ্যমিকের নিচে হলে আবেদন বাতিল হয় (ইতিমধ্যে ১,১৬,৬২৫টি আবেদন বাদ পড়েছে)। অন্তত মাধ্যমিক
+        উত্তীর্ণ হলে ₹১,৫০০/মাস এবং স্নাতক বা সরকারি অনুমোদিত ভোকেশনাল/ITI ডিপ্লোমা হলে ₹২,০০০/মাস প্রযোজ্য।
+      </li>
+      <li>
+        <strong>কর্মহীন অবস্থা ও অন্নপূর্ণা বর্জন (<StatusBadge status="announced" lang={lang} />):</strong>{' '}
+        সরকারি/বেসরকারি নিয়মিত চাকরিজীবী নন এবং মাসিক ₹৩,০০০-এর অন্নপূর্ণা যোজনার সুবিধাভোগী না হলেই
+        যোগ্যতা বিবেচিত হয়।
+      </li>
+      <li>
+        <strong>পারিবারিক সীমা সর্বোচ্চ ২ জন (<StatusBadge status="announced" lang={lang} />):</strong>{' '}
+        একই পরিবার থেকে আগে থেকেই দুজন ভরসা প্রকল্পের সুবিধা পেলে তৃতীয় সদস্য যোগ্য হবেন না।
+      </li>
+    </ul>
+
+    <h2 class="sec-h" id="worked-examples">বাস্তব পরিস্থিতির ৩টি উদাহরণ</h2>
+    <div class="table-scroll" tabindex="0">
+      <table class="info">
+        <thead>
+          <tr>
+            <th>উদাহরণ</th>
+            <th>প্রোফাইল</th>
+            <th>সম্ভাব্য ফলাফল</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">উদাহরণ ১ (স্নাতক/ITI)</th>
+            <td>বয়স ২৪, WB বাসিন্দা, সরকারি ITI উত্তীর্ণ, কর্মহীন, অন্নপূর্ণা নেই, পরিবারে ০ জন</td>
+            <td>প্রাথমিকভাবে যোগ্য — প্রথম পর্যায়ে ₹২,০০০/মাস (১৫ মাসে সর্বোচ্চ ₹৩০,০০০)</td>
+          </tr>
+          <tr>
+            <th scope="row">উদাহরণ ২ (পারিবারিক সীমা)</th>
+            <td>বয়স ২৮, উচ্চমাধ্যমিক উত্তীর্ণ, কর্মহীন — তবে পরিবারে ইতিমধ্যে ২ জন ভাতা পাচ্ছেন</td>
+            <td>অযোগ্য (এক পরিবারে সর্বোচ্চ ২ জনের সীমা পূর্ণ)</td>
+          </tr>
+          <tr>
+            <th scope="row">উদাহরণ ৩ (অন্নপূর্ণা/বয়স)</th>
+            <td>বয়স ৩১, স্নাতক, তবে মাসিক ₹৩,০০০ অন্নপূর্ণা যোজনার উপভোক্তা অথবা বয়স ৪৬ বছর</td>
+            <td>অযোগ্য (দ্বৈত সুবিধা বর্জন ও ৪৫ বছর ঊর্ধ্বসীমার কারণে বাদ)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="sec-h" id="pending-rules">অপেক্ষমাণ সরকারি নিয়ম ও সতর্কতা</h2>
+    <Notice variant="pending" lang={lang} label="চূড়ান্ত GO এখনো প্রকাশিত হয়নি">
+      <p>
+        কিছু অনলাইন ব্লগে পারিবারিক বার্ষিক আয়ের সীমা (₹১ লক্ষ) উল্লিখিত হলেও, ২৩ নভেম্বর ২০২৬-এর
+        মন্ত্রিসভার আনুষ্ঠানিক ব্রিফিং বা প্রকাশিত সংবাদ প্রতিবেদনে তা এখনো নিশ্চিত করা হয়নি।
+        বয়স গণনার নির্দিষ্ট কাট-অফ তারিখ এবং চূড়ান্ত আয়সীমা যুব কল্যাণ দপ্তরের সরকারি গেজেট (GO)
+        প্রকাশিত হলে এই টুলে যুক্ত করা হবে।
+      </p>
+    </Notice>
+
+    <div class="content-card">
+      <h3>পরবর্তী পদক্ষেপ</h3>
+      <p>আপনার যোগ্যতা যাচাই হয়ে গেলে সম্ভাব্য মোট ভাতা এবং প্রয়োজনীয় নথিপত্র দেখে নিন।</p>
+      <p style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:0;">
+        <a class="btn-link" href="/benefit-calculator/">ভাতা ক্যালকুলেটর দেখুন →</a>
+        <a class="btn-link btn-link--secondary" href="/document-checklist/">নথির চেকলিস্ট খুলুন</a>
+        <a class="btn-link btn-link--secondary" href="/eligibility/">পূর্ণ যোগ্যতা গাইড পড়ুন</a>
+      </p>
+    </div>
+
+    <SourceList lang={lang} ids={['indian_express_2026_11_23', 'eisamay_2026_11_23', 'etv_bharat_2026_11_23']} />
+  </GuideShell>
+</BaseLayout>

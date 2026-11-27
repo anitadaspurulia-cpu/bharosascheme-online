@@ -1,0 +1,79 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import ArticleMeta from '@/components/ArticleMeta.astro';
+import { POLICY_EFFECTIVE_DATE, SITE } from '@/config/site';
+import { localizePath, t, type Lang } from '@/i18n/ui';
+
+interface Props { lang: Lang }
+
+const { lang } = Astro.props;
+const bn = lang === 'bn';
+const p = (path: string) => localizePath(path, lang);
+const title = bn ? 'গোপনীয়তা ও কুকি নীতি' : 'Privacy and Cookie Policy';
+const description = bn
+  ? 'ভরসা প্রকল্পের তথ্যসাইট কীভাবে ব্রাউজার স্টোরেজ, ওয়েব ফন্ট, যোগাযোগের তথ্য, হোস্টিং লগ ও বিজ্ঞাপন পরিচালনা করে তা জানুন।'
+  : 'How BharosaScheme.online handles local browser storage, web fonts, hosting logs, reader messages and optional Google advertising.';
+---
+<BaseLayout lang={lang} title={title} description={description} bnPath="/privacy/" hasEnglish={true} lastUpdated={POLICY_EFFECTIVE_DATE}>
+  <article class="wrap article">
+    <Breadcrumbs lang={lang} items={[{ href: p('/'), label: t(lang, 'nav.home') }, { href: p('/privacy/'), label: title }]} />
+    <header class="article__hdr">
+      <h1>{title}</h1>
+      <p class="lede">{description}</p>
+      <ArticleMeta lang={lang} effective={POLICY_EFFECTIVE_DATE} />
+    </header>
+
+    <h2>{bn ? 'টুলস ও ব্রাউজারে রাখা তথ্য' : 'Tools and browser storage'}</h2>
+    <p>{bn
+      ? 'যোগ্যতা যাচাই ও ভাতার হিসাব আপনার ব্রাউজারেই হয়। টুলে দেওয়া তথ্য কোনো সার্ভারে পাঠানো হয় না। নথির চেকলিস্ট শুধু টিক দেওয়া আইটেমগুলি এই ব্রাউজারে রাখে। রিসেট করলে বা সাইটের ডেটা মুছলে সেগুলি সরে যায়।'
+      : 'The Eligibility Checker and Benefit Calculator run in your browser and send no inputs to a server. The Document Checklist saves only checked items on this device. Use Reset or clear this site’s browser data to remove them.'}</p>
+
+    <h2>{bn ? 'যোগাযোগ, ইমেইল ও পাঠকের অধিকার' : 'Contact, email and your data rights'}</h2>
+    <p>{SITE.contactEndpoint
+      ? (bn ? 'যোগাযোগ ফর্মে দেওয়া নাম, ইমেইল ঠিকানা, বিষয় ও বার্তা উত্তর দেওয়া বা ভুল তথ্য যাচাইয়ের জন্য প্রকাশকের ফর্ম পরিষেবায় পাঠানো হয়।' : 'The contact form sends your name if provided, email address, topic and message to the publisher’s configured form service so we can respond or investigate a correction.')
+      : (bn ? 'যোগাযোগ ফর্ম পূরণ করলে বা সরাসরি ইমেইল লিঙ্কে ক্লিক করলে আপনার ডিভাইসের ইমেইল অ্যাপ খোলে। আপনি বার্তা পাঠালে প্রকাশক আপনার ইমেইল ঠিকানা ও বার্তার বিষয়বস্তু পান।' : 'Submitting the contact form or clicking a direct email link opens your email app. When you send a message, the publisher receives your email address and the contents of your message.')}</p>
+    <p>{bn
+      ? 'ইমেইল বা ফর্মে আধার, PAN, OTP, ব্যাঙ্কের তথ্য বা পরিচয়পত্র পাঠাবেন না। প্রযোজ্য ভারতের ডিজিটাল পার্সোনাল ডেটা প্রোটেকশন (DPDP) আইন ও অন্যান্য নীতি অনুযায়ী আপনার প্রেরিত আগের বার্তা দেখার, সংশোধনের বা স্থায়ীভাবে মুছে ফেলার অনুরোধ করতে প্রকাশককে ইমেইল করুন:'
+      : 'Keep Aadhaar, PAN, OTPs, bank details and identity documents out of messages. Under applicable data-protection principles including India’s Digital Personal Data Protection (DPDP) Act, you may email the publisher to review, correct or delete previous correspondence:'}{' '}
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    </p>
+    <p>{bn
+      ? 'এই সাইট শিশুদের জন্য তৈরি নয় এবং জেনেশুনে ১৩ বছরের কম বয়সী বা অপ্রাপ্তবয়স্কদের কোনো ব্যক্তিগত তথ্য সংগ্রহ করে না।'
+      : 'This publication is intended for general readers and adult/youth scheme applicants and does not knowingly collect personal information from children.'}</p>
+
+    <h2>{bn ? 'হোস্টিং লগ ও ওয়েব ফন্ট' : 'Hosting logs and web fonts'}</h2>
+    <p>{bn
+      ? 'সাইট হোস্টিং পরিষেবা নিরাপত্তা ও নির্ভরযোগ্যতার জন্য অনুরোধের তথ্য লগ করতে পারে। আপনার ব্রাউজার এই ওয়েবসাইট থেকেই ফন্ট লোড করে।'
+      : 'The hosting service may log request information for security and reliability. Your browser downloads fonts directly from this website.'}</p>
+    {SITE.plausibleDomain && (
+      <p>{bn
+        ? 'যে পৃষ্ঠায় টুল নেই, সেখানে পাঠকের ভিজিট বোঝার জন্য Plausible Analytics চালু আছে।'
+        : 'Plausible Analytics measures visits on pages without interactive tools.'}{' '}
+        <a href="https://plausible.io/privacy">{bn ? 'Plausible-এর গোপনীয়তা নীতি' : 'Plausible privacy policy'}</a>
+      </p>
+    )}
+
+    <h2 id="advertising">{bn ? 'বিজ্ঞাপন ও কুকি' : 'Advertising and cookies'}</h2>
+    <p>{SITE.adsense.enabled
+      ? (bn ? 'সময়সূচির গাইডে Google AdSense বিজ্ঞাপন দেখায়। Google ও অন্যান্য বিজ্ঞাপন বিক্রেতা আগের সাইট ভিজিটের ভিত্তিতে বিজ্ঞাপন দিতে কুকি ব্যবহার করতে পারে।' : 'Google AdSense serves ads on the Dates guide. Google and other advertising vendors may use cookies to show ads based on prior visits to this site or other sites.')
+      : (bn ? 'বর্তমানে সাইটে Google AdSense বিজ্ঞাপন চালু নেই। চালু হলে Google ও অন্যান্য বিজ্ঞাপন বিক্রেতা আগের সাইট ভিজিটের ভিত্তিতে বিজ্ঞাপন দিতে কুকি ব্যবহার করতে পারে।' : 'Google AdSense ads are currently off. If enabled, Google and other advertising vendors may use cookies to show ads based on prior visits to this site or other sites.')}</p>
+    <p>{bn
+      ? 'বিজ্ঞাপন চালু থাকলে Google ও তার বিজ্ঞাপন সহযোগীরা আপনার ব্রাউজারে কুকি রাখতে বা পড়তে পারে। তারা আইপি ঠিকানা, ডিভাইস শনাক্তকারী ও ওয়েব বিকন ব্যবহার করে বিজ্ঞাপন দেখাতে, তার ফলাফল মাপতে ও অপব্যবহার শনাক্ত করতে পারে।'
+      : 'When ads are enabled, Google and its advertising partners may read or store browser cookies and use IP addresses, device identifiers and web beacons to deliver ads, measure their performance and detect abuse.'}</p>
+    <p>{bn
+      ? 'যেখানে বিজ্ঞাপনের সম্মতি বা পছন্দের অপশন দেখানো হয়, সেখান থেকে পছন্দ জানান বা বদলান। ব্যক্তিগতকৃত বিজ্ঞাপন বন্ধ করতে Google-এর সেটিংস ব্যবহার করতে পারেন। সম্মতির বার্তায় সহযোগী সংস্থার তালিকা থেকে কারা তথ্য পেতে পারে তা দেখতে পাবেন।'
+      : 'Use the consent and privacy options where shown to set or change your choices. You can opt out of personalized Google advertising in Google’s settings. Where a consent message is available, its vendor list identifies the partners that can receive data.'}</p>
+    <ul>
+      <li><a href="https://adssettings.google.com/">{bn ? 'Google বিজ্ঞাপন সেটিংস' : 'Google Ads Settings'}</a></li>
+      <li><a href="https://www.aboutads.info/choices/">{bn ? 'অন্য বিজ্ঞাপন বিক্রেতার পছন্দ' : 'Third-party advertising choices'}</a></li>
+      <li><a href="https://policies.google.com/technologies/partner-sites">{bn ? 'অংশীদার সাইটে Google কীভাবে তথ্য ব্যবহার করে' : 'How Google uses information from partner sites'}</a></li>
+    </ul>
+    {SITE.adsense.enabled && <p><a href={p('/dates/')}>{bn ? 'সময়সূচির গাইডে ফিরুন' : 'Return to the Dates guide'}</a>{bn ? '। আপনার অঞ্চলে সম্মতির বার্তা থাকলে সেখানে বিজ্ঞাপনের গোপনীয়তা সেটিংস খুলে আগের পছন্দ বদলাতে পারেন।' : ' to reopen the advertising privacy options where a regional consent message applies.'}</p>}
+
+    <h2>{bn ? 'বাইরের ওয়েবসাইট' : 'External websites'}</h2>
+    <p>{bn
+      ? 'সরকারি পোর্টাল, সংবাদ বা অন্য কোনো লিঙ্ক খুললে সেই সাইটের নিজস্ব গোপনীয়তা নীতি প্রযোজ্য।'
+      : 'Government portals, news sites and other linked services apply their own privacy policies.'}</p>
+  </article>
+</BaseLayout>

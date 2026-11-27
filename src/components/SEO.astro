@@ -1,0 +1,144 @@
+---
+import { SITE } from '@/config/site';
+import { hreflang, type Lang, localizePath } from '@/i18n/ui';
+import { buildPageGraph, safeJsonLd } from '@/utils/seo';
+
+export interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Optional expanded headline for Article JSON-LD (keeps <title> concise) */
+  headline?: string;
+  /** Optional topic keywords for Article JSON-LD only (never rendered as meta keywords) */
+  keywords?: string[];
+  /** Path of this page in the default (bn) language, e.g. "/eligibility/" */
+  bnPath: string;
+  /** Whether an English equivalent exists */
+  hasEnglish: boolean;
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  lastUpdated?: string;
+  publishedDate?: string;
+  jsonLd?: Record<string, unknown>[];
+}
+
+const {
+  lang,
+  title,
+  description,
+  headline,
+  keywords,
+  bnPath,
+  hasEnglish,
+  image = SITE.defaultOgImage[lang],
+  type = 'website',
+  noindex = false,
+  lastUpdated,
+  publishedDate,
+  jsonLd = []
+} = Astro.props;
+
+const canonical = new URL(localizePath(bnPath, lang), SITE.url).toString();
+const ogImage = new URL(image, SITE.url).toString();
+const ogImageAlt = lang === 'bn'
+  ? 'পশ্চিমবঙ্গ ভরসা প্রকল্প — যোগ্যতা, ভাতা ও আবেদনের তথ্য'
+  : 'West Bengal Bharosa Scheme — eligibility, allowance and application guidance';
+
+// Keep <title> concise for desktop & mobile SERP display without cutting off key terms.
+const alreadyBranded =
+  title.includes('BharosaScheme') ||
+  title.includes(SITE.name) ||
+  title.includes(SITE.nameBn);
+const fullTitle = alreadyBranded
+  ? title
+  : title.length + 17 <= 68
+    ? `${title} | ${SITE.name}`
+    : title;
+
+const alternates: { hreflang: string; href: string }[] = [];
+if (!noindex) {
+  alternates.push({
+    hreflang: hreflang.bn,
+    href: new URL(localizePath(bnPath, 'bn'), SITE.url).toString()
+  });
+  if (hasEnglish) {
+    alternates.push({
+      hreflang: hreflang.en,
+      href: new URL(localizePath(bnPath, 'en'), SITE.url).toString()
+    });
+  }
+  alternates.push({
+    hreflang: 'x-default',
+    href: new URL(localizePath(bnPath, 'bn'), SITE.url).toString()
+  });
+}
+
+const hasManualArticle = jsonLd.some((item) => item['@type'] === 'Article');
+const graphBlock = !noindex
+  ? buildPageGraph({
+      lang,
+      canonical,
+      title: fullTitle,
+      headline: headline ?? title,
+      description,
+      ogImage,
+      type,
+      publishedDate: publishedDate ?? lastUpdated,
+      lastUpdated,
+      keywords,
+      hasManualArticle
+    })
+  : null;
+---
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+{noindex ? (
+  <meta name="robots" content="noindex, nofollow" />
+) : (
+  <>
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    {alternates.map((a) => (
+      <link rel="alternate" hreflang={a.hreflang} href={a.href} />
+    ))}
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="BharosaScheme.online" />
+    <meta property="og:locale" content={SITE.ogLocale[lang]} />
+    {hasEnglish && (
+      <meta property="og:locale:alternate" content={SITE.ogLocale[lang === 'bn' ? 'en' : 'bn']} />
+    )}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta
+      property="og:image:alt"
+      content={ogImageAlt}
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    {lastUpdated && <meta property="article:modified_time" content={lastUpdated} />}
+    {(publishedDate ?? lastUpdated) && (
+      <meta property="article:published_time" content={publishedDate ?? lastUpdated} />
+    )}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta
+      name="twitter:image:alt"
+      content={ogImageAlt}
+    />
+    {lastUpdated && <meta name="last-modified" content={lastUpdated} />}
+  </>
+)}
+
+{SITE.gscVerification && <meta name="google-site-verification" content={SITE.gscVerification} />}
+{bnPath === '/' && !noindex && SITE.adsense.client && <meta name="google-adsense-account" content={SITE.adsense.client} />}
+{SITE.bingVerification && <meta name="msvalidate.01" content={SITE.bingVerification} />}
+
+{graphBlock && <script type="application/ld+json" set:html={safeJsonLd(graphBlock)} />}
+{jsonLd.map((block) => (
+  <script type="application/ld+json" set:html={safeJsonLd(block)} />
+))}

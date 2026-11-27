@@ -1,0 +1,121 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GuideShell from '@/components/GuideShell.astro';
+import Notice from '@/components/Notice.astro';
+import SourceList from '@/components/SourceList.astro';
+import DocumentChecklist from '@/components/tools/DocumentChecklist.astro';
+import { REVIEW_DATE } from '@/data/scheme';
+import { SITE } from '@/config/site';
+
+const lang = 'en' as const;
+const title = 'Bharosa Document Checklist — Printable Readiness Tool';
+const description =
+  'Interactive browser-only document readiness checklist for West Bengal Bharosa Scheme with local save, reset, and print support.';
+
+const pageUrl = `${SITE.url}/en/document-checklist/`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Bharosa Scheme Document Readiness Checklist',
+    description,
+    url: pageUrl,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'All',
+    browserRequirements: 'Requires JavaScript',
+    isAccessibleForFree: true,
+    inLanguage: 'en-IN',
+    dateModified: REVIEW_DATE,
+    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url }
+  }
+];
+
+const kpis = [
+  { label: 'Storage Scope', value: 'Local Browser Only' },
+  { label: 'ID / OTP Input', value: 'Zero Uploaded Data' },
+  { label: 'Print Mode', value: 'Clean Paper / PDF' }
+];
+
+const jumps = [
+  { href: '#checklist-tool', label: 'Interactive Checklist' },
+  { href: '#doc-guide', label: 'Why Each Document Matters' },
+  { href: '#npci-check', label: 'Safe DBT Bank Check' },
+  { href: '#print-privacy', label: 'Print & Privacy Notes' }
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  bnPath="/document-checklist/"
+  hasEnglish={true}
+  type="article"
+  publishedDate={REVIEW_DATE}
+  lastUpdated={REVIEW_DATE}
+  jsonLd={jsonLd}
+>
+  <GuideShell
+    lang={lang}
+    heading="Bharosa Scheme Document Readiness Checklist"
+    lede="Tick off preparatory documents locally inside your browser, reset anytime, or print a clean copy. Zero file uploads, ID numbers, or server tracking."
+    breadcrumbs={[
+      { href: '/en/', label: 'Home' },
+      { href: '/en/tools/', label: 'Tools' },
+      { href: '/en/document-checklist/', label: 'Document Checklist' }
+    ]}
+    kpis={kpis}
+    jumps={jumps}
+  >
+    <div id="checklist-tool">
+      <DocumentChecklist lang={lang} />
+    </div>
+
+    <h2 class="sec-h" id="doc-guide">Why Each Document Group Matters</h2>
+    <ul>
+      <li>
+        <strong>Aadhaar Card &amp; Active Mobile Number:</strong> Ensure your spelling and date of
+        birth match your Madhyamik records so verification does not stall during record clean-up.
+      </li>
+      <li>
+        <strong>Aadhaar-Seeded Bank Account (NPCI/DBT):</strong> Cabinet briefings confirmed monthly
+        transfers go directly to Aadhaar-seeded bank accounts via Direct Benefit Transfer (DBT).
+      </li>
+      <li>
+        <strong>Madhyamik Admit &amp; Highest Degree/ITI Certificate:</strong> Establishes age proof
+        (21–45 window) and determines whether the Rs 2,000 graduate/ITI tier or Rs 1,500 non-graduate
+        tier applies.
+      </li>
+      <li>
+        <strong>West Bengal Domicile Proof &amp; Prior Receipt:</strong> Keep older Banglar Yuva Sathi
+        or Employment Bank acknowledgements accessible for cross-verification through 31 December 2026.
+      </li>
+    </ul>
+
+    <h2 class="sec-h" id="npci-check">How to Verify Aadhaar-DBT Bank Seeding Safely</h2>
+    <Notice variant="pending" lang={lang} label="Security Reminder">
+      <p>
+        Never type your Aadhaar number, bank account number, or OTP into private blogs or look-alike
+        websites. Verify DBT mapping directly at your bank branch or through official UIDAI / NPCI
+        or <code>.gov.in</code> portals.
+      </p>
+    </Notice>
+
+    <h2 class="sec-h" id="print-privacy">Print &amp; Local Storage Notes</h2>
+    <p>
+      Ticks are stored exclusively inside your browser under key <code>bharosa.chk.v1</code>. Click
+      Reset anytime to wipe saved state, or use Print to generate a clean paper checklist with site
+      navigation and sidebar omitted automatically via print stylesheets.
+    </p>
+
+    <div class="content-card">
+      <h3>Related Documentation Guides</h3>
+      <p style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:0;">
+        <a class="btn-link" href="/en/documents/">Full Documents Guide</a>
+        <a class="btn-link btn-link--secondary" href="/en/how-to-apply/">How to Apply &amp; 31 Dec Check</a>
+        <a class="btn-link btn-link--secondary" href="/en/eligibility-checker/">Eligibility Checker</a>
+      </p>
+    </div>
+
+    <SourceList lang={lang} ids={['eisamay_2026_11_23', 'etv_bharat_2026_11_23']} />
+  </GuideShell>
+</BaseLayout>

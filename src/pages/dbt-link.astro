@@ -1,0 +1,193 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GuideShell from '@/components/GuideShell.astro';
+import Notice from '@/components/Notice.astro';
+import FAQ, { type FAQItem } from '@/components/FAQ.astro';
+import SourceList from '@/components/SourceList.astro';
+import { REVIEW_DATE } from '@/data/scheme';
+
+const lang = 'bn' as const;
+const title = 'DBT Aadhaar Link Bank Account 2026: NPCI Seeding & Status Check';
+const headline =
+  'DBT Aadhaar Link & NPCI Bank Account Status Check 2026 (ভরসা ও যুবসাথী ব্যাঙ্ক-আধার লিঙ্ক)';
+const description =
+  'How to link DBT with bank account & NPCI Aadhaar DBT status check online via official UIDAI myAadhaar and NPCI BASE portals for Bharosa & Yuva Sathi payouts.';
+const keywords = [
+  'dbt aadhaar link',
+  'dbt link online',
+  'dbt npci link',
+  'npci dbt link bank account',
+  'how to check dbt linked account online',
+  'dbt aadhaar seeding',
+  'bharosa scheme in west bengal'
+];
+
+const kpis = [
+  { label: 'অফিশিয়াল স্ট্যাটাস সাইট', value: 'myaadhaar.uidai.gov.in' },
+  { label: 'সক্রিয় ব্যাঙ্ক সীমা', value: 'একসঙ্গে মাত্র ১টি অ্যাকাউন্ট' },
+  { label: 'ভরসা ভাতার দিন', value: 'মাসের ২য় সপ্তাহে DBT' }
+];
+
+const jumps = [
+  { href: '#kyc-vs-dbt', label: 'আধার লিঙ্ক বনাম DBT' },
+  { href: '#check-online', label: 'NPCI স্ট্যাটাস চেক ধাপ' },
+  { href: '#activate-bank', label: 'নিষ্ক্রিয় থাকলে করণীয়' },
+  { href: '#dbt-faq', label: 'DBT সংক্রান্ত প্রশ্ন' }
+];
+
+const toc = [
+  { id: 'kyc-vs-dbt', label: 'সাধারণ আধার লিঙ্ক (KYC) বনাম NPCI DBT Seeding — মূল তফাত কী?' },
+  { id: 'check-online', label: 'অফিশিয়াল UIDAI / NPCI পোর্টালে নিজের DBT স্ট্যাটাস কীভাবে দেখবেন' },
+  { id: 'activate-bank', label: 'স্ট্যাটাস Inactive থাকলে বা ভুল অ্যাকাউন্ট দেখালে সমাধান' },
+  { id: 'dbt-faq', label: 'DBT আধার ও ব্যাঙ্ক সিডিং নিয়ে সাধারণ প্রশ্ন' }
+];
+
+const dbtFaqs: FAQItem[] = [
+  {
+    q: 'আমার ব্যাঙ্কে আধার কার্ড জমা দেওয়া আছে—তবুও কি আলাদা করে NPCI DBT লিঙ্ক করতে হবে?',
+    a: 'হ্যাঁ। ব্যাঙ্কে e-KYC করার মানে কেবল পরিচয় যাচাই। সরকারি প্রকল্পের টাকা ঢোকার জন্য অ্যাকাউন্টটি NPCI Aadhaar Mapper-এ “Seeded” থাকতে হয়। একসঙ্গে কেবলমাত্র একটি ব্যাঙ্ক অ্যাকাউন্টেই DBT সক্রিয় থাকে—আপনি সবার শেষে যে ব্যাঙ্কে DBT কনসেন্ট ফর্ম দেবেন, সরকারি টাকা সেই অ্যাকাউন্টেই যাবে।'
+  },
+  {
+    q: 'কোন সরকারি ওয়েবসাইটে অনলাইনে NPCI DBT স্ট্যাটাস চেক করব?',
+    a: 'অফিশিয়াল UIDAI পোর্টাল myaadhaar.uidai.gov.in-এ “Bank Seeding Status” অপশন থেকে অথবা npci.org.in (Consumer → Bharat Aadhaar Seeding Enabler / BASE)-এ আধার ও মোবাইল OTP দিয়ে বিনামূল্যে দেখা যায়। কখনোই বেসরকারি ব্লগে আধার বা ব্যাঙ্ক তথ্য দেবেন না।'
+  },
+  {
+    q: 'অনলাইনে কি বাড়িতে বসে ব্যাঙ্ক অ্যাকাউন্টে DBT লিঙ্ক করা যায়?',
+    a: 'কয়েকটি ব্যাঙ্কের মোবাইল ব্যাংকিং বা অনলাইন সার্ভিসে আধার সিডিং রিকোয়েস্ট সুবিধা থাকলেও বেশিরভাগ রাষ্ট্রায়ত্ত ও গ্রামীণ ব্যাঙ্কে শাখায় গিয়ে “Aadhaar-NPCI Mapping Consent Form” ও পাসবইয়ের কপি জমা দিতে হয়। ভরসা প্রকল্পের টাকা যাতে না আটকায়, সেজন্য ৩১ ডিসেম্বরের আগেই শাখায় গিয়ে সক্রিয়তা মিলিয়ে নিন।'
+  },
+  {
+    q: 'আমার দু’টি ব্যাঙ্ক অ্যাকাউন্ট থাকলে ভরসা প্রকল্পের টাকা কোনটিতে ঢুকবে?',
+    a: 'DBT নিয়ম অনুযায়ী আপনি আবেদনপত্রে যে পাসবই দিন না কেন, আধার-ভিত্তিক DBT পেমেন্ট সর্বদা সেই ব্যাঙ্ক অ্যাকাউন্টেই পৌঁছায় যেটি সবার শেষে আপনার আধারের সাথে NPCI-তে ম্যাপ করা হয়েছে।'
+  }
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  headline={headline}
+  description={description}
+  keywords={keywords}
+  bnPath="/dbt-link/"
+  hasEnglish={true}
+  type="article"
+  publishedDate={REVIEW_DATE}
+  lastUpdated={REVIEW_DATE}
+>
+  <GuideShell
+    lang={lang}
+    heading="DBT Aadhaar Link & NPCI Bank Seeding Check 2026 (ভরসা ভাতা প্রস্তুতি)"
+    lede="ভরসা প্রকল্প বা বাংলার যুবসাথীর টাকা জানুয়ারি ২০২৭ থেকে প্রতি মাসের দ্বিতীয় সপ্তাহে সরাসরি ব্যাঙ্কে (DBT) আসবে। শুধু পাসবইয়ে আধার থাকলেই হবে না—NPCI Aadhaar Mapper-এ সঠিক অ্যাকাউন্ট সক্রিয় আছে কিনা কীভাবে দেখবেন ও ঠিক করবেন জানুন।"
+    breadcrumbs={[
+      { href: '/', label: 'প্রথম পাতা' },
+      { href: '/documents/', label: 'নথিপত্র' },
+      { href: '/dbt-link/', label: 'DBT আধার লিঙ্ক' }
+    ]}
+    kpis={kpis}
+    jumps={jumps}
+  >
+    <Notice variant="pending" lang={lang} label="গুরুত্বপূর্ণ নিরাপত্তা সতর্কতা">
+      <p>
+        আমরা কখনোই আপনার আধার নম্বর, OTP বা ব্যাঙ্ক অ্যাকাউন্ট চাই না। কেবলমাত্র ভারত সরকারের
+        অফিশিয়াল{' '}
+        <a href="https://myaadhaar.uidai.gov.in/" rel="noopener noreferrer external" target="_blank">myaadhaar.uidai.gov.in</a>{' '}
+        বা <a href="https://www.npci.org.in/" rel="noopener noreferrer external" target="_blank">npci.org.in</a>{' '}
+        ব্যবহার করুন অথবা নিজের ব্যাঙ্কের শাখায় যান।
+      </p>
+    </Notice>
+
+    <details class="toc-box" open>
+      <summary>
+        <span>এই পাতার সূচিপত্র</span>
+        <span class="toc-toggle" aria-hidden="true"></span>
+      </summary>
+      <ol>
+        {toc.map((s) => (
+          <li><a href={`#${s.id}`}>{s.label}</a></li>
+        ))}
+      </ol>
+    </details>
+
+    <h2 class="sec-h" id="kyc-vs-dbt">সাধারণ আধার-ব্যাঙ্ক লিঙ্ক (KYC) বনাম NPCI DBT Seeding</h2>
+    <p>
+      প্রকল্পের তালিকায় নাম ওঠার পরেও বহু আবেদনকারীর টাকা আটকে যাওয়ার প্রধান কারণ হলো KYC লিঙ্ক
+      এবং NPCI Mapper সিডিং-কে এক ভাবা:
+    </p>
+    <div class="table-scroll" tabindex="0">
+      <table class="info">
+        <thead>
+          <tr>
+            <th scope="col">বিষয়</th>
+            <th scope="col">সাধারণ আধার KYC লিঙ্ক</th>
+            <th scope="col">NPCI Aadhaar DBT Seeding</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">কী কাজে লাগে</th>
+            <td>শুধু আপনার ব্যাঙ্ক খাতা খোলা রাখতে ও সাধারণ লেনদেন করতে</td>
+            <td>ভরসা, অন্নপূর্ণা, ছাত্রবৃত্তির মতো সরকারি DBT টাকা ঢোকার জন্য বাধ্যতামূলক</td>
+          </tr>
+          <tr>
+            <th scope="row">একসঙ্গে কয়টি অ্যাকাউন্ট</th>
+            <td>আপনার একাধিক ব্যাঙ্কে আধার KYC থাকতে পারে</td>
+            <td>NPCI সার্ভারে একসঙ্গে <strong>মাত্র ১টি</strong> ব্যাঙ্ক অ্যাকাউন্ট Active থাকে</td>
+          </tr>
+          <tr>
+            <th scope="row">টাকা কোথায় যায়</th>
+            <td>KYC থাকলেও DBT ম্যাপিং না থাকলে পেমেন্ট ফেরত যায়</td>
+            <td>সবার শেষে যে ব্যাঙ্কে DBT কনসেন্ট দেওয়া হয়েছে সেখানেই টাকা ঢোকে</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="sec-h" id="check-online">অফিশিয়াল পোর্টালে NPCI DBT স্ট্যাটাস দেখার ধাপ</h2>
+    <ol>
+      <li>
+        <strong>UIDAI myAadhaar পোর্টাল:</strong> অফিশিয়াল{' '}
+        <a href="https://myaadhaar.uidai.gov.in/" rel="noopener noreferrer external" target="_blank">myaadhaar.uidai.gov.in</a>{' '}
+        পোর্টালে গিয়ে <strong>Bank Seeding Status</strong> (লগইনের পর) অংশে যান।
+      </li>
+      <li>
+        <strong>আধার ও মোবাইল OTP:</strong> ১২ সংখ্যার আধার নম্বর ও ক্যাপচা দিয়ে OTP-র মাধ্যমে লগইন করলে
+        দেখা যাবে কোন ব্যাঙ্কের সাথে ম্যাপিং <strong>Active</strong> নাকি <strong>Inactive</strong> অবস্থায় আছে।
+      </li>
+      <li>
+        <strong>NPCI BASE বিকল্প:</strong> এ ছাড়াও{' '}
+        <a href="https://www.npci.org.in/" rel="noopener noreferrer external" target="_blank">www.npci.org.in</a>-এ{' '}
+        <em>Consumer → Bharat Aadhaar Seeding Enabler (BASE)</em> অংশে গিয়ে ম্যাপিং ইতিহাস দেখা যায়।
+      </li>
+    </ol>
+
+    <h2 class="sec-h" id="activate-bank">স্ট্যাটাস Inactive বা পুরানো বন্ধ অ্যাকাউন্ট দেখালে কী করবেন?</h2>
+    <ul>
+      <li>
+        আপনার চালু সক্রিয় সঞ্চয় (Savings) অ্যাকাউন্টের ব্যাঙ্ক শাখায় যান এবং সাথে আধার কার্ড ও
+        পাসবইয়ের জেরক্স নিন।
+      </li>
+      <li>
+        ব্যাঙ্ক কাউন্টারে <strong>“Aadhaar Seeding / NPCI DBT Mapping Consent Form”</strong> চেয়ে পূরণ
+        করে জমা দিন (নিশ্চিত করুন অ্যাকাউন্টটি যেন dormant না থাকে)।
+      </li>
+      <li>
+        সাধারণত কয়েক কার্যদিবস পর myAadhaar-এ নতুন ব্যাঙ্কের নাম আপডেট হয়ে যায়। এরপর{' '}
+        <a href="/documents/">ভরসা নথিপত্র</a> ও <a href="/status-check/">স্ট্যাটাস গাইড</a> মিলিয়ে রাখুন।
+      </li>
+    </ul>
+
+    <div class="content-card">
+      <h3>আরও দেখুন</h3>
+      <p style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:0;">
+        <a class="btn-link" href="/document-checklist/">ডকুমেন্ট চেকলিস্ট খুলুন</a>
+        <a class="btn-link btn-link--secondary" href="/how-to-apply/">আবেদন ও ৩১ ডিসেম্বরের যাচাই</a>
+        <a class="btn-link btn-link--secondary" href="/status-check/">সরকারি পোর্টাল গাইড</a>
+      </p>
+    </div>
+
+    <section id="dbt-faq">
+      <FAQ items={dbtFaqs} lang={lang} title="DBT Aadhaar Link & NPCI FAQ" />
+    </section>
+
+    <SourceList lang={lang} ids={['uidai_myaadhaar', 'npci_portal', 'dbt_bharat_portal', 'eisamay_2026_11_23']} />
+  </GuideShell>
+</BaseLayout>

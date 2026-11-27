@@ -1,0 +1,251 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GuideShell from '@/components/GuideShell.astro';
+import Notice from '@/components/Notice.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import FAQ, { type FAQItem } from '@/components/FAQ.astro';
+import SourceList from '@/components/SourceList.astro';
+import EligibilityChecker from '@/components/tools/EligibilityChecker.astro';
+import { REVIEW_DATE, scheme, type VerificationStatus } from '@/data/scheme';
+
+const lang = 'bn' as const;
+const title = 'ভরসা প্রকল্পের যোগ্যতা, বয়স ও বাদ পড়ার নিয়ম';
+const headline = 'ভরসা প্রকল্পে কারা যোগ্য?';
+const description =
+  'পশ্চিমবঙ্গ ভরসা প্রকল্পের ঘোষিত বয়স, শিক্ষা, পরিবারপিছু সীমা ও অন্নপূর্ণা যোজনা সংক্রান্ত নিয়ম দেখুন।';
+const keywords = [
+  'bharosa scheme in west bengal',
+  'ভরসা প্রকল্পের যোগ্যতা'
+];
+
+const { minAge, maxAge, familyCapMembers, excludedSchemes } = scheme.eligibility;
+const number = new Intl.NumberFormat('bn-IN');
+const statusLabels: Record<VerificationStatus, string> = {
+  confirmed: 'নিশ্চিত',
+  announced: 'ঘোষিত',
+  proposed: 'প্রস্তাবিত',
+  pending: 'অপেক্ষমাণ',
+  superseded: 'পূর্ববর্তী'
+};
+const kpis = [
+  { label: 'বয়সসীমা', value: `${number.format(minAge.value)}–${number.format(maxAge.value)} বছর` },
+  { label: 'পরিবারপিছু সীমা', value: `সর্বোচ্চ ${number.format(familyCapMembers.value)} জন` },
+  { label: 'একই সঙ্গে অন্য ভাতা', value: excludedSchemes.shortValue?.[lang] ?? excludedSchemes.value[lang] }
+];
+
+const jumps = [
+  { href: '#criteria-table', label: 'মূল শর্ত সারণি' },
+  { href: '#family-examples', label: 'পরিবার ও বাস্তব উদাহরণ' },
+  { href: '#exclusions', label: 'যাঁদের নাম বাদ যাচ্ছে' },
+  { href: '#checker-box', label: 'যোগ্যতা যাচাই টুল' },
+  { href: '#elig-faq', label: 'যোগ্যতা প্রশ্নোত্তর' }
+];
+
+const toc = [
+  { id: 'criteria-table', label: '৮টি মূল যোগ্যতা ও সরকারি যাচাই স্তর' },
+  { id: 'family-examples', label: 'বাস্তব পারিবারিক উদাহরণ ও শিক্ষাগত শ্রেণি বিভাজন' },
+  { id: 'exclusions', label: '২.৫২ লক্ষ অন্নপূর্ণা ও ১.১৬ লক্ষ মাধ্যমিক-পূর্ব নাম বাদ কেন' },
+  { id: 'pending-income', label: 'পারিবারিক আয়ের সীমা (₹১ লক্ষ গুজব বনাম সরকারি অবস্থান)' },
+  { id: 'checker-box', label: 'নিজের যোগ্যতা পরীক্ষা করুন (অফলাইন টুল)' },
+  { id: 'elig-faq', label: 'যোগ্যতা নিয়ে সাধারণ প্রশ্ন' }
+];
+
+const eligFaqs: FAQItem[] = [
+  {
+    q: 'অন্য রাজ্যে পড়াশোনা করলে বা ভিনরাজ্যে কাজ খুঁজলে কি ভরসা প্রকল্পের টাকা পাব?',
+    a: 'যোগ্যতার প্রথম শর্ত হলো আবেদনকারীকে পশ্চিমবঙ্গের স্থায়ী বাসিন্দা ও বর্তমানে কর্মহীন হতে হবে। অস্থায়ীভাবে বাইরে পরীক্ষার প্রস্তুতি নিলে বা স্থায়ী ঠিকানা পশ্চিমবঙ্গ হলে কীভাবে প্রমাণ দিতে হবে, তা চূড়ান্ত সরকারি নির্দেশিকায় (GO) স্পষ্ট হবে।'
+  },
+  {
+    q: 'উচ্চমাধ্যমিক (HS) পাশ করলে মাসে ₹২,০০০ না ₹১,৫০০ ভাতা পাওয়া যাবে?',
+    a: '২৩ নভেম্বরের ঘোষণায় স্নাতক (Graduation) এবং সরকারি অনুমোদিত ভোকেশনাল বা ITI ডিপ্লোমাধারীদের জন্য ₹২,০০০ এবং অন্য যোগ্য নন-গ্র্যাজুয়েটদের (মাধ্যমিক/উচ্চমাধ্যমিক পাশ) জন্য প্রথম ১৫ মাসে ₹১,৫০০ নির্ধারিত হয়েছে।'
+  },
+  {
+    q: 'বর্তমানে বয়স ৪৪ বছর ৬ মাস হলে কি আবেদন করা যাবে?',
+    a: '২১ থেকে ৪৫ বছর পর্যন্ত আবেদনযোগ্য, তবে ১৫ দিনের নিয়মিত তালিকা সংশোধনে যে মুহূর্তে উপভোক্তার বয়স ৪৫ বছর পূর্ণ হবে, তালিকা থেকে নাম বাদ যাবে। কাট-অফ তারিখের সঠিক হিসাব চূড়ান্ত GO-তে জানা যাবে।'
+  },
+  {
+    q: 'আগে যুবসাথীর সময় ৪০ বছর বয়সসীমা ছিল—সেটা কি বদলেছে?',
+    a: 'হ্যাঁ। ২৩ নভেম্বরের মন্ত্রিসভার ব্রিফিংয়ে স্পষ্ট বলা হয়েছে ২১ থেকে ৪৫ বছর বয়সীরা যোগ্য হবেন এবং প্রতি ১৫ দিন অন্তর তালিকা সংশোধন করে ৪৫ বছর পেরোনো নাম বাদ দেওয়া হবে।'
+  }
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  headline={headline}
+  description={description}
+  keywords={keywords}
+  bnPath="/eligibility/"
+  hasEnglish={true}
+  type="article"
+  publishedDate={REVIEW_DATE}
+  lastUpdated={REVIEW_DATE}
+>
+  <GuideShell
+    lang={lang}
+    heading="ভরসা প্রকল্পে কারা যোগ্য?"
+    lede="বয়সসীমা, শিক্ষাগত যোগ্যতা, পরিবারপিছু সীমা এবং বাদ পড়ার ঘোষিত নিয়ম উদাহরণসহ জানুন।"
+    breadcrumbs={[{ href: '/', label: 'প্রথম পাতা' }, { href: '/eligibility/', label: 'যোগ্যতা' }]}
+    kpis={kpis}
+    jumps={jumps}
+  >
+    <Notice variant="announced" lang={lang}>
+      <p>
+        নিচের প্রতিটি শর্ত ২৩ নভেম্বর ২০২৬-এ রাজ্য মন্ত্রিসভার ঘোষিত সিদ্ধান্ত অনুযায়ী সংকলিত।
+        যুব কল্যাণ দপ্তরের চূড়ান্ত সরকারি নির্দেশিকা (GO PDF) প্রকাশিত হলে প্রতিটি উপ-ধারা পুনঃযাচাই করা হবে।
+      </p>
+    </Notice>
+
+    <details class="toc-box" open>
+      <summary>
+        <span>এই পাতার সূচিপত্র</span>
+        <span class="toc-toggle" aria-hidden="true"></span>
+      </summary>
+      <ol>
+        {toc.map((s) => (
+          <li><a href={`#${s.id}`}>{s.label}</a></li>
+        ))}
+      </ol>
+    </details>
+
+    <h2 class="sec-h" id="criteria-table">ভরসা প্রকল্পের মূল যোগ্যতার মাপদণ্ড</h2>
+    <div class="table-scroll" tabindex="0">
+      <table class="info eligibility-table">
+        <thead>
+          <tr>
+            <th scope="col">শর্ত</th>
+            <th scope="col">ঘোষিত নিয়ম ও বাস্তব ব্যাখ্যা</th>
+            <th scope="col">যাচাই স্তর</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">স্থায়ী বাসস্থান</th>
+            <td>{scheme.eligibility.residency.value.bn}</td>
+            <td><StatusBadge status={scheme.eligibility.residency.status} lang={lang} label={statusLabels[scheme.eligibility.residency.status]} /></td>
+          </tr>
+          <tr>
+            <th scope="row">বয়সসীমা</th>
+            <td>২১ থেকে ৪৫ বছর। {scheme.eligibility.maxAge.note?.bn}</td>
+            <td><StatusBadge status={scheme.eligibility.maxAge.status} lang={lang} label={statusLabels[scheme.eligibility.maxAge.status]} /></td>
+          </tr>
+          <tr>
+            <th scope="row">শিক্ষাগত যোগ্যতা ও শ্রেণি</th>
+            <td>{scheme.eligibility.education.value.bn}</td>
+            <td><StatusBadge status={scheme.eligibility.education.status} lang={lang} label={statusLabels[scheme.eligibility.education.status]} /></td>
+          </tr>
+          <tr>
+            <th scope="row">কর্মসংস্থানের অবস্থা</th>
+            <td>{scheme.eligibility.employmentStatus.value.bn}</td>
+            <td><StatusBadge status={scheme.eligibility.employmentStatus.status} lang={lang} label={statusLabels[scheme.eligibility.employmentStatus.status]} /></td>
+          </tr>
+          <tr>
+            <th scope="row">পারিবারিক সীমা</th>
+            <td>{scheme.eligibility.familyCapMembers.note?.bn}</td>
+            <td><StatusBadge status={scheme.eligibility.familyCapMembers.status} lang={lang} label={statusLabels[scheme.eligibility.familyCapMembers.status]} /></td>
+          </tr>
+          <tr>
+            <th scope="row">অন্নপূর্ণা যোজনা বর্জন</th>
+            <td>{scheme.eligibility.excludedSchemes.value.bn}</td>
+            <td><StatusBadge status={scheme.eligibility.excludedSchemes.status} lang={lang} label={statusLabels[scheme.eligibility.excludedSchemes.status]} /></td>
+          </tr>
+          <tr>
+            <th scope="row">আধার ও ব্যাঙ্ক সংযোগ</th>
+            <td>{scheme.eligibility.aadhaarBankLink.value.bn}</td>
+            <td><StatusBadge status={scheme.eligibility.aadhaarBankLink.status} lang={lang} label={statusLabels[scheme.eligibility.aadhaarBankLink.status]} /></td>
+          </tr>
+          <tr>
+            <th scope="row">পারিবারিক আয়ের সীমা</th>
+            <td>{scheme.eligibility.familyIncomeLimit.note?.bn}</td>
+            <td><StatusBadge status={scheme.eligibility.familyIncomeLimit.status} lang={lang} label={statusLabels[scheme.eligibility.familyIncomeLimit.status]} /></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="sec-h" id="family-examples">পারিবারিক সীমা ও শিক্ষাগত শ্রেণি — ৩টি বাস্তব উদাহরণ</h2>
+    <p>
+      বহু পাঠকই পরিবার সীমা এবং কারিগরি ডিপ্লোমা নিয়ে বিভ্রান্ত হন। সাধারণ উদাহরণ দিয়ে নিয়মটি বুঝে নিন:
+    </p>
+    <ul class="eligibility-callouts">
+      <li>
+        <strong>একই পরিবারে তিনজন শিক্ষিত বেকার ভাই-বোন:</strong> বয়স ২১–৪৫ হলেও ওই পরিবার থেকে সর্বোচ্চ
+        <strong>দু’জন</strong> ভরসা প্রকল্পের মাসিক ভাতা পাবেন। তৃতীয় জনকে এই সীমার কারণে বাদ থাকতে হবে।
+      </li>
+      <li>
+        <strong>সরকারি ITI / ভোকেশনাল ডিপ্লোমাধারী বনাম উচ্চমাধ্যমিক পাশ:</strong> যদি আপনার
+        উচ্চমাধ্যমিকের পর সরকারি স্বীকৃত ITI বা ভোকেশনাল সার্টিফিকেট থাকে, তবে প্রথম ১৫ মাসে
+        আপনি নন-গ্র্যাজুয়েট ₹১,৫০০ নয়—স্নাতক শ্রেণির সমান <strong>₹২,০০০/মাস</strong> পাওয়ার যোগ্য শ্রেণিতে পড়বেন।
+      </li>
+      <li>
+        <strong>পরিবারের মা বা স্ত্রী অন্নপূর্ণা যোজনায় ₹৩,০০০ পান:</strong> যিনি নিজে অন্নপূর্ণা
+        যোজনার টাকা পাচ্ছেন তিনি ভরসা ভাতা পাবেন না (তাঁর ₹৩,০০০-ই চলবে)। পরিবারের অন্য বেকার যুবক-যুবতীর
+        ক্ষেত্রে প্রযোজ্য পারিবারিক সংজ্ঞা ও শর্ত চূড়ান্ত সরকারি বিজ্ঞপ্তিতে স্পষ্ট হবে।
+      </li>
+    </ul>
+
+    <h2 class="sec-h" id="exclusions">কারা তালিকা থেকে বাদ যাচ্ছেন? (স্ক্রিনিংয়ের বাস্তব সংখ্যা)</h2>
+    <p>
+      ২৩ নভেম্বরের সাংবাদিক বৈঠকে মুখ্যমন্ত্রী জানান, আগের ~৫৪ লক্ষ আবেদনের তথ্য খতিয়ে দেখতে গিয়ে
+      তিনটি কারণে নাম আলাদা করা হচ্ছে:
+    </p>
+    <ul class="eligibility-callouts">
+      <li>
+        <strong>অন্নপূর্ণা যোজনা উপভোক্তা (২,৫২,৯৩০ জন):</strong> মাসিক ₹৩,০০০ প্রকল্পের সুবিধা ইতিমধ্যেই পাওয়ায় তাঁদের নাম ভরসা তালিকা থেকে সরানো হচ্ছে।
+      </li>
+      <li>
+        <strong>মাধ্যমিকের নিচে যোগ্যতা (১,১৬,৬২৫ জন):</strong> দশম শ্রেণি পাশের প্রমাণ না থাকায় বা মাধ্যমিকের নিচে যোগ্যতা হওয়ায় আলাদা করা হয়েছে।
+      </li>
+      <li>
+        <strong>১৫ দিনের নিয়মিত পর্যালোচনা:</strong> ভাতা চালু হওয়ার পরেও যেদিন কেউ চাকরি পাবেন অথবা ৪৫ বছর পূর্ণ করবেন, পরের ১৫ দিনের আপডেটেই তাঁর নাম বাদ যাবে।
+      </li>
+    </ul>
+
+    <h2 class="sec-h" id="pending-income">পারিবারিক আয়ের সীমা (₹১ লক্ষের খবর কি সত্য?)</h2>
+    <Notice variant="pending" lang={lang} label="সরকারি গেজেটে এখনো অনিশ্চিত">
+      <p>
+        কিছু ব্যক্তিগত ব্লগে লেখা হচ্ছে “পরিবারের বার্ষিক আয় ১ লক্ষ টাকার কম হতে হবে”। কিন্তু আমাদের
+        পর্যালোচনায় ২৩ নভেম্বরের মুখ্যমন্ত্রীর বিবৃতি বা প্রধান সংবাদপত্রগুলোর প্রত্যক্ষ উদ্ধৃতিতে এখনো
+        কোনো নির্দিষ্ট আয়ের অঙ্ক নিশ্চিত হয়নি। চূড়ান্ত GO-তে আয়সীমা থাকলে <a href="/updates/">আপডেট লগে</a> সঙ্গে সঙ্গে জানানো হবে।
+      </p>
+    </Notice>
+
+    <div id="checker-box">
+      <EligibilityChecker lang={lang} />
+    </div>
+
+    <div class="content-card">
+      <h3>যোগ্য হলে পরের ধাপ কী?</h3>
+      <p style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:0;">
+        <a class="btn-link" href="/how-to-apply/">আবেদন ও যাচাই প্রক্রিয়া পড়ুন →</a>
+        <a class="btn-link btn-link--secondary" href="/benefits/">মাসিক ভাতা ও ১৫ মাসের হিসাব</a>
+        <a class="btn-link btn-link--secondary" href="/documents/">প্রয়োজনীয় নথি তালিকা</a>
+      </p>
+    </div>
+
+    <section id="elig-faq">
+      <FAQ items={eligFaqs} lang={lang} title="যোগ্যতা সংক্রান্ত প্রশ্ন ও উত্তর" />
+    </section>
+
+    <SourceList
+      lang={lang}
+      ids={['indian_express_2026_11_23', 'eisamay_2026_11_23', 'etv_bharat_2026_11_23']}
+    />
+  </GuideShell>
+</BaseLayout>
+
+<style>
+  .eligibility-table th:last-child,
+  .eligibility-table td:last-child {
+    width: 118px;
+  }
+  .eligibility-table :global(.status-tag) {
+    white-space: nowrap;
+    font-size: 10.5px;
+    padding-inline: 7px;
+  }
+  .eligibility-callouts strong {
+    color: var(--navy-900);
+    font-weight: 600;
+  }
+</style>

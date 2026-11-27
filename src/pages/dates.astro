@@ -1,0 +1,123 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GuideShell from '@/components/GuideShell.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import Notice from '@/components/Notice.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import FAQ, { type FAQItem } from '@/components/FAQ.astro';
+import SourceList from '@/components/SourceList.astro';
+import { REVIEW_DATE, scheme } from '@/data/scheme';
+
+const lang = 'bn' as const;
+const title = 'ভরসা প্রকল্পের তারিখ, যাচাই ও ভাতার সময়সূচি';
+const headline = 'ভরসা প্রকল্পের তারিখ ও ভাতা চালুর সময়';
+const description =
+  'পশ্চিমবঙ্গ ভরসা প্রকল্পের ঘোষিত সময়সূচি, আগের বাংলার যুবসাথী আবেদন যাচাই এবং পরের পর্যায়ের প্রস্তাব দেখুন।';
+const keywords = [
+  'banglar yuba sathi scheme',
+  'bharosa scheme in west bengal'
+];
+
+const verification = scheme.timeline.find((event) => event.id === 'verification');
+const payment = scheme.timeline.find((event) => event.id === 'first-payment');
+const reviewDays = scheme.benefitTiers.reviewCadenceDays.toLocaleString('bn-IN');
+const kpis = [
+  { label: 'পুরোনো তালিকা যাচাই', value: verification?.dateLabel[lang] ?? '' },
+  { label: 'ঘোষিত ভাতা শুরুর সময়', value: payment?.dateLabel[lang] ?? '' },
+  { label: 'তালিকা সংশোধন', value: `প্রতি ${reviewDays} দিনে` }
+].filter(({ value }) => value);
+
+const jumps = [
+  { href: '#timeline-list', label: 'সম্পূর্ণ সময়রেখা' },
+  { href: '#jan-vs-feb', label: 'জানু বনাম ফেব্রু ২০২৭' },
+  { href: '#biweekly-cycle', label: 'মাসিক ও ১৫ দিনের নিয়ম' },
+  { href: '#dates-faq', label: 'তারিখ সংক্রান্ত প্রশ্ন' }
+];
+
+const datesFaqs: FAQItem[] = [
+  {
+    q: '৩১ ডিসেম্বর ২০২৬-এর মধ্যে যাচাই না হলে কি জানুয়ারি ২০২৭-এ টাকা পাব না?',
+    a: '২৩ নভেম্বরের ঘোষণায় বলা হয়েছে ৩১ ডিসেম্বর ২০২৬ পর্যন্ত পুরানো ~৫৪ লক্ষ ডিজিটাইজড আবেদনের যাচাই শেষ করা হবে। যাঁরা পরে নতুন আবেদন বা সংশোধন জমা দেবেন, তাঁদের নাম প্রতি ১৫ দিনের পরবর্তী সংশোধনী তালিকায় যুক্ত হওয়ার কথা।'
+  },
+  {
+    q: 'অনেক পোর্টালে বলছে অক্টোবর ২০২৬ থেকেই টাকা শুরু হয়েছে—সেটা কি ঠিক?',
+    a: 'না। অক্টোবর ২০২৬-এ শুরুর দাবিগুলো পুরানো অনুমাননির্ভর ব্লগের লেখা। ২৩ নভেম্বর ২০২৬-এর মন্ত্রিসভার সিদ্ধান্ত অনুযায়ী প্রথম পর্যায়ের ১৫ মাস জানুয়ারি ২০২৭ থেকে শুরু হবে।'
+  }
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  headline={headline}
+  description={description}
+  keywords={keywords}
+  bnPath="/dates/"
+  hasEnglish={true}
+  type="article"
+  publishedDate={REVIEW_DATE}
+  lastUpdated={REVIEW_DATE}
+>
+  <GuideShell
+    lang={lang}
+    heading="ভরসা প্রকল্পের তারিখ ও ভাতা চালুর সময়"
+    lede="আগের বাংলার যুবসাথী আবেদনের যাচাই, ঘোষিত ভাতা চালুর সময় এবং মাসিক কিস্তির সময়সূচি দেখুন।"
+    breadcrumbs={[{ href: '/', label: 'প্রথম পাতা' }, { href: '/dates/', label: 'গুরুত্বপূর্ণ তারিখ' }]}
+    kpis={kpis}
+    jumps={jumps}
+  >
+    <h2 class="sec-h" id="timeline-list">প্রকল্পের কালানুক্রমিক সময়রেখা</h2>
+    <div class="timeline">
+      {scheme.timeline.map((ev) => (
+        <div class="t-item">
+          <div class="t-date">
+            <span>{ev.dateLabel.bn}</span>
+            <StatusBadge status={ev.status} lang={lang} />
+          </div>
+          <div class="t-title">{ev.title.bn}</div>
+          <p>{ev.detail.bn}</p>
+        </div>
+      ))}
+    </div>
+
+    <AdSlot lang={lang} />
+
+    <h2 class="sec-h" id="jan-vs-feb">জানুয়ারি নাকি ফেব্রুয়ারি ২০২৭ — প্রথম কিস্তি নিয়ে বিভ্রান্তি কেন?</h2>
+    <Notice variant="announced" lang={lang}>
+      <p>
+        ২৩ নভেম্বরের প্রাথমিক সংবাদ প্রতিবেদনের কোথাও লেখা হয়েছে “জানুয়ারি ২০২৭ থেকে ১৫ মাস
+        ভাতা চালু হবে”, আবার কোথাও বলা হয়েছে “প্রথম কিস্তি ফেব্রুয়ারির দ্বিতীয় সপ্তাহে ঢুকতে পারে”।
+        সাধারণত জানুয়ারির মাসিক হিসাবের টাকা পরের মাসের (ফেব্রুয়ারির) দ্বিতীয় সপ্তাহে ব্যাঙ্কে আসার
+        কারণে এই দুই তারিখ শোনা যাচ্ছে। চূড়ান্ত সরকারি বিজ্ঞপ্তি (GO) এলে সঠিক কিস্তির দিন নিশ্চিত হবে।
+      </p>
+    </Notice>
+
+    <h2 class="sec-h" id="biweekly-cycle">মাসিক দ্বিতীয় সপ্তাহ ও ১৫ দিনের তালিকা সংশোধন কীভাবে কাজ করবে</h2>
+    <p>
+      আগের এককালীন বা বার্ষিক তালিকাভুক্তির বদলে যুব কল্যাণ দপ্তর দুটি নিয়মিত সময়সূচি মেনে চলবে:
+    </p>
+    <ul>
+      <li>
+        <strong>যুবসাথী ফর্ম যাচাইয়ের শেষ তারিখ (Last Date):</strong> পূর্ববর্তী ~৫৪ লক্ষ আবেদনের
+        যাচাই ও শিক্ষাগত নথি আপডেটের নির্ধারিত সীমা <strong>৩১ ডিসেম্বর ২০২৬</strong>।
+      </li>
+      <li>
+        <strong>প্রতি মাসের দ্বিতীয় সপ্তাহ (DBT Payment Date):</strong> যাচাইকৃত উপভোক্তাদের{' '}
+        <a href="/dbt-link/">আধার-NPCI লিঙ্কড ব্যাঙ্ক অ্যাকাউন্টে</a> সরাসরি DBT-র মাধ্যমে টাকা প্রেরণ।
+      </li>
+      <li>
+        <strong>প্রতি ১৫ দিনে একবার তালিকা রিভিউ:</strong> নতুন যোগ্য প্রার্থীদের (যাঁরা{' '}
+        <a href="/how-to-apply/">আপনার সরকার আপনার পাশে বা CMO সেলে</a> আবেদন করবেন) নাম তোলা এবং
+        চাকরিপ্রাপ্ত বা ৪৫ বছর পেরোনোদের নাম বাদ দেওয়া।
+      </li>
+    </ul>
+
+    <section id="dates-faq">
+      <FAQ items={datesFaqs} lang={lang} title="সময়সূচি নিয়ে সাধারণ প্রশ্ন" />
+    </section>
+
+    <SourceList
+      lang={lang}
+      ids={['indian_express_2026_11_23', 'eisamay_2026_11_23', 'etv_bharat_2026_11_23', 'the_hindu_2026_02_23']}
+    />
+  </GuideShell>
+</BaseLayout>

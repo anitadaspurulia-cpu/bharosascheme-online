@@ -1,0 +1,124 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GuideShell from '@/components/GuideShell.astro';
+import Notice from '@/components/Notice.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import FAQ, { type FAQItem } from '@/components/FAQ.astro';
+import SourceList from '@/components/SourceList.astro';
+import BenefitCalculator from '@/components/tools/BenefitCalculator.astro';
+import { REVIEW_DATE, scheme } from '@/data/scheme';
+
+const lang = 'en' as const;
+const title = 'Bharosa Scheme Benefits: Monthly Allowance and Payment';
+const headline = 'Bharosa Scheme benefits and payment schedule';
+const description =
+  'Compare announced West Bengal Bharosa Scheme allowance tiers, DBT payment timing, estimated totals and the proposed higher rates.';
+const keywords = [
+  'bharosa scheme in west bengal'
+];
+
+const { benefitTiers, phase1DurationMonths } = scheme;
+const money = (amount: number) => `₹${amount.toLocaleString('en-IN')}`;
+const kpis = benefitTiers.tiers.map((tier) => ({
+  label: tier.label[lang],
+  value: `${money(tier.phase1MonthlyInr)} / month`
+}));
+
+const jumps = [
+  { href: '#why-two-phases', label: 'Why Two Phases' },
+  { href: '#tier-table', label: 'Payout Chart' },
+  { href: '#fee-waiver', label: 'DBT & Fee Waiver' },
+  { href: '#calculator-box', label: 'Calculator' },
+  { href: '#benefit-faq', label: 'Benefits FAQ' }
+];
+
+const benefitFaqs: FAQItem[] = [
+  {
+    q: 'Why is Phase 1 paying Rs 2,000 / Rs 1,500 instead of the Rs 3,000 pledge?',
+    a: 'On 23 November 2026, CM Suvendu Adhikari explained that due to existing fiscal liabilities and DA obligations, Phase 1 (Jan 2027 – Mar 2028) runs on Rs 2,000 and Rs 1,500 monthly stipends, with scaling to Rs 3,000 / Rs 2,000 proposed from FY 2028–29.'
+  },
+  {
+    q: 'Are state government job exam fees also waived?',
+    a: 'Yes — the 23 November 2026 Cabinet briefing included waiving application fees for West Bengal government recruitment examinations alongside the monthly allowance; examination-wise details await the GO.'
+  }
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  headline={headline}
+  description={description}
+  keywords={keywords}
+  bnPath="/benefits/"
+  hasEnglish={true}
+  type="article"
+  publishedDate={REVIEW_DATE}
+  lastUpdated={REVIEW_DATE}
+>
+  <GuideShell
+    lang={lang}
+    heading="Bharosa Scheme benefits and payment schedule"
+    lede="Compare the announced monthly rates, estimate the first-phase total and see what the proposal for higher rates would change."
+    breadcrumbs={[{ href: '/en/', label: 'Home' }, { href: '/en/benefits/', label: 'Benefits' }]}
+    kpis={kpis}
+    jumps={jumps}
+  >
+    <Notice variant="announced" lang={lang}>
+      <p>
+        Phase-1 rates (Rs 2,000 / Rs 1,500) are Cabinet-approved for 15 months (Jan 2027 – Mar 2028).
+        Higher Rs 3,000 / Rs 2,000 payouts for FY 2028–29 remain <StatusBadge status="proposed" lang={lang} />.
+      </p>
+    </Notice>
+
+    <h2 class="sec-h" id="why-two-phases">Why Phase 1 Uses Moderated Rates Before FY 2028–29</h2>
+    <p>
+      Explaining the difference between campaign pledges and the immediate budget window, the
+      Chief Minister stated on 23 November 2026 that pending DA commitments and fiscal obligations
+      require a calibrated 15-month Phase 1 before full Rs 3,000 / Rs 2,000 tiers in FY 2028–29.
+    </p>
+
+    <h2 class="sec-h" id="tier-table">Monthly &amp; 15-Month Cumulative Comparison</h2>
+    <div class="table-scroll" tabindex="0">
+      <table class="info">
+        <thead>
+          <tr>
+            <th scope="col">Qualification Category</th>
+            <th scope="col">Phase 1 ({scheme.benefitTiers.phase1Window.en})</th>
+            <th scope="col">15-Month Max Total</th>
+            <th scope="col">Proposed FY 2028–29</th>
+          </tr>
+        </thead>
+        <tbody>
+          {benefitTiers.tiers.map((tier) => (
+            <tr>
+              <th scope="row">{tier.label[lang]}</th>
+              <td><StatusBadge status={tier.statusPhase1} lang={lang} /> {money(tier.phase1MonthlyInr)} / month</td>
+              <td><strong>{money(tier.phase1MonthlyInr * phase1DurationMonths)}</strong></td>
+              <td><StatusBadge status={tier.statusPhase2} lang={lang} /> {money(tier.phase2ProposedMonthlyInr)} / month</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="sec-h" id="fee-waiver">DBT Cadence, Exam Fee Waiver &amp; Stop Triggers</h2>
+    <ul>
+      <li><strong>Monthly DBT:</strong> {scheme.benefitTiers.disbursementSchedule.en} (see <a href="/en/documents/">bank readiness guide</a>).</li>
+      <li><strong>Job Exam Fee Waiver:</strong> State government recruitment application fees announced waived alongside the stipend.</li>
+      <li><strong>Early Stoppage:</strong> Biweekly reviews drop beneficiaries upon employment, turning age 45, or Annapurna Yojana overlap.</li>
+    </ul>
+
+    <div id="calculator-box">
+      <BenefitCalculator lang={lang} />
+    </div>
+
+    <section id="benefit-faq">
+      <FAQ items={benefitFaqs} lang={lang} title="Benefits & Payout FAQ" />
+    </section>
+
+    <SourceList
+      lang={lang}
+      ids={['indian_express_2026_11_23', 'the_hindu_2026_11_23', 'eisamay_2026_11_23', 'etv_bharat_2026_11_23']}
+    />
+  </GuideShell>
+</BaseLayout>

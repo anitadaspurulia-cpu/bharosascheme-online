@@ -1,0 +1,86 @@
+---
+import '@/styles/global.css';
+import bnBodyFont from '@fontsource/hind-siliguri/files/hind-siliguri-bengali-400-normal.woff2?url';
+import enBodyFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import SkipLink from '@/components/SkipLink.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import SEO, { type Props as SEOProps } from '@/components/SEO.astro';
+import { htmlLang } from '@/i18n/ui';
+import { SITE } from '@/config/site';
+
+type Props = SEOProps;
+
+const {
+  lang,
+  title,
+  description,
+  headline,
+  keywords,
+  bnPath,
+  hasEnglish,
+  image,
+  type,
+  noindex,
+  lastUpdated,
+  publishedDate,
+  jsonLd
+} = Astro.props;
+
+const pagesWithTools = [
+  '/', '/benefits/', '/documents/', '/eligibility/',
+  '/benefit-calculator/', '/document-checklist/', '/eligibility-checker/'
+];
+---
+<!doctype html>
+<html lang={htmlLang[lang]}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1c33" />
+  <link rel="preload" as="font" type="font/woff2" href={lang === 'bn' ? bnBodyFont : enBodyFont} crossorigin="anonymous" />
+  <link rel="icon" href="/favicon.ico?v=youth-2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=youth-2" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=youth-2" />
+  <link rel="icon" href="/favicon.svg?v=youth-2" type="image/svg+xml" sizes="any" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=youth-2" />
+  <link rel="apple-touch-icon" sizes="167x167" href="/apple-touch-icon-167x167.png?v=youth-2" />
+  <link rel="apple-touch-icon" sizes="152x152" href="/apple-touch-icon-152x152.png?v=youth-2" />
+  <link rel="mask-icon" href="/safari-pinned-tab.svg?v=youth-2" color="#0b1c33" />
+  <meta name="msapplication-TileColor" content="#0b1c33" />
+  <meta name="msapplication-config" content="/browserconfig.xml?v=youth-2" />
+  <link rel="manifest" href="/site.webmanifest?v=youth-2" />
+
+  <SEO
+    lang={lang}
+    title={title}
+    description={description}
+    headline={headline}
+    keywords={keywords}
+    bnPath={bnPath}
+    hasEnglish={hasEnglish}
+    image={image}
+    type={type}
+    noindex={noindex}
+    lastUpdated={lastUpdated}
+    publishedDate={publishedDate}
+    jsonLd={jsonLd}
+  />
+
+  {SITE.plausibleDomain && !pagesWithTools.includes(bnPath) && (
+    <script
+      defer
+      data-domain={SITE.plausibleDomain}
+      src="https://plausible.io/js/script.js"
+    />
+  )}
+</head>
+<body>
+  <SkipLink lang={lang} />
+  <Header lang={lang} />
+  <main id="main">
+    <slot />
+  </main>
+  <Footer lang={lang} />
+</body>
+</html>

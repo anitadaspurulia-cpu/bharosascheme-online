@@ -1,0 +1,67 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import ArticleMeta from '@/components/ArticleMeta.astro';
+import Notice from '@/components/Notice.astro';
+import { POLICY_EFFECTIVE_DATE, SITE } from '@/config/site';
+
+const lang = 'bn' as const;
+const title = 'ডিসক্লেইমার (Disclaimer) — BharosaScheme.online';
+const description =
+  'BharosaScheme.online একটি স্বাধীন তথ্য সাইট, পশ্চিমবঙ্গ সরকারের সঙ্গে সম্পর্কিত নয়। তথ্য যাচাই, জালিয়াতি সতর্কতা ও সংশোধনের তথ্য।';
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  bnPath="/disclaimer/"
+  hasEnglish={true}
+  lastUpdated={POLICY_EFFECTIVE_DATE}
+>
+  <article class="wrap article">
+    <Breadcrumbs lang={lang} items={[{ href: '/', label: 'প্রথম পাতা' }, { href: '/disclaimer/', label: 'ডিসক্লেইমার' }]} />
+
+    <header class="article__hdr">
+      <h1>ডিসক্লেইমার (Disclaimer)</h1>
+      <p class="lede">স্বাধীন প্রকাশনা, তথ্য যাচাই ও পাঠক সুরক্ষা সংক্রান্ত ঘোষণা।</p>
+      <ArticleMeta lang={lang} effective={POLICY_EFFECTIVE_DATE} />
+    </header>
+
+    <Notice variant="pending" lang={lang} label="সরকারি সংস্থা নয়">
+      <p>
+        <strong>BharosaScheme.online একটি সম্পূর্ণ স্বাধীন তথ্যমূলক ওয়েবসাইট।</strong> এই সাইট
+        পশ্চিমবঙ্গ সরকার, যুব কল্যাণ ও ক্রীড়া দপ্তর বা কোনো সরকারি সংস্থার সঙ্গে সম্পর্কিত নয়,
+        অনুমোদিত নয় এবং তাদের পক্ষ থেকে পরিচালিত নয়।
+      </p>
+    </Notice>
+
+    <h2>তথ্যের নির্ভুলতা ও যাচাই স্তর</h2>
+    <p>
+      আমরা প্রতিটি তথ্য সরাসরি সরকারি বিজ্ঞপ্তি ও প্রতিষ্ঠিত সংবাদ সূত্র দেখে যাচাই করার চেষ্টা করি
+      এবং নিশ্চিত, ঘোষিত, প্রস্তাবিত ও অপেক্ষমাণ তথ্যের পার্থক্য স্পষ্ট রাখি। তবুও সরকারি সিদ্ধান্ত
+      সময়ে সময়ে পরিবর্তিত হতে পারে—তাই আবেদন বা আর্থিক সিদ্ধান্তের আগে সর্বদা{' '}
+      <a href="/official-resources/">সরকারি .gov.in পোর্টাল</a> মিলিয়ে নিন।
+    </p>
+
+    <h2>কোনো আর্থিক বা আইনি পরামর্শ নয়</h2>
+    <p>
+      এই সাইটের কোনো লেখা বা ক্যালকুলেটরের ফলাফলকে সরকারি আদেশ বা আইনি পরামর্শ হিসেবে ধরা যাবে না।
+      চূড়ান্ত যোগ্যতা ও ভাতা বিতরণ সম্পূর্ণ রাজ্য সরকারের সংশ্লিষ্ট দপ্তরের এখতিয়ারভুক্ত।
+    </p>
+
+    <h2>জালিয়াতি থেকে সতর্কতা</h2>
+    <p>
+      BharosaScheme.online কখনোই পাঠকের কাছে আধার নম্বর, OTP, ব্যাঙ্ক পাসওয়ার্ড বা কোনো টাকা দাবি
+      করে না। কোনো তৃতীয় পক্ষ বা দালাল আবেদন করে দেওয়ার নামে অর্থ চাইলে তা এড়িয়ে চলুন।
+    </p>
+
+    <h2>সরকারি লিঙ্ক ও বিজ্ঞাপন চেনার উপায়</h2>
+    <p>সরকারি বিজ্ঞপ্তি খুঁজতে <a href="/official-resources/">সরকারি সূত্রের তালিকা</a> ব্যবহার করুন। বিজ্ঞাপন থাকলে তার উপরে ‘বিজ্ঞাপন’ লেখা থাকে। বিজ্ঞাপনদাতা ভরসা প্রকল্পে আপনার আবেদন গ্রহণ বা অনুমোদন করতে পারেন না। সন্দেহজনক বিজ্ঞাপন দেখলে পৃষ্ঠার ঠিকানা ও বিজ্ঞাপনদাতার নাম আমাদের জানান।</p>
+
+    <h2>সংশোধনের জন্য যোগাযোগ</h2>
+    <p>
+      কোনো তথ্যে অসঙ্গতি দেখলে সরাসরি ইমেইল করুন:{' '}
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a> (<a href="/contact/">যোগাযোগ পাতা</a>)।
+    </p>
+  </article>
+</BaseLayout>

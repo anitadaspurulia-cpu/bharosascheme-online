@@ -1,0 +1,27 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { localizePath, sitemapGroups, t, type Lang } from '@/i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const bn = lang === 'bn';
+const title = bn ? 'ভরসা প্রকল্পের সাইটম্যাপ' : 'Bharosa Scheme sitemap';
+const description = bn ? 'ভরসা প্রকল্পের যোগ্যতা, নথি, ভাতার হিসাব, সরকারি সূত্র ও প্রকাশকের নীতিমালার সব পৃষ্ঠা এক জায়গায় খুঁজুন।' : 'Find every Bharosa Scheme guide, calculator, official resource and publisher policy in the English edition.';
+---
+<BaseLayout lang={lang} title={title} description={description} bnPath="/sitemap/" hasEnglish={true}>
+  <article class="wrap article">
+    <Breadcrumbs lang={lang} items={[{ href: localizePath('/', lang), label: t(lang, 'nav.home') }, { href: localizePath('/sitemap/', lang), label: t(lang, 'nav.sitemap') }]} />
+    <h1>{title}</h1>
+    <p class="lede">{description}</p>
+    {sitemapGroups.map((group) => (
+      <section>
+        <h2>{group[lang]}</h2>
+        <ul>{group.links.filter(([path]) => path !== '/sitemap/').map(([path, key]) => (
+          <li><a href={localizePath(path, lang)}>{t(lang, key)}</a></li>
+        ))}</ul>
+      </section>
+    ))}
+    <p><a href="/sitemap-index.xml">{bn ? 'সার্চ ইঞ্জিনের XML সাইটম্যাপ' : 'XML sitemap for search engines'}</a></p>
+  </article>
+</BaseLayout>

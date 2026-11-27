@@ -1,0 +1,6 @@
+---
+import { t, type Lang } from '@/i18n/ui';
+
+const { lang } = Astro.props as { lang: Lang };
+---
+<a class="skip" href="#main">{t(lang, 'skip.toContent')}</a>

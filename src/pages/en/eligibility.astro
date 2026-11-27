@@ -1,0 +1,186 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GuideShell from '@/components/GuideShell.astro';
+import Notice from '@/components/Notice.astro';
+import StatusBadge from '@/components/StatusBadge.astro';
+import FAQ, { type FAQItem } from '@/components/FAQ.astro';
+import SourceList from '@/components/SourceList.astro';
+import EligibilityChecker from '@/components/tools/EligibilityChecker.astro';
+import { REVIEW_DATE, scheme, type VerificationStatus } from '@/data/scheme';
+
+const lang = 'en' as const;
+const title = 'Bharosa Scheme Eligibility: Age, Education and Exclusions';
+const headline = 'Who is eligible for the Bharosa Scheme?';
+const description =
+  'Check the announced Bharosa Scheme age band, education requirements, household cap and Annapurna Yojana exclusion in West Bengal.';
+const keywords = [
+  'is there any scheme for unemployed youth',
+  'bharosa scheme in west bengal'
+];
+
+const { minAge, maxAge, familyCapMembers, excludedSchemes } = scheme.eligibility;
+const number = new Intl.NumberFormat('en-IN');
+const statusLabels: Record<VerificationStatus, string> = {
+  confirmed: 'Confirmed',
+  announced: 'Announced',
+  proposed: 'Proposed',
+  pending: 'Pending',
+  superseded: 'Superseded'
+};
+const kpis = [
+  { label: 'Age band', value: `${number.format(minAge.value)}–${number.format(maxAge.value)} years` },
+  { label: 'Household cap', value: `Up to ${number.format(familyCapMembers.value)} per family` },
+  { label: 'Overlapping benefits', value: excludedSchemes.shortValue?.[lang] ?? excludedSchemes.value[lang] }
+];
+
+const jumps = [
+  { href: '#criteria-table', label: 'Core Rules' },
+  { href: '#family-examples', label: 'Household Scenarios' },
+  { href: '#exclusions', label: 'Scrutiny Exclusions' },
+  { href: '#checker-box', label: 'Self-Check Tool' },
+  { href: '#elig-faq', label: 'Eligibility FAQ' }
+];
+
+const eligFaqs: FAQItem[] = [
+  {
+    q: 'Are Higher Secondary (Class 12) pass candidates eligible for Rs 2,000 or Rs 1,500?',
+    a: 'Under the 23 Nov 2026 Cabinet briefing, Rs 2,000/month in Phase 1 is reserved for graduates and government vocational/ITI diploma holders, while other eligible non-graduates (Madhyamik/HS pass) qualify for Rs 1,500/month.'
+  },
+  {
+    q: 'What changed from the earlier 21–40 age rule mentioned on older websites?',
+    a: 'Cabinet announcements on 23 November 2026 explicitly state the age band of 21 to 45 years, paired with Youth Welfare Department reviews every 15 days to drop beneficiaries once they cross 45.'
+  },
+  {
+    q: 'Is there a confirmed Rs 1 lakh annual family income limit?',
+    a: 'Not officially confirmed yet. While some blogs repeat a Rs 1 lakh threshold, primary 23 Nov briefings and official .gov.in portals have not released a GO confirming an income limit.'
+  }
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  headline={headline}
+  description={description}
+  keywords={keywords}
+  bnPath="/eligibility/"
+  hasEnglish={true}
+  type="article"
+  publishedDate={REVIEW_DATE}
+  lastUpdated={REVIEW_DATE}
+>
+  <GuideShell
+    lang={lang}
+    heading="Who is eligible for the Bharosa Scheme?"
+    lede="Review the announced age, education, household and exclusion rules, including what remains subject to detailed guidance."
+    breadcrumbs={[{ href: '/en/', label: 'Home' }, { href: '/en/eligibility/', label: 'Eligibility' }]}
+    kpis={kpis}
+    jumps={jumps}
+  >
+    <Notice variant="announced" lang={lang}>
+      <p>
+        Rules below reflect Cabinet press briefings from 23 November 2026 and remain subject to
+        detailed wording once the Youth Welfare Department publishes its official Government Order (GO).
+      </p>
+    </Notice>
+
+    <h2 class="sec-h" id="criteria-table">Core Eligibility Criteria</h2>
+    <div class="table-scroll" tabindex="0">
+      <table class="info eligibility-table">
+        <thead>
+          <tr>
+            <th scope="col">Criterion</th>
+            <th scope="col">Requirement &amp; Context</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Permanent Residency</th>
+            <td>{scheme.eligibility.residency.value.en}</td>
+            <td><StatusBadge status={scheme.eligibility.residency.status} lang={lang} label={statusLabels[scheme.eligibility.residency.status]} /></td>
+          </tr>
+          <tr>
+            <th scope="row">Age Band</th>
+            <td>21 to 45 years. {scheme.eligibility.maxAge.note?.en}</td>
+            <td><StatusBadge status={scheme.eligibility.maxAge.status} lang={lang} label={statusLabels[scheme.eligibility.maxAge.status]} /></td>
+          </tr>
+          <tr>
+            <th scope="row">Education Qualification</th>
+            <td>{scheme.eligibility.education.value.en}</td>
+            <td><StatusBadge status={scheme.eligibility.education.status} lang={lang} label={statusLabels[scheme.eligibility.education.status]} /></td>
+          </tr>
+          <tr>
+            <th scope="row">Employment Status</th>
+            <td>{scheme.eligibility.employmentStatus.value.en}</td>
+            <td><StatusBadge status={scheme.eligibility.employmentStatus.status} lang={lang} label={statusLabels[scheme.eligibility.employmentStatus.status]} /></td>
+          </tr>
+          <tr>
+            <th scope="row">Family Cap</th>
+            <td>{scheme.eligibility.familyCapMembers.note?.en}</td>
+            <td><StatusBadge status={scheme.eligibility.familyCapMembers.status} lang={lang} label={statusLabels[scheme.eligibility.familyCapMembers.status]} /></td>
+          </tr>
+          <tr>
+            <th scope="row">Excluded Dual Schemes</th>
+            <td>{scheme.eligibility.excludedSchemes.value.en}</td>
+            <td><StatusBadge status={scheme.eligibility.excludedSchemes.status} lang={lang} label={statusLabels[scheme.eligibility.excludedSchemes.status]} /></td>
+          </tr>
+          <tr>
+            <th scope="row">Aadhaar-Bank Linkage</th>
+            <td>{scheme.eligibility.aadhaarBankLink.value.en}</td>
+            <td><StatusBadge status={scheme.eligibility.aadhaarBankLink.status} lang={lang} label={statusLabels[scheme.eligibility.aadhaarBankLink.status]} /></td>
+          </tr>
+          <tr>
+            <th scope="row">Family Income Limit</th>
+            <td>{scheme.eligibility.familyIncomeLimit.note?.en}</td>
+            <td><StatusBadge status={scheme.eligibility.familyIncomeLimit.status} lang={lang} label={statusLabels[scheme.eligibility.familyIncomeLimit.status]} /></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="sec-h" id="family-examples">Household Cap &amp; Tier Scenarios</h2>
+    <ul class="eligibility-callouts">
+      <li><strong>3 eligible siblings in one household:</strong> Up to <strong>2 beneficiaries</strong> from that family can draw Bharosa simultaneously; the third cannot enroll while both active caps are occupied.</li>
+      <li><strong>Govt ITI vs general pass:</strong> Holders of government vocational/ITI diplomas qualify alongside university graduates for Rs 2,000/month during Phase 1.</li>
+      <li><strong>Annapurna Yojana beneficiary:</strong> A woman already drawing Rs 3,000/month under Annapurna continues receiving her Rs 3,000 benefit and cannot draw Bharosa simultaneously.</li>
+    </ul>
+
+    <h2 class="sec-h" id="exclusions">Why 3.69 Lakh Earlier Records Were Separated</h2>
+    <p>
+      During scrutiny of ~54 lakh digitized Banglar Yuva Sathi files, officials flagged
+      <strong>2,52,930 Annapurna Yojana beneficiaries</strong> and{' '}
+      <strong>1,16,625 applicants below Madhyamik education</strong> for exclusion, alongside
+      ongoing 15-day removals once beneficiaries enter employment or reach age 45. See next steps in{' '}
+      <a href="/en/how-to-apply/">How to Apply</a>.
+    </p>
+
+    <div id="checker-box">
+      <EligibilityChecker lang={lang} />
+    </div>
+
+    <section id="elig-faq">
+      <FAQ items={eligFaqs} lang={lang} title="Eligibility Questions & Answers" />
+    </section>
+
+    <SourceList
+      lang={lang}
+      ids={['indian_express_2026_11_23', 'eisamay_2026_11_23', 'etv_bharat_2026_11_23']}
+    />
+  </GuideShell>
+</BaseLayout>
+
+<style>
+  .eligibility-table th:last-child,
+  .eligibility-table td:last-child {
+    width: 118px;
+  }
+  .eligibility-table :global(.status-tag) {
+    white-space: nowrap;
+    font-size: 10.5px;
+    padding-inline: 7px;
+  }
+  .eligibility-callouts strong {
+    color: var(--navy-900);
+    font-weight: 600;
+  }
+</style>

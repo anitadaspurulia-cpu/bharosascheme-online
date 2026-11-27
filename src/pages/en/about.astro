@@ -1,0 +1,80 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import ArticleMeta from '@/components/ArticleMeta.astro';
+import Notice from '@/components/Notice.astro';
+import { POLICY_EFFECTIVE_DATE, SITE } from '@/config/site';
+
+const lang = 'en' as const;
+const title = 'About Us — BharosaScheme.online Editorial Team';
+const description =
+  'Independent mission, publisher transparency, 5-tier verification methodology, advertising disclosure, and contact details for BharosaScheme.online.';
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  bnPath="/about/"
+  hasEnglish={true}
+  lastUpdated={POLICY_EFFECTIVE_DATE}
+>
+  <article class="wrap article article--wide">
+    <Breadcrumbs lang={lang} items={[{ href: '/en/', label: 'Home' }, { href: '/en/about/', label: 'About Us' }]} />
+
+    <header class="article__hdr">
+      <h1>About BharosaScheme.online</h1>
+      <p class="lede">
+        An independent, Bengali-first informational resource documenting West Bengal’s Bharosa
+        Scheme through verified Cabinet briefings, official government portals, and transparent dates.
+      </p>
+      <ArticleMeta lang={lang} updated={POLICY_EFFECTIVE_DATE} />
+    </header>
+
+    <Notice variant="confirmed" lang={lang} label="Independent Publisher Disclosure">
+      <p>
+        <strong>BharosaScheme.online</strong> is operated as an independent informational publication.
+        We are not affiliated with, endorsed by, or funded by the Government of West Bengal, the
+        Department of Youth Services and Sports, or any political organization.
+      </p>
+    </Notice>
+
+    <h2>Why We Built This Resource</h2>
+    <p>
+      Online search results around youth allowances in West Bengal often mix up older{' '}
+      <em>Banglar Yuva Sathi</em> rules, manifesto pledges (<em>Yuvashakti</em>), Labour
+      Department’s separate <em>Yuvashree</em> portal, and unverified payment claims. Every fact
+      published on BharosaScheme.online is explicitly labeled as <strong>Confirmed</strong>,{' '}
+      <strong>Announced</strong>, <strong>Proposed</strong>, <strong>Pending</strong>, or{' '}
+      <strong>Superseded</strong> alongside dated references.
+    </p>
+
+    <h2>Editorial Independence &amp; User Safety Standards</h2>
+    <ul>
+      <li>We never replicate government seals, application dashboards, or fake “check status” traps.</li>
+      <li>We never collect Aadhaar numbers, OTPs, bank account numbers, or uploaded documents.</li>
+      <li>Interactive utilities (Eligibility Checker, Benefit Calculator, Document Checklist) execute strictly inside your browser without transmitting form inputs.</li>
+      <li>Hosting and editorial verification remain free for readers; any approved third-party display ads stay strictly separate from editorial guidance.</li>
+      <li>Read about our sources and corrections in the <a href="/en/editorial-policy/">Editorial &amp; Corrections Policy</a>.</li>
+    </ul>
+
+    <h2>Brand Identity (Non-Government Emblem)</h2>
+    <p>The circular youth emblem and Bharosa wordmark below represent our independent editorial publication only:</p>
+    <div class="brand-showcase">
+      <div class="brand-swatch brand-swatch--light">
+        <img src="/brand/logo-dark.webp" alt="Bharosa Scheme Light Logo" width="280" height="75" loading="lazy" decoding="async" />
+        <span>Primary Horizontal Logo (Light Surface)</span>
+      </div>
+      <div class="brand-swatch brand-swatch--dark">
+        <img src="/brand/logo-light.webp" alt="Bharosa Scheme Dark Logo" width="280" height="75" loading="lazy" decoding="async" />
+        <span>Inverted Horizontal Logo (Navy Surface)</span>
+      </div>
+    </div>
+
+    <h2>Direct Contact</h2>
+    <p>
+      To share newly issued West Bengal Government Orders, report corrections, or ask privacy/legal
+      questions, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or submit an inquiry via
+      our <a href="/en/contact/">Contact Us page →</a>
+    </p>
+  </article>
+</BaseLayout>
