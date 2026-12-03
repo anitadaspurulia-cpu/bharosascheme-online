@@ -15,11 +15,11 @@ const keywords = [
 ];
 
 const entries = Object.values(SOURCE_REGISTER);
-const govtPortals = entries.filter((s) => s.type === 'govt-portal');
-const pressSources = entries.filter((s) => s.type !== 'govt-portal');
+const govtPortals = entries.filter((s) => s.type === 'govt-portal' || s.type === 'govt-notification');
+const pressSources = entries.filter((s) => s.type !== 'govt-portal' && s.type !== 'govt-notification');
 
 const kpis = [
-  { label: 'Verified Official Portals', value: `${govtPortals.length} Govt / NPCI Sites` },
+  { label: 'Verified Official Sources', value: `${govtPortals.length} Govt Portals & GO` },
   { label: 'Primary Dated Press Reports', value: `${pressSources.length} Reports` },
   { label: 'Last Direct Check', value: formatDisplayDate(REVIEW_DATE, lang) }
 ];
@@ -50,11 +50,13 @@ const jumps = [
     kpis={kpis}
     jumps={jumps}
   >
-    <Notice variant="pending" lang={lang}>
+    <Notice variant="confirmed" lang={lang} label="Official Portal & Notification Confirmed">
       <p>
-        BharosaScheme.online is a non-government informational site. Submit
-        applications or personal records strictly through verified <code>.gov.in</code> portals or
-        authorized outreach camps.
+        BharosaScheme.online is a non-government informational site. For official rules, check{' '}
+        <a href="https://bharsha.wb.gov.in/" rel="noopener noreferrer external" target="_blank">bharsha.wb.gov.in</a>{' '}
+        and{' '}
+        <a href="https://bharsha.wb.gov.in/SKM_C45826112516080.pdf" rel="noopener noreferrer external" target="_blank">Notification No. 1277 PDF</a>,
+        or contact the official helpdesk (<code>6292248888</code> / <code>bharsha.yss@gmail.com</code>).
       </p>
     </Notice>
 

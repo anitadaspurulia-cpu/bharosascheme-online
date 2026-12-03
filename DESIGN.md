@@ -1,58 +1,74 @@
-# DESIGN.md — Bharosa Scheme Visual System
+# DESIGN.md — Warm Saffron, Burnt Sienna & Cream Design System
 
-**Status:** Approved (Modernized Civic Navy & Terracotta Responsive System, owner-requested `2026-11-25`)
-**Last updated:** 2026-11-26
+Status: **Owner-Approved Visual Redesign (`v0.8.0`)** — Updated per owner direction on 2026-12-03 to closely align with the visual polish, warm cream-and-saffron palette, floating pill navigation, poster-circle hero, cursor spotlight hover physics, and animated connected-line process flow of the live BHARSHA portal (`https://bharsha.wb.gov.in/`), while strictly preserving independent non-government identity (`BharosaScheme.online`).
 
-This file is the single source of truth for visual implementation. Keep `src/styles/global.css` and component styles aligned with these tokens and rules.
+---
 
-## 1. Design Philosophy
+## 1. Visual Identity & Non-Affiliation Rules
 
-Fast, crisp, high-contrast West Bengal civic reference portal (`BharosaScheme.online`). Built for zero-clutter reading speed (`~3.4 kB` gzipped JS) across `320px` low-res mobiles through `1920px` monitors—pairing a purposeful Civic Navy hero band and warm Terracotta action CTAs with pure `#ffffff` elevated content cards over a clean `#f3f6fa` canvas.
+- **Brand:** `BharosaScheme.online` — independent bilingual citizen guide (Bengali primary, English mirror under `/en/`).
+- **No Fake Government Affiliation:** Never display the West Bengal State Emblem, Chief Minister photography, `.gov.in` claims, or fake staff login links (`Official login`). Every button linking to `https://bharsha.wb.gov.in/` or its Notification PDF clearly marks the destination as an external Government portal.
 
-- **Layout:** `1260px` outer container (`--wide`), sticky `60px` single-row header (7 focused nav links above `960px`, compact 2-col drawer below `960px`, collision-free down to `320px`), 2-column Civic Navy hero (`minmax(0, 1fr) 360px` above `1024px`), and 2-column body grid (`minmax(0, 1fr)` main reading column + `300px` utility sidebar above `1080px`, widening to `330px` above `1200px`). Content cards auto-fit available width.
-- **Elevation & Separation:** Crisp `1px` slate borders (`--line`, `--line-strong`), restrained `6px`–`10px` radius, white card surfaces over the `--paper` canvas with a soft deep shadow, and zero heavy animation or external UI framework overhead.
-- **Sections:** Section headings use a warm tinted band with a `4px` terracotta left rail and no decorative bottom underline.
-- **Motion & Hover:** Subtle `150ms` border/background/color transitions on interactive controls, plus a `2px` card hover lift; disabled cleanly under `prefers-reduced-motion: reduce`.
+---
 
-## 2. Colour Tokens (Civic Navy & Terracotta)
+## 2. Color Palette Tokens (`src/styles/global.css`)
 
-| Token | Value | Use |
-|---|---|---|
-| `--paper` | `#f3f6fa` | Page background canvas |
-| `--surface` | `#ffffff` | Cards, tables, FAQ container, sticky header |
-| `--surface-2` | `#edf2f8` | Row headers, TOC toggle pill, subtle tinted fills |
-| `--navy-950` | `#0b1c33` | Deep civic hero gradient start, footer ground, primary headings |
-| `--navy-900` | `#112947` | Active nav pill, table `thead th`, top card accents, timeline rail |
-| `--navy-800` | `#1a3b64` | Gradient end / secondary dark surfaces |
-| `--line` | `#dce3ec` | Card, table, and divider borders |
-| `--line-strong` | `#b8c4d4` | Inputs, card hover borders |
-| `--ink-900` | `#0f172a` | Body ink |
-| `--ink-700` | `#334155` | Secondary body copy, nav/sidebar links |
-| `--ink-500` | `#526074` | Muted metadata, labels |
-| `--accent-600` | `#c2410c` | Primary terracotta/saffron CTA, active H2 left bar, links |
-| `--accent-700` | `#9a3412` | Hover state for primary buttons & links |
-| `--accent-50` | `#fff4ed` | Warm hover tint on sidebar links, status pills |
-| `--warn-700` | `#92400e` | Announced / Cabinet-cleared badges & notices |
-| `--warn-bg` | `#fffbeb` | Warm notice fill |
-| `--danger-700` | `#b91c1c` | Fraud alert card, pending/ineligible notices |
-| `--danger-bg` | `#fef2f2` | Fraud alert background |
-| `--ok-700` | `#15803d` | Confirmed / eligible status |
-| `--ok-bg` | `#f0fdf4` | Positive confirmation background |
+| Token | Hex / Value | Role |
+| :--- | :--- | :--- |
+| `--paper` | `#fffdf9` | Page warm ivory canvas |
+| `--surface` | `#ffffff` | Card and panel surface |
+| `--surface-2` | `#fff7eb` | Secondary warm cream tint (table alt, soft callout) |
+| `--line` | `#f2e1c9` | Hairline borders and card frames (`bharsha.wb.gov.in` `--line`) |
+| `--line-strong` | `#e4c19a` | Focus and emphasized container borders |
+| `--sienna-950` / `--navy-950` | `#5a2203` | Deep warm ink headings (`bharsha.wb.gov.in` `--ink`) |
+| `--sienna-900` / `--navy-900` | `#7e3103` | Rich burnt sienna (dark bands, ProcessFlow base, Footer base) |
+| `--sienna-800` / `--navy-800` | `#a84305` | Secondary warm sienna stop (`--navy`) |
+| `--burnt-700` / `--accent-700` | `#b24705` | Warm burnt-orange text links & hover emphasis (AA contrast, zero underlines) |
+| `--burnt-600` / `--accent-600` | `#cc5406` | Saturated saffron-orange circles, dots, accents |
+| `--burnt-500` / `--accent-500` | `#e06a12` | Bright tangerine CTA highlight stop |
+| `--saffron-500` | `#ffbb02` | Marigold halo ring, meter, and active workflow accent |
+| `--saffron-300` | `#fce400` | Bright lemon-saffron highlight stop |
+| `--saffron-50` | `#fff8eb` | Clean warm off-white hover tint |
+| `--ink-900` | `#5a2203` | Primary heading ink |
+| `--ink-700` | `#4b3a2e` | Primary body paragraph text |
+| `--ink-500` | `#7a6656` | Secondary warm caption text |
+
+Semantic feedback tokens (`--ok-*`, `--warn-*`, `--danger-*`, `--teal-700`) preserve >= 4.5:1 WCAG AA contrast across light cards and dark sienna containers.
+
+---
 
 ## 3. Typography
 
-- **Dual Script Stack (`bn-IN`):** `'Inter', 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif` — Inter keeps Latin words and numerals crisp while Bengali glyphs fall back to Hind Siliguri; article copy uses `17px`, `1.76` line-height, and a `72ch` measure.
-- **English (`en-IN`):** `'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif` — `16.5px` article copy, `1.68` line-height, and a `72ch` measure.
-- **Headings:** `h1` `clamp(23px, 2.8vw, 36px)` (`700`), `h2.sec-h` `clamp(20px, 2.2vw, 24px)` (`700`, warm tinted band with a `4px` `--accent-600` left rail and no bottom underline), card `h3` `18px` (`600`).
+- **Bengali UI & Body:** `Noto Sans Bengali` (`@fontsource/noto-sans-bengali` 400, 500, 600, 700), `line-height: 1.72` for clean conjunct legibility.
+- **Latin & Numerals:** `Plus Jakarta Sans` (`@fontsource/plus-jakarta-sans` 400–700), `tabular-nums` for amounts (`₹1,500`, `₹2,000`, `₹90,000`), dates, and Notification numbers.
+- **Heading Scale:** Responsive `clamp(...)` sizing (`h1`: `clamp(1.65rem, 3.2vw, 2.5rem)`, `h2`: `clamp(1.22rem, 1.9vw, 1.55rem)`), `font-weight: 700`, `--sienna-950` on light canvas and `#ffffff` on dark sienna bands.
 
-## 4. Core Components
+---
 
-- **Header:** Sticky `60px` single-row bar with updated navy/saffron monogram, English-labeled 7-link nav on both locales with `#112947` active pill, responsive `বাংলা / English` (`বাং / EN` below `440px`) switcher, and compact 2-column mobile drawer with `44px` menu targets.
-- **Hero Band:** Deep Civic Navy gradient (`#0b1c33` → `#1c3f6e`) with light breadcrumbs, amber status eyebrow pill, white `h1`, `.lede`, primary Saffron/White action CTAs, inline date metadata, a frosted right-column **Key Scheme Snapshot** card with six compact label/value rows, and rounded section jump chips.
-- **Sidebar (sticky from `1080px`):** `300px` at compact desktop widths, expanding to `330px` above `1200px`; contains the at-a-glance summary, fraud warning, guides, and official portals.
-- **Homepage Cards:** Payout cards sit before the reference tables. Applicant-path cards follow the section on older allowance reports. Card bodies use white surfaces, `10px` radius, soft shadow, `18px` headings, and pill-style actions. The primary payout card uses a navy gradient with an amber amount.
-- **Footer:** Contrasting dark `--navy-950` footer (`3px` top accent) matching the civic header/hero framing.
+## 4. Key Layout & Signature Component Patterns
 
-## 5. Accessibility & Performance Budget
+### Floating Glass Pill Header (`Header.astro`)
+- Sticky wrapper (`top: 10px`) enclosing a floating rounded `.hdr__bar` (`border-radius: 20px`, `background: rgba(255, 255, 255, 0.94)`, `backdrop-filter: blur(18px)`, `border: 1px solid var(--line)`, warm shadow `0 16px 40px -24px rgba(126, 49, 3, 0.42)`).
+- Compact brand mark (`Bharosa Scheme`) + single-row pill links with warm `#fff5dc` hover and `--sienna-900` active pill + compact burnt-orange gradient `"Apply Online ↗"` pill linking `https://bharsha.wb.gov.in/`.
+- Responsive mobile drawer (`<= 960px`) and 320px collision safety.
 
-- Zero heavy JS libraries, skip link first (`a.skip`), `:focus-visible` high-contrast outline (`--accent-500`), WCAG 2.2 AA contrast across dark hero and light cards, `44px` primary touch targets, `overflow-wrap: anywhere` inside narrow content, and zero AdSense/WhatsApp overlay spam.
+### Poster-Circle Hero & Notification PDF Banner (`GuideShell.astro` + `HomeGuide.astro`)
+- Light ivory-white hero canvas (`linear-gradient(180deg, #ffffff 0%, #fffaf2 100%)`) with a right-anchored 3-stop radiant saffron polka-dot poster circle (`#e36a12 -> #cc5406 -> #b24705`, `::before`) ringed by `#ffbb02` saffron and `#ffffff` concentric borders, plus subtle bottom-left polka dot accent (`::after`).
+- High-contrast **Notification No. 1277 PDF link box** (`.notice-link`) with subtle pulse indicator (`@keyframes nlpulse`) linking directly to `https://bharsha.wb.gov.in/SKM_C45826112516080.pdf`.
+- Bright burnt-orange primary CTAs (`linear-gradient(135deg, #e06a12 0%, #b84905 100%)`) opening `https://bharsha.wb.gov.in/`, clean non-underlined inline text links (`font-weight: 600; color: #b24705`, subtle warm hover tint), and an orbiting conic-gradient **Payout Summary Card** (`.bcard` in bright `#d25a0a -> #b24705 -> #883503`).
+
+### Card Hover & Cursor Spotlight Physics (`.fx`)
+- Interactive cards (`.fx`, `.tier-card`, `.track-card`, `.rule-card`, `.s-card`, `.t-item`, `.content-card`) lift smoothly (`translateY(-4px)`), reveal a top orange-gold accent bar (`scaleX(.18 -> 1)`), rotate/scale `.ico` badges (`rotate(-8deg) scale(1.1)`), and track pointer coordinates (`--mx`, `--my`) in `BaseLayout.astro` to render a `260px` warm saffron radial cursor glow (`::after`).
+
+### Animated Connected-Line "How It Works" (`ProcessFlow.astro`)
+- Dark burnt-sienna band (`#7e3103` -> `#5a2203`) displaying 4 official GO 1277 workflow stages (`Online / Apnar Sarkar Entry`, `Verification`, `Recommended List`, `Monthly Aadhaar DBT`).
+- Desktop (`> 1000px`): Horizontal progress `.track` behind the 4 circular `.node` badges with glowing `.fill` bar and terminal beacon dot; collapses to a vertical left rail on `<= 1000px`.
+- Interactive JS behavior: auto-advances active step (`1 -> 2 -> 3 -> 4`) on a gentle timer, highlights completed (`.done`) and active (`.now`) nodes/cards, and **immediately pauses and fills the connecting line up to whichever step card the user hovers or focuses**.
+
+---
+
+## 5. Accessibility, Motion & Verification Guardrails
+
+- **Contrast:** Breadcrumbs, eyebrows, `.lede`, `.meta`, and `.hero-cta-note` inside `.intro-band` use dark espresso/sienna ink (`#4b3a2e`, `#421d08`, `#a84305`) on light cream (`#fff8ec`); dark bands (`.process-band`, `.kpi-panel`, `Footer`) use crisp `#ffffff` and `#ffbb02`/`#fde68a` highlights (`>= 4.5:1`).
+- **Reduced Motion:** `@media (prefers-reduced-motion: reduce)` stops `.bcard` rotation, `.glass-chip` bobbing, `.notice-link` pulse, `.fx` lift, and freezes `ProcessFlow` statically with all 4 steps illuminated.
+- **Zero Horizontal Overflow:** Verified across `320px`, `375px`, `768px`, `1265px`, `1440px`, and `1920px`.

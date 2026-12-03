@@ -8,9 +8,9 @@ import { REVIEW_DATE } from '@/data/scheme';
 import { SITE } from '@/config/site';
 
 const lang = 'en' as const;
-const title = 'Bharosa Benefit Calculator — 15-Month Phase 1 & Proposed Tier';
+const title = 'BHARSHA Benefit Calculator — Up to 5 Years & Monthly Tiers';
 const description =
-  'Calculate estimated Bharosa Scheme stipends across Graduate/ITI (Rs 2,000/mo) and Non-Graduate (Rs 1,500/mo) tiers for the 15-month Phase-1 window.';
+  'Calculate estimated BHARSHA stipends across Graduate/Govt ITI (Rs 2,000/mo) and Madhyamik/Non-Graduate (Rs 1,500/mo) tiers for 1 to 60 months (up to 5 years per GO 1277).';
 
 const pageUrl = `${SITE.url}/en/benefit-calculator/`;
 const jsonLd = [
@@ -31,9 +31,9 @@ const jsonLd = [
 ];
 
 const kpis = [
-  { label: 'Graduate / Govt ITI', value: 'Rs 2,000/mo (Rs 30,000 / 15m)' },
-  { label: 'Eligible Non-Graduate', value: 'Rs 1,500/mo (Rs 22,500 / 15m)' },
-  { label: 'Phase-1 Window', value: 'Jan 2027 – Mar 2028' }
+  { label: 'Graduate / Govt ITI', value: 'Rs 2,000/mo (Rs 1,20,000 / 5 yrs)' },
+  { label: 'Madhyamik / Non-Grad', value: 'Rs 1,500/mo (Rs 90,000 / 5 yrs)' },
+  { label: 'Max Duration (GO 1277)', value: 'Up to 5 years (60 mos)' }
 ];
 
 const jumps = [
@@ -55,8 +55,8 @@ const jumps = [
 >
   <GuideShell
     lang={lang}
-    heading="Bharosa Scheme Benefit Calculator"
-    lede="Compare Phase-1 monthly and multi-month stipend projections (January 2027 – March 2028, 15 months) separately from proposed FY 2028–29 revisions."
+    heading="BHARSHA Scheme Benefit Calculator"
+    lede="Project monthly and cumulative stipends from 1 to 60 months (up to the 5-year limit in Notification No. 1277/DYS/1S-03/2026), keeping proposed FY 2028–29 revisions separate."
     breadcrumbs={[
       { href: '/en/', label: 'Home' },
       { href: '/en/tools/', label: 'Tools' },
@@ -81,19 +81,19 @@ const jumps = [
         </thead>
         <tbody>
           <tr>
-            <th scope="row">Full 15-month comparison</th>
-            <td>15 months across both tiers (<StatusBadge status="announced" lang={lang} />)</td>
-            <td>Rs 30,000 (Graduate/ITI) vs Rs 22,500 (Non-Graduate) — Rs 7,500 cumulative difference</td>
+            <th scope="row">Full 5-year (60-month) maximum</th>
+            <td>60 months across both tiers (<StatusBadge status="confirmed" lang={lang} />)</td>
+            <td>Rs 1,20,000 (Graduate/ITI) vs Rs 90,000 (Madhyamik/Non-Graduate)</td>
           </tr>
           <tr>
-            <th scope="row">Partial term before job or turning 45</th>
-            <td>Set Months to 7</td>
-            <td>Rs 14,000 (Graduate/ITI) or Rs 10,500 (Non-Graduate) prior to biweekly stoppage</td>
+            <th scope="row">15-month Phase-1 comparison</th>
+            <td>Set Months to 15</td>
+            <td>Rs 30,000 (Graduate/ITI) or Rs 22,500 (Non-Graduate)</td>
           </tr>
           <tr>
-            <th scope="row">Comparing unratified FY 2028–29 pledge</th>
+            <th scope="row">Comparing unratified FY 2028–29 briefing figure</th>
             <td>Tick proposed 12-month toggle (<StatusBadge status="proposed" lang={lang} />)</td>
-            <td>Displays announced and proposed figures on separate cards without combining guarantees</td>
+            <td>Displays GO 1277 notified amounts separately from proposed briefing figures</td>
           </tr>
         </tbody>
       </table>
@@ -101,9 +101,9 @@ const jumps = [
 
     <h2 class="sec-h" id="controls-guide">Calculator Controls Explained</h2>
     <ul>
-      <li><strong>Tier selector:</strong> Switches instantly between Rs 2,000/month (Graduates &amp; govt vocational/ITI holders) and Rs 1,500/month (Madhyamik/HS non-graduates).</li>
-      <li><strong>Month count (1–15):</strong> Models shorter enrollment spans within the January 2027 – March 2028 initial window.</li>
-      <li><strong>Proposed FY 2028–29 checkbox:</strong> Optional toggle separating later Rs 3,000 / Rs 2,000 projections from currently announced payouts.</li>
+      <li><strong>Tier selector:</strong> Switches instantly between Rs 2,000/month (Graduates &amp; undergoing/completed Govt ITI course) and Rs 1,500/month (Madhyamik/equivalent non-graduates).</li>
+      <li><strong>Month count (1–60):</strong> Models any duration up to the 5-year (60-month) maximum period in Notification 1277 starting January 2027.</li>
+      <li><strong>Proposed FY 2028–29 checkbox:</strong> Optional toggle separating later Rs 3,000 / Rs 2,000 briefing projections (not part of GO 1277) from notified payouts.</li>
     </ul>
 
     <div class="content-card">
@@ -116,6 +116,6 @@ const jumps = [
       </p>
     </div>
 
-    <SourceList lang={lang} ids={['indian_express_2026_11_23', 'eisamay_2026_11_23', 'etv_bharat_2026_11_23']} />
+    <SourceList lang={lang} ids={['wb_bharsha_notification_1277', 'wb_bharsha_portal', 'indian_express_2026_11_23']} />
   </GuideShell>
 </BaseLayout>

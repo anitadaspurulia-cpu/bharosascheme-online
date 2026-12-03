@@ -20,7 +20,7 @@ const keywords = [
 const kpis = [
   { label: 'Verified Questions', value: `${FAQS.en.length} Core FAQs` },
   { label: 'Last Fact Check', value: formatDisplayDate(REVIEW_DATE, lang) },
-  { label: 'Source Basis', value: '23 Nov 2026 Cabinet' }
+  { label: 'Source Basis', value: 'GO 1277 & bharsha.wb.gov.in' }
 ];
 
 const jumps = [
@@ -49,11 +49,12 @@ const jumps = [
     kpis={kpis}
     jumps={jumps}
   >
-    <Notice variant="announced" lang={lang}>
+    <Notice variant="confirmed" lang={lang} label="Verified Against GO 1277 & bharsha.wb.gov.in">
       <p>
-        Every answer below reflects the 23 November 2026 Cabinet briefing and primary reporting.
-        Pending items — such as any formal income ceiling — will be updated once the Youth Welfare
-        Department publishes the official Government Order (GO).
+        Every answer below is verified against Official Notification{' '}
+        <a href="https://bharsha.wb.gov.in/SKM_C45826112516080.pdf" rel="noopener noreferrer external" target="_blank">1277/DYS/1S-03/2026</a>,{' '}
+        <a href="https://bharsha.wb.gov.in/" rel="noopener noreferrer external" target="_blank">bharsha.wb.gov.in</a>,
+        and primary Cabinet reporting.
       </p>
     </Notice>
 
@@ -63,8 +64,8 @@ const jumps = [
     <div class="content-card" id="next-tools">
       <h3>Verify Your Own Profile Locally</h3>
       <p>
-        Use our private browser-only utilities to evaluate Cabinet criteria, project Phase-1 stipends,
-        and organize readiness paperwork without sharing personal numbers.
+        Use our private browser-only utilities to evaluate DOB (01.01.2027) and all 7 GO criteria,
+        project up to 5-year payouts, and organize paperwork without sharing personal IDs.
       </p>
       <p style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:0;">
         <a class="btn-link" href="/en/eligibility-checker/">Open Eligibility Checker</a>
@@ -76,7 +77,7 @@ const jumps = [
     <div id="sources">
       <SourceList
         lang={lang}
-        ids={['indian_express_2026_11_23', 'the_hindu_2026_11_23', 'eisamay_2026_11_23', 'etv_bharat_2026_11_23']}
+        ids={['wb_bharsha_notification_1277', 'wb_bharsha_portal', 'indian_express_2026_11_23', 'etv_bharat_2026_11_23']}
       />
     </div>
   </GuideShell>

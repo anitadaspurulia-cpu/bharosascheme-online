@@ -1,0 +1,452 @@
+---
+import { SOURCE_REGISTER } from '@/data/scheme';
+import { type Lang } from '@/i18n/ui';
+
+interface Props {
+  lang: Lang;
+  headingId?: string;
+}
+
+const { lang, headingId = 'how-it-works-flow' } = Astro.props;
+const bn = lang === 'bn';
+
+const steps = bn
+  ? [
+      {
+        num: '১',
+        title: 'অনলাইন বা আপনার সরকার আবেদন',
+        body: 'সরকারি পোর্টাল bharsha.wb.gov.in (চালু হলে) অথবা আপনার সরকার / দুয়ারে সরকার ক্যাম্পে ফর্ম ও স্ব-ঘোষণা জমা।',
+        meta: 'বিজ্ঞপ্তি নং 1277 · ধারা C'
+      },
+      {
+        num: '২',
+        title: 'আবেদন ও নথি যাচাই',
+        body: 'বয়স (০১.০১.২০২৭ অনুযায়ী ২১–৪৫), শিক্ষাগত যোগ্যতা (ITI সহ), ভোটার তালিকা (SIR ২০২৬/CAA) ও ব্যাঙ্ক তথ্য ফিল্ড ও অনলাইন যাচাই।',
+        meta: 'যাচাই ও ডুপ্লিকেট পরীক্ষা'
+      },
+      {
+        num: '৩',
+        title: 'দাপ্তরিক সুপারিশ ও অনুমোদন',
+        body: 'SDO / কর্পোরেশন / জয়েন্ট ডিরেক্টর (কলকাতা) সুপারিশের পর যুব কল্যাণ ও ক্রীড়া দপ্তরের চূড়ান্ত যোগ্য তালিকা প্রস্তুত।',
+        meta: 'বিজ্ঞপ্তি নং 1277 · ধারা D'
+      },
+      {
+        num: '৪',
+        title: 'নিজস্ব ব্যাঙ্ক অ্যাকাউন্টে DBT',
+        body: 'অনুমোদনের পর আধার-সংযুক্ত নিজস্ব একক সেভিংস অ্যাকাউন্টে সরাসরি প্রতি মাসে ₹১,৫০০ বা ₹২,০০০ (সর্বোচ্চ ৫ বছর)।',
+        meta: '১ জানুয়ারি ২০২৭ থেকে কার্যকর'
+      }
+    ]
+  : [
+      {
+        num: '1',
+        title: 'Apply Online or at Camps',
+        body: 'Submit application with self-declaration on bharsha.wb.gov.in (once public link opens) or at Apnar Sarkar / Govt facilitation camps.',
+        meta: 'Notification 1277 · Sec C'
+      },
+      {
+        num: '2',
+        title: 'Field & Eligibility Verification',
+        body: 'Officers verify age (21–45 on 01.01.2027), Madhyamik / Graduation / Govt ITI records, Electoral Roll (SIR 2026), and family cap.',
+        meta: 'Online + Field Check'
+      },
+      {
+        num: '3',
+        title: 'Recommending Authority List',
+        body: 'SDO, Corporation Commissioner, or Joint Director (Kolkata) recommends eligible lists to the Youth Welfare & Sports Dept.',
+        meta: 'Notification 1277 · Sec D'
+      },
+      {
+        num: '4',
+        title: 'Direct Monthly Aadhaar DBT',
+        body: 'Approved youths receive ₹1,500 or ₹2,000 per month directly in their own single Aadhaar-seeded bank account (up to 5 years).',
+        meta: 'Effective 1 January 2027'
+      }
+    ];
+---
+<section class="process-band" aria-labelledby={headingId}>
+  <div class="process-head">
+    <div>
+      <span class="process-pill">
+        {bn ? 'সরকারি কার্যপ্রণালী · GO 1277' : 'Official Workflow · GO 1277'}
+      </span>
+      <h2 id={headingId} class="process-title">
+        {bn
+          ? 'কীভাবে ভাতা পাবেন — আবেদন থেকে ব্যাঙ্কে DBT পর্যন্ত ৪টি ধাপ'
+          : 'How BHARSHA Works — From Application to Monthly Bank DBT'}
+      </h2>
+      <p class="process-sub">
+        {bn
+          ? 'যেকোনো ধাপের কার্ডে মাউস রাখুন বা ট্যাপ করুন — সংযোগকারী লাইন ও ধাপের বিবরণ সঙ্গে সঙ্গে বদলাবে।'
+          : 'Hover or focus any step card below to pause the automatic progression and trace the official workflow line.'}
+      </p>
+    </div>
+    <a
+      class="process-portal"
+      href={SOURCE_REGISTER.wb_bharsha_portal.url}
+      target="_blank"
+      rel="noopener noreferrer external"
+    >
+      {bn ? 'সরকারি পোর্টাল bharsha.wb.gov.in ↗' : 'Official Portal bharsha.wb.gov.in ↗'}
+    </a>
+  </div>
+
+  <div class="flow" data-process-flow data-steps={steps.length}>
+    <div class="flow-track" aria-hidden="true">
+      <div class="flow-fill"></div>
+    </div>
+
+    <ol class="flow-steps">
+      {steps.map((step, i) => (
+        <li
+          class={i === 0 ? 'flow-step now' : 'flow-step'}
+          data-step={i}
+          tabindex="0"
+        >
+          <div class="flow-node" aria-hidden="true">
+            {i === 0 && (
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+            )}
+            {i === 1 && (
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                <polyline points="8 11 10.5 13.5 14.5 9" />
+              </svg>
+            )}
+            {i === 2 && (
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
+            )}
+            {i === 3 && (
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2" />
+                <line x1="2" y1="10" x2="22" y2="10" />
+                <circle cx="17" cy="14.5" r="1.5" />
+              </svg>
+            )}
+            <b>{step.num}</b>
+          </div>
+
+          <div class="flow-card">
+            <span class="flow-meta">{step.meta}</span>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .process-band {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(155deg, #9c3d04 0%, #7e3103 100%);
+    color: #ffffff;
+    border-radius: 24px;
+    padding: clamp(22px, 3vw, 32px);
+    margin: var(--space-5) 0 var(--space-6);
+    border: 1px solid rgba(255, 187, 2, 0.36);
+    box-shadow: 0 24px 48px -22px rgba(126, 49, 3, 0.56);
+    isolation: isolate;
+  }
+  .process-band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(50% 60% at 15% 20%, rgba(255, 187, 2, 0.22), transparent 70%),
+      radial-gradient(50% 60% at 85% 80%, rgba(255, 140, 30, 0.32), transparent 70%);
+    pointer-events: none;
+  }
+  .process-head {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px 18px;
+    margin-bottom: 26px;
+  }
+  .process-pill {
+    display: inline-block;
+    font-family: var(--font-latin);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: rgba(255, 187, 2, 0.16);
+    border: 1px solid rgba(255, 187, 2, 0.42);
+    color: #fce400;
+    margin-bottom: 8px;
+  }
+  .process-title {
+    margin: 0 0 6px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #ffffff;
+    font-size: clamp(19px, 2.2vw, 24px);
+    line-height: 1.3;
+  }
+  .process-sub {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.84);
+    font-size: 14px;
+    max-width: 60ch;
+    line-height: 1.55;
+  }
+  .process-portal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 9px 15px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #fce400 0%, #ffbb02 100%);
+    border: 1px solid #ffbb02;
+    color: #5a2203;
+    font-family: var(--font-latin);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 12px 24px -10px rgba(255, 187, 2, 0.65);
+    transition: transform var(--ease), filter var(--ease);
+  }
+  .process-portal:hover {
+    filter: brightness(1.06);
+    color: #5a2203;
+    transform: translateY(-2px);
+    text-decoration: none;
+  }
+
+  .flow {
+    position: relative;
+    z-index: 2;
+    --pct: 0%;
+  }
+  .flow-track {
+    position: absolute;
+    left: 27px;
+    top: 34px;
+    bottom: 34px;
+    width: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    z-index: 1;
+  }
+  .flow-fill {
+    position: relative;
+    width: 100%;
+    height: var(--pct, 0%);
+    border-radius: inherit;
+    background: linear-gradient(180deg, #ffbb02 0%, #fce400 100%);
+    box-shadow: 0 0 16px rgba(255, 187, 2, 0.8);
+    transition:
+      height 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+      width 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .flow-fill::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow:
+      0 0 0 5px rgba(255, 187, 2, 0.36),
+      0 0 18px rgba(255, 187, 2, 1);
+  }
+
+  .flow-steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    position: relative;
+    z-index: 2;
+  }
+  .flow-step {
+    position: relative;
+    margin: 0;
+    padding-left: 74px;
+    cursor: pointer;
+    outline: none;
+  }
+  .flow-node {
+    position: absolute;
+    left: 0;
+    top: 16px;
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    color: rgba(255, 255, 255, 0.72);
+    display: grid;
+    place-items: center;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition:
+      transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color 0.45s ease,
+      background 0.45s ease,
+      color 0.45s ease,
+      box-shadow 0.45s ease;
+  }
+  .flow-node b {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font-family: var(--font-latin);
+    font-size: 11px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease;
+  }
+  .flow-card {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 18px;
+    padding: 18px 16px;
+    transition:
+      transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 0.45s ease,
+      border-color 0.45s ease,
+      box-shadow 0.45s ease;
+  }
+  .flow-meta {
+    display: inline-block;
+    font-family: var(--font-latin);
+    font-size: 11px;
+    font-weight: 700;
+    color: #fce400;
+    margin-bottom: 5px;
+  }
+  .flow-card h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    line-height: 1.38;
+    color: #ffffff;
+  }
+  .flow-card p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.56;
+    color: rgba(255, 255, 255, 0.86);
+  }
+
+  .flow-step.done .flow-node {
+    border-color: rgba(255, 187, 2, 0.62);
+    background: rgba(255, 187, 2, 0.16);
+    color: #ffffff;
+  }
+  .flow-step.done .flow-node b {
+    background: #ffbb02;
+    color: #5a2203;
+    border-color: #ffbb02;
+  }
+  .flow-step.done .flow-card {
+    background: rgba(255, 255, 255, 0.11);
+    border-color: rgba(255, 187, 2, 0.35);
+  }
+
+  .flow-step.now .flow-node,
+  .flow-step:focus-visible .flow-node {
+    background: linear-gradient(135deg, #fce400 0%, #ffbb02 100%);
+    border-color: transparent;
+    color: #7e3103;
+    transform: translateY(-4px) scale(1.08);
+    box-shadow:
+      0 0 0 8px rgba(255, 187, 2, 0.18),
+      0 18px 34px -12px rgba(255, 187, 2, 0.9);
+  }
+  .flow-step.now .flow-node b,
+  .flow-step:focus-visible .flow-node b {
+    background: #ffffff;
+    color: #a84305;
+    border-color: #ffffff;
+  }
+  .flow-step.now .flow-card,
+  .flow-step:focus-visible .flow-card {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 187, 2, 0.72);
+    transform: translateY(-5px);
+    box-shadow: 0 22px 42px -20px rgba(74, 28, 3, 0.65);
+  }
+
+  @media (min-width: 820px) {
+    .flow-track {
+      left: 12.5%;
+      right: 12.5%;
+      top: 37px;
+      bottom: auto;
+      width: auto;
+      height: 4px;
+    }
+    .flow-fill {
+      width: var(--pct, 0%);
+      height: 100%;
+      background: linear-gradient(90deg, #ffbb02 0%, #fce400 100%);
+    }
+    .flow-fill::after {
+      bottom: auto;
+      left: auto;
+      right: -6px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .flow-steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+    .flow-step {
+      padding-left: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .flow-node {
+      position: relative;
+      left: auto;
+      top: auto;
+      margin: 0 auto 18px;
+      width: 78px;
+      height: 78px;
+      border-radius: 24px;
+    }
+    .flow-card {
+      width: 100%;
+      flex: 1 1 auto;
+    }
+  }
+</style>

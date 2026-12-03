@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import GuideShell from '@/components/GuideShell.astro';
 import Notice from '@/components/Notice.astro';
+import ProcessFlow from '@/components/ProcessFlow.astro';
 import StatusBadge from '@/components/StatusBadge.astro';
 import FAQ, { type FAQItem } from '@/components/FAQ.astro';
 import SourceList from '@/components/SourceList.astro';
@@ -20,11 +21,13 @@ const keywords = [
 const verification = scheme.timeline.find((event) => event.id === 'verification');
 const portal = scheme.applicationChannels.officialPortalUrl;
 const kpis = [
-  { label: 'Existing-record verification', value: verification?.dateLabel[lang] ?? '' },
-  { label: 'Dedicated application portal', value: portal.value ? 'Official link published' : 'Official link awaited' }
+  { label: 'Official BHARSHA portal', value: portal.value ? 'bharsha.wb.gov.in' : 'Awaited' },
+  { label: 'Public online apply link', value: 'To be announced by Dept' },
+  { label: 'Existing-record verification', value: verification?.dateLabel[lang] ?? '' }
 ].filter(({ value }) => value);
 
 const jumps = [
+  { href: '#workflow', label: '4-Step Flow' },
   { href: '#which-track', label: 'Decision Table' },
   { href: '#old-applicants', label: 'Existing Applicants' },
   { href: '#new-applicants', label: 'New Applicants' },
@@ -33,6 +36,7 @@ const jumps = [
 ];
 
 const toc = [
+  { id: 'workflow', label: 'How BHARSHA Works (4-Step Connected Process)' },
   { id: 'which-track', label: 'Which Process Applies to You? (4 Scenarios)' },
   { id: 'old-applicants', label: '1. If You Previously Applied Under Banglar Yuva Sathi' },
   { id: 'new-applicants', label: '2. New Applicants or Dropped Candidates' },
@@ -46,8 +50,8 @@ const applyFaqs: FAQItem[] = [
     a: 'No duplicate form is required per Cabinet briefings. Around 54 lakh existing digitized records are under scrutiny through 31 December 2026, with an open chance for applicants who skipped qualification details to update them.'
   },
   {
-    q: 'Has the West Bengal government launched a dedicated Bharosa online apply portal yet?',
-    a: 'As of 25 November 2026, neither wb.gov.in nor sportsandyouth.wb.gov.in has published a standalone Bharosa application URL or downloadable official PDF form. Treat third-party "Apply Now" portals with caution.'
+    q: 'Can applicants use the “Official login” button on bharsha.wb.gov.in to apply?',
+    a: 'No! The “Official login” link (BYS_Admin_Login.aspx) and the Verification mobile app are strictly for Department verification officers. On the homepage under Step 1 (Apply), the Department states: “The application process will be announced by the Department.”'
   },
   {
     q: 'How are newly submitted applications added to the beneficiary list?',
@@ -79,11 +83,13 @@ const applyFaqs: FAQItem[] = [
     kpis={kpis}
     jumps={jumps}
   >
-    <Notice variant="pending" lang={lang} label="Portal Status Note">
+    <Notice variant="announced" lang={lang} label="Portal & Apply Link Status">
       <p>
-        As of 25 November 2026, no dedicated Bharosa online portal URL or official application PDF
-        has been published on <code>.gov.in</code> portals. Never submit Aadhaar or OTPs on third-party
-        sites displaying "Apply Online" buttons.
+        The official portal <a href="https://bharsha.wb.gov.in/" rel="noopener noreferrer external" target="_blank">bharsha.wb.gov.in</a>{' '}
+        and <a href="https://bharsha.wb.gov.in/SKM_C45826112516080.pdf" rel="noopener noreferrer external" target="_blank">Notification No. 1277/DYS/1S-03/2026 PDF</a>{' '}
+        are live — however, <strong>public online registration is NOT open yet</strong> (“The
+        application process will be announced by the Department”). The orange <strong>Official login</strong>{' '}
+        button on the site is strictly for Department officials.
       </p>
     </Notice>
 
@@ -98,6 +104,24 @@ const applyFaqs: FAQItem[] = [
         ))}
       </ol>
     </details>
+
+    <div class="content-card fx">
+      <h3>Official Government Portal &amp; Notification No. 1277</h3>
+      <p>
+        Open the verified Government of West Bengal portal directly, or read the official gazette-style
+        Notification PDF issued on 25 November 2026 before applying.
+      </p>
+      <p style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:0;">
+        <a class="btn-link" href="https://bharsha.wb.gov.in/" rel="noopener noreferrer external" target="_blank">
+          Open Official Portal (bharsha.wb.gov.in) ↗
+        </a>
+        <a class="btn-link btn-link--secondary" href="https://bharsha.wb.gov.in/SKM_C45826112516080.pdf" rel="noopener noreferrer external" target="_blank">
+          Download Notification 1277 (PDF) ↗
+        </a>
+      </p>
+    </div>
+
+    <ProcessFlow lang={lang} headingId="workflow" />
 
     <h2 class="sec-h" id="which-track">Which Process Applies to You?</h2>
     <div class="table-scroll" tabindex="0">
@@ -149,12 +173,14 @@ const applyFaqs: FAQItem[] = [
       Unemployed youth aged 21–45 who never registered earlier—or whose names were missed—should
       confirm baseline rules via our <a href="/en/eligibility-checker/">Eligibility Checker</a>,
       prepare papers with the <a href="/en/document-checklist/">Document Checklist</a> and{' '}
-      <a href="/en/dbt-link/">DBT Aadhaar Link Guide</a>, and apply via{' '}
-      <strong>Apnar Sarkar Apnar Pashe</strong> camps or{' '}
-      <a href="https://cmo.wb.gov.in/" rel="noopener noreferrer external" target="_blank">cmo.wb.gov.in</a>{' '}
-      (CMO/CMRO grievance cell). Applications route to the Youth Welfare Department for 15-day list cycles.
-      (Note: <code>apas.wb.gov.in</code> hosts <em>Amader Para Amader Samadhan</em> camp/grievance
-      services and is not a standalone Bharosa form portal.)
+      <a href="/en/dbt-link/">DBT Aadhaar Link Guide</a>, and review how Section D intake operates:
+      under Section D of Notification 1277, applications received through the{' '}
+      <strong>Apnar Sarkar Apnar Pase</strong> public grievance redressal system (or{' '}
+      <a href="https://cmo.wb.gov.in/" rel="noopener noreferrer external" target="_blank">cmo.wb.gov.in</a>)
+      are examined online by the Department and integrated into the main BHARSHA database. Wait for
+      the dedicated applicant intake announcement on{' '}
+      <a href="https://bharsha.wb.gov.in/" rel="noopener noreferrer external" target="_blank">bharsha.wb.gov.in</a>,
+      or contact the helpdesk at <strong>6292248888</strong> / <strong>bharsha.yss@gmail.com</strong>.
     </p>
 
     <h2 class="sec-h" id="scam-alert">Anti-Fraud Checklist</h2>
@@ -170,7 +196,7 @@ const applyFaqs: FAQItem[] = [
 
     <SourceList
       lang={lang}
-      ids={['indian_express_2026_11_23', 'etv_bharat_2026_11_23', 'eisamay_2026_11_23', 'wb_cmo_portal', 'wb_youth_sports_portal']}
+      ids={['wb_bharsha_portal', 'wb_bharsha_notification_1277', 'wb_cmo_portal', 'wb_youth_sports_portal', 'indian_express_2026_11_23', 'etv_bharat_2026_11_23']}
     />
   </GuideShell>
 </BaseLayout>

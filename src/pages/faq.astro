@@ -20,7 +20,7 @@ const keywords = [
 const kpis = [
   { label: 'যাচাইকৃত প্রশ্নোত্তর', value: `${FAQS.bn.length}টি মূল প্রশ্ন` },
   { label: 'সর্বশেষ তথ্য যাচাই', value: formatDisplayDate(REVIEW_DATE, lang) },
-  { label: 'ভিত্তি', value: '২৩ নভেম্বরের মন্ত্রিসভা সিদ্ধান্ত' }
+  { label: 'ভিত্তি', value: 'বিজ্ঞপ্তি 1277 ও bharsha.wb.gov.in' }
 ];
 
 const jumps = [
@@ -49,11 +49,12 @@ const jumps = [
     kpis={kpis}
     jumps={jumps}
   >
-    <Notice variant="announced" lang={lang}>
+    <Notice variant="confirmed" lang={lang} label="বিজ্ঞপ্তি 1277 ও অফিসিয়াল পোর্টাল ভিত্তিক">
       <p>
-        এই পৃষ্ঠার সমস্ত উত্তর ২৩ নভেম্বর ২০২৬-এ রাজ্য মন্ত্রিসভার ঘোষিত সিদ্ধান্ত ও প্রাথমিক সংবাদ
-        প্রতিবেদনের ভিত্তিতে সংকলিত। যুব কল্যাণ দপ্তরের আনুষ্ঠানিক গেজেট/GO প্রকাশিত হলে অপেক্ষমাণ
-        নিয়মগুলো (যেমন পারিবারিক আয়সীমা) আপডেট করা হবে।
+        এই পৃষ্ঠার সমস্ত উত্তর{' '}
+        <a href="https://bharsha.wb.gov.in/SKM_C45826112516080.pdf" rel="noopener noreferrer external" target="_blank">সরকারি বিজ্ঞপ্তি নং 1277/DYS/1S-03/2026</a>,{' '}
+        <a href="https://bharsha.wb.gov.in/" rel="noopener noreferrer external" target="_blank">bharsha.wb.gov.in</a>{' '}
+        এবং ২৩ নভেম্বরের মন্ত্রিসভা প্রতিবেদনের ভিত্তিতে যাচাইকৃত।
       </p>
     </Notice>
 
@@ -63,8 +64,8 @@ const jumps = [
     <div class="content-card" id="next-tools">
       <h3>নিজের তথ্য যাচাই করতে চান?</h3>
       <p>
-        প্রাথমিক যোগ্যতা, ১৫ মাসের ভাতার হিসাব বা নথি প্রস্তুতি যাচাই করতে আমাদের ব্রাউজার-ভিত্তিক
-        টুলগুলো ব্যবহার করুন — কোনো তথ্য সার্ভারে পাঠানো হয় না।
+        জন্মতারিখ (০১.০১.২০২৭) অনুযায়ী যোগ্যতা, ৫ বছরের ভাতার হিসাব বা নথি প্রস্তুতি যাচাই করতে
+        আমাদের ব্রাউজার-ভিত্তিক টুলগুলো ব্যবহার করুন — কোনো তথ্য সার্ভারে পাঠানো হয় না।
       </p>
       <p style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:0;">
         <a class="btn-link" href="/eligibility-checker/">যোগ্যতা যাচাই টুল</a>
@@ -76,7 +77,7 @@ const jumps = [
     <div id="sources">
       <SourceList
         lang={lang}
-        ids={['indian_express_2026_11_23', 'the_hindu_2026_11_23', 'eisamay_2026_11_23', 'etv_bharat_2026_11_23']}
+        ids={['wb_bharsha_notification_1277', 'wb_bharsha_portal', 'indian_express_2026_11_23', 'etv_bharat_2026_11_23']}
       />
     </div>
   </GuideShell>

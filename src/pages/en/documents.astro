@@ -39,7 +39,7 @@ const docFaqs: FAQItem[] = [
   },
   {
     q: 'Should I rush to get a BDO income certificate right now?',
-    a: 'Primary 23 November 2026 Cabinet briefings did not confirm an income limit or mandatory income certificate yet. Keep standard residence/ID papers ready and watch the formal Youth Welfare GO before applying for new certificates.'
+    a: 'No family income ceiling is prescribed under Notification No. 1277/DYS/1S-03/2026 (25.11.2026). Focus on residence proof, age/education certificates, sole Aadhaar-seeded bank passbook, and SIR 2026 electoral roll / Tribunal / CAA proof.'
   }
 ];
 ---
@@ -63,10 +63,10 @@ const docFaqs: FAQItem[] = [
     kpis={kpis}
     jumps={jumps}
   >
-    <Notice variant="announced" lang={lang}>
+    <Notice variant="confirmed" lang={lang} label="Confirmed Requirements in GO 1277">
       <p>
-        Cabinet briefings highlighted Aadhaar-linked bank accounts plus age and qualification
-        records; exact file formats for upload or camp verification await the formal departmental GO.
+        Per <a href="https://bharsha.wb.gov.in/SKM_C45826112516080.pdf" rel="noopener noreferrer external" target="_blank">Notification No. 1277/DYS/1S-03/2026</a>,
+        eligibility centers on an Aadhaar-seeded bank account held solely in your name, age (as on 01.01.2027) and education/Govt ITI proof, and SIR 2026 electoral roll / Tribunal / CAA documentation.
       </p>
     </Notice>
 
@@ -132,6 +132,6 @@ const docFaqs: FAQItem[] = [
       <FAQ items={docFaqs} lang={lang} title="Documents & Bank Seeding FAQ" />
     </section>
 
-    <SourceList lang={lang} ids={['eisamay_2026_11_23', 'etv_bharat_2026_11_23', 'indian_express_2026_11_23']} />
+    <SourceList lang={lang} ids={['wb_bharsha_notification_1277', 'wb_bharsha_portal', 'eisamay_2026_11_23', 'etv_bharat_2026_11_23']} />
   </GuideShell>
 </BaseLayout>

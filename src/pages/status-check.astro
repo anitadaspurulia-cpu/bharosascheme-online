@@ -40,8 +40,8 @@ const toc = [
 
 const statusFaqs: FAQItem[] = [
   {
-    q: 'অনেক ওয়েবসাইটে “আধার নম্বর দিয়ে ভরসা স্ট্যাটাস চেক করুন” দেখাচ্ছে—এগুলো কি আসল?',
-    a: 'না। ২৫ নভেম্বর ২০২৬ পর্যন্ত পশ্চিমবঙ্গ সরকার ভরসা প্রকল্পের জন্য আলাদা কোনো অনলাইন স্ট্যাটাস পোর্টাল চালু করেনি। তাই কোনো বেসরকারি সাইটে আধার নম্বর, রেজিস্ট্রেশন আইডি বা OTP দেবেন না।'
+    q: 'অনেক ওয়েবসাইটে “আধার নম্বর দিয়ে ভরসা স্ট্যাটাস চেক করুন” বা BHARSHA Verification App ডাউনলোড লিঙ্ক দেখাচ্ছে—এগুলো কি আসল?',
+    a: 'না! bharsha.wb.gov.in পোর্টালে থাকা BYS_Admin_Login.aspx ও BHARSHA Verification Android App শুধুমাত্র সরকারি ভেরিফিকেশন অফিসারদের জন্য (এবং Play Store লিঙ্ক এখনো চালু হয়নি)। সাধারণ আবেদনকারীদের অনলাইন স্ট্যাটাস চেক লিঙ্ক এখনো প্রকাশিত হয়নি — কোনো বেসরকারি সাইটে আধার, OTP বা APK নেবেন না।'
   },
   {
     q: 'yubasathi.wb.gov.in খুলতে গেলে ব্রাউজারে নিরাপত্তা সতর্কতা (SSL error) দেখায় কেন?',
@@ -77,11 +77,15 @@ const statusFaqs: FAQItem[] = [
     kpis={kpis}
     jumps={jumps}
   >
-    <Notice variant="pending" lang={lang} label="স্ট্যাটাস ট্র্যাকার নিয়ে সত্য তথ্য">
+    <Notice variant="announced" lang={lang} label="স্ট্যাটাস পোর্টাল ও অফিসার লগইন সম্পর্কে সত্য তথ্য">
       <p>
-        ২৫ নভেম্বর ২০২৬ পর্যন্ত ‘ভরসা’ প্রকল্পের জন্য স্বতন্ত্র কোনো সরকারি অনলাইন স্ট্যাটাস চেক পোর্টাল
-        ঘোষিত হয়নি। আমাদের সাইটেও কোনো ভুয়া লগইন বা আধার-ট্র্যাকার বক্স রাখা হয়নি। পূর্ববর্তী যুবসাথী
-        তালিকার যাচাই ৩১ ডিসেম্বর ২০২৬ পর্যন্ত চলবে এবং প্রতি ১৫ দিনে যুব কল্যাণ দপ্তর তালিকা হালনাগাদ করবে।
+        অফিসিয়াল পোর্টাল{' '}
+        <a href="https://bharsha.wb.gov.in/" rel="noopener noreferrer external" target="_blank">bharsha.wb.gov.in</a>{' '}
+        চালু হয়েছে, তবে পোর্টালে থাকা <strong>Official login</strong> (<code>BYS_Admin_Login.aspx</code>)
+        এবং <strong>Verification App</strong> শুধুমাত্র দপ্তরের অফিসারদের জন্য। সাধারণ নাগরিকদের
+        আবেদন স্ট্যাটাস দেখার পাবলিক লিঙ্ক এখনো চালু হয়নি — প্রশ্নের জন্য হেল্পলাইন{' '}
+        <a href="tel:+916292248888">6292248888</a> বা{' '}
+        <a href="mailto:bharsha.yss@gmail.com">bharsha.yss@gmail.com</a> ব্যবহার করুন।
       </p>
     </Notice>
 
@@ -112,6 +116,15 @@ const statusFaqs: FAQItem[] = [
           </tr>
         </thead>
         <tbody>
+          <tr>
+            <th scope="row">
+              <a href="https://bharsha.wb.gov.in/" rel="noopener noreferrer external" target="_blank">
+                bharsha.wb.gov.in
+              </a>
+            </th>
+            <td>যুব পরিষেবা ও ক্রীড়া দপ্তর (অফিসিয়াল BHARSHA পোর্টাল)</td>
+            <td>মূল সরকারি BHARSHA পোর্টাল: বিজ্ঞপ্তি নং 1277 PDF, হেল্পলাইন 6292248888 ও অফিসার লগইন; সাধারণ পাবলিক স্ট্যাটাস লিঙ্ক এখনো খোলেনি।</td>
+          </tr>
           <tr>
             <th scope="row">
               <a href="https://sportsandyouth.wb.gov.in/" rel="noopener noreferrer external" target="_blank">
@@ -207,7 +220,7 @@ const statusFaqs: FAQItem[] = [
 
     <SourceList
       lang={lang}
-      ids={['wb_youth_sports_portal', 'wb_portal', 'wb_cmo_portal', 'wb_yubasathi_portal', 'wb_apas_portal', 'wb_employment_bank', 'uidai_myaadhaar', 'npci_portal', 'etv_bharat_2026_11_23']}
+      ids={['wb_bharsha_portal', 'wb_bharsha_notification_1277', 'wb_youth_sports_portal', 'wb_portal', 'wb_cmo_portal', 'wb_yubasathi_portal', 'wb_apas_portal', 'wb_employment_bank', 'uidai_myaadhaar', 'npci_portal']}
     />
   </GuideShell>
 </BaseLayout>

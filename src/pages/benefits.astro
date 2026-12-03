@@ -17,12 +17,15 @@ const keywords = [
   'ভরসা প্রকল্পে কত টাকা দেয়'
 ];
 
-const { benefitTiers, phase1DurationMonths } = scheme;
+const { benefitTiers, maxDurationMonths } = scheme;
 const money = (amount: number) => `₹${amount.toLocaleString('bn-IN')}`;
-const kpis = benefitTiers.tiers.map((tier) => ({
-  label: tier.label[lang],
-  value: `${money(tier.phase1MonthlyInr)} / মাস`
-}));
+const kpis = [
+  ...benefitTiers.tiers.map((tier) => ({
+    label: tier.label[lang],
+    value: `${money(tier.phase1MonthlyInr)} / মাস`
+  })),
+  { label: 'সর্বোচ্চ মেয়াদ (বিজ্ঞপ্তি 1277)', value: `সর্বোচ্চ ${scheme.maxDurationYears.toLocaleString('bn-IN')} বছর (${maxDurationMonths.toLocaleString('bn-IN')} মাস)` }
+];
 
 const jumps = [
   { href: '#why-two-phases', label: 'কেন দুটি পর্যায়' },
@@ -79,10 +82,12 @@ const benefitFaqs: FAQItem[] = [
     kpis={kpis}
     jumps={jumps}
   >
-    <Notice variant="announced" lang={lang}>
+    <Notice variant="confirmed" lang={lang} label="বিজ্ঞপ্তি নং 1277-এ নিশ্চিত ভাতার হার ও ৫ বছরের মেয়াদ">
       <p>
-        প্রথম পর্যায়ের ১৫ মাসের হার (স্নাতক/সরকারি ITI ₹২,০০০ ও নন-গ্র্যাজুয়েট ₹১,৫০০) মন্ত্রিসভায়
-        অনুমোদিত হয়েছে। ২০২৮–২৯ অর্থবর্ষের ₹৩,০০০ ও ₹২,০০০ হার এখনো ভবিষ্যৎ{' '}
+        ২৫ নভেম্বর ২০২৬-এর{' '}
+        <a href="https://bharsha.wb.gov.in/SKM_C45826112516080.pdf" rel="noopener noreferrer external" target="_blank">বিজ্ঞপ্তি নং 1277/DYS/1S-03/2026</a>{' '}
+        অনুযায়ী স্নাতক ও সরকারি ITI (পাঠরত/উত্তীর্ণ) প্রার্থীরা মাসে ₹২,০০০ এবং মাধ্যমিক/নন-গ্র্যাজুয়েটরা মাসে ₹১,৫০০ পাবেন — সর্বোচ্চ{' '}
+        <strong>৫ বছর (৬০ মাস)</strong> পর্যন্ত। ২০২৮–২৯ অর্থবর্ষের ₹৩,০০০ ও ₹২,০০০ হার এখনো{' '}
         <StatusBadge status="proposed" lang={lang} /> পর্যায়।
       </p>
     </Notice>
@@ -108,14 +113,14 @@ const benefitFaqs: FAQItem[] = [
       ২০২৮–২৯ অর্থবর্ষ থেকে প্রতিশ্রুত পূর্ণাঙ্গ হারে যাওয়ার লক্ষ্য নেওয়া হয়েছে।
     </p>
 
-    <h2 class="sec-h" id="tier-table">শ্রেণি অনুযায়ী মাসিক ও ১৫ মাসের মোট ভাতার চার্ট</h2>
+    <h2 class="sec-h" id="tier-table">শ্রেণি অনুযায়ী মাসিক ও সর্বোচ্চ ৫ বছরের মোট ভাতার চার্ট</h2>
     <div class="table-scroll" tabindex="0">
       <table class="info">
         <thead>
           <tr>
             <th scope="col">যোগ্যতা শ্রেণি</th>
-            <th scope="col">প্রথম ১৫ মাস ({scheme.benefitTiers.phase1Window.bn})</th>
-            <th scope="col">১৫ মাসে সর্বোচ্চ মোট</th>
+            <th scope="col">নিশ্চিত মাসিক ভাতা (বিজ্ঞপ্তি 1277)</th>
+            <th scope="col">সর্বোচ্চ ৫ বছরে মোট (৬০ মাস)</th>
             <th scope="col">২০২৮–২৯ থেকে প্রস্তাবিত</th>
           </tr>
         </thead>
@@ -124,7 +129,7 @@ const benefitFaqs: FAQItem[] = [
             <tr>
               <th scope="row">{tier.label[lang]}</th>
               <td><StatusBadge status={tier.statusPhase1} lang={lang} /> {money(tier.phase1MonthlyInr)} / মাস</td>
-              <td><strong>{money(tier.phase1MonthlyInr * phase1DurationMonths)}</strong></td>
+              <td><strong>{money(tier.phase1MonthlyInr * maxDurationMonths)}</strong></td>
               <td><StatusBadge status={tier.statusPhase2} lang={lang} /> {money(tier.phase2ProposedMonthlyInr)} / মাস</td>
             </tr>
           ))}
@@ -132,27 +137,24 @@ const benefitFaqs: FAQItem[] = [
       </table>
     </div>
 
-    <h2 class="sec-h" id="fee-waiver">টাকা ঢোকার দিন (DBT), ফি মকুব ও অন্নপূর্ণা নিয়ম</h2>
+    <h2 class="sec-h" id="fee-waiver">DBT নিয়ম, ফি মকুব ও ভাতা বন্ধ হওয়ার শর্ত (ধারা E)</h2>
     <ul>
       <li>
-        <strong>প্রতি মাসের দ্বিতীয় সপ্তাহে DBT:</strong> {scheme.benefitTiers.disbursementSchedule.bn}{' '}
+        <strong>নিজস্ব একক আধার-সিডেড ব্যাঙ্কে DBT:</strong> {scheme.benefitTiers.disbursementSchedule.bn}{' '}
         (<a href="/documents/">আধার-NPCI ব্যাঙ্ক অ্যাকাউন্ট প্রস্তুতি দেখে নিন</a>)।
       </li>
       <li>
-        <strong>রাজ্য সরকারি চাকরির পরীক্ষার আবেদন ফি মকুব:</strong> ভাতার পাশাপাশি চাকরিপ্রার্থীদের
-        জন্য রাজ্য সরকারি নিয়োগ পরীক্ষার ফর্মের ফি মকুব করার সিদ্ধান্ত ২৩ নভেম্বরের ঘোষণায় অন্তর্ভুক্ত।
+        <strong>মানবিক পেনশন অনুমোদিত ও পরীক্ষার ফি মকুব:</strong> ২৩ নভেম্বরের ব্রিফিংয়ে চাকরির পরীক্ষার ফি মকুবের ঘোষণা ছিল; বিজ্ঞপ্তি 1277-এ মানবিকসহ দিব্যাঙ্গজন ভাতা প্রাপকদেরও যোগ্য রাখা হয়েছে।
       </li>
       <li>
-        <strong>১৫ মাস পূর্ণ হওয়ার আগেই টাকা বন্ধ হতে পারে কখন?</strong> যদি উপভোক্তা চাকরি পান,
-        বয়স ৪৫ বছর পূর্ণ হয় অথবা অন্নপূর্ণা যোজনা (₹৩,০০০) সহ দ্বৈত সুবিধায় ধরা পড়েন, তবে প্রতি
-        ১৫ দিনের পর্যালোচনায় নাম বাদ যাবে (<a href="/eligibility/">যোগ্যতার নিয়ম দেখুন</a>)।
+        <strong>কখন ভাতা বন্ধ বা স্থগিত হতে পারে (ধারা E):</strong> আবেদনকারীকে আত্মপক্ষ সমর্থনের সুযোগ (opportunity of being heard) দিয়ে সরকার ভাতা বন্ধ বা স্থগিত করতে পারে যদি ভাতা ভুল তথ্যে মঞ্জুর হয়ে থাকে বা যোগ্যতার কোনো শর্ত আর পূর্ণ না হয়।
       </li>
     </ul>
 
     <div id="calculator-box" class="content-card">
       <h3>নিজের মাস ও শ্রেণি অনুযায়ী ভাতা হিসাব করুন</h3>
       <p>
-        ১ থেকে ১৫ মাসের প্রাপ্য এবং ২০২৮–২৯ অর্থবর্ষের প্রস্তাবিত হার আলাদাভাবে দেখতে ইন্টারেক্টিভ ভাতা ক্যালকুলেটর খুলুন।
+        ১ থেকে ৬০ মাসের (সর্বোচ্চ ৫ বছর) প্রাপ্য এবং ২০২৮–২৯ অর্থবর্ষের প্রস্তাবিত হার আলাদাভাবে দেখতে ইন্টারেক্টিভ ভাতা ক্যালকুলেটর খুলুন।
       </p>
       <p style="margin-bottom:0;">
         <a class="btn-link" href="/benefit-calculator/">ভাতা ক্যালকুলেটর খুলুন →</a>
@@ -165,7 +167,7 @@ const benefitFaqs: FAQItem[] = [
 
     <SourceList
       lang={lang}
-      ids={['indian_express_2026_11_23', 'the_hindu_2026_11_23', 'eisamay_2026_11_23', 'etv_bharat_2026_11_23']}
+      ids={['wb_bharsha_notification_1277', 'wb_bharsha_portal', 'indian_express_2026_11_23', 'the_hindu_2026_11_23', 'eisamay_2026_11_23', 'etv_bharat_2026_11_23']}
     />
   </GuideShell>
 </BaseLayout>

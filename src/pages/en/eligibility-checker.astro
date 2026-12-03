@@ -31,8 +31,8 @@ const jsonLd = [
 ];
 
 const kpis = [
-  { label: 'Rules Evaluated', value: '6 Cabinet Criteria' },
-  { label: 'Age & Family Limit', value: '21–45 yrs · Max 2/family' },
+  { label: 'Rules Evaluated', value: '7 GO 1277 Criteria' },
+  { label: 'Age Cut-Off & Cap', value: '21–45 on 01.01.2027 · Max 2/family' },
   { label: 'Privacy Mode', value: '100% Client-Side' }
 ];
 
@@ -56,8 +56,8 @@ const jumps = [
 >
   <GuideShell
     lang={lang}
-    heading="Bharosa Scheme Eligibility Checker"
-    lede="Evaluate your profile against the 23 November 2026 Cabinet-announced rules and check whether the Rs 2,000 or Rs 1,500 Phase-1 stipend tier applies — with zero data uploads or Aadhaar/OTP prompts."
+    heading="BHARSHA Scheme Eligibility Checker"
+    lede="Evaluate your Date of Birth (as on 01.01.2027) and all 7 eligibility criteria under Official Notification No. 1277/DYS/1S-03/2026 — zero uploads, no Aadhaar or OTP."
     breadcrumbs={[
       { href: '/en/', label: 'Home' },
       { href: '/en/tools/', label: 'Tools' },
@@ -72,12 +72,13 @@ const jumps = [
 
     <h2 class="sec-h" id="methodology">Understanding Your Checker Output</h2>
     <p>
-      After answering all six prompts above inside your browser, the checker immediately classifies your inputs into one of three operational outcomes:
+      After answering all seven prompts inside your browser, the checker calculates exact age on
+      <code>01.01.2027</code> and classifies your inputs into one of three outcomes:
     </p>
     <ul>
-      <li><strong>Graduate / Govt ITI Tier (Rs 2,000/month):</strong> Shown when residency, 21–45 age, unemployment, and household cap pass with a degree or government ITI/vocational credential selected.</li>
-      <li><strong>Eligible Non-Graduate Tier (Rs 1,500/month):</strong> Shown when all rules pass with Madhyamik or Higher Secondary education selected.</li>
-      <li><strong>Exclusion Flagged:</strong> Lists the specific disqualifying condition — non-WB residency, out-of-range age, below-Madhyamik qualification, active employment, Annapurna Yojana overlap, or household cap filled.</li>
+      <li><strong>Graduate / Govt ITI Tier (Rs 2,000/month):</strong> Shown when all 7 GO rules pass and Graduation or undergoing/completed Govt ITI course is selected.</li>
+      <li><strong>Eligible Non-Graduate Tier (Rs 1,500/month):</strong> Shown when all rules pass with Madhyamik/equivalent education selected (including Manabik/Divyangjan pensioners).</li>
+      <li><strong>Exclusion Flagged:</strong> Identifies any failing clause — non-WB residency, out-of-range age on 01.01.2027, below-Madhyamik qualification, employment/self-employment, Annapurna/other state security pension, 2-per-family cap, or SIR 2026/CAA clause.</li>
     </ul>
 
     <h2 class="sec-h" id="worked-examples">Worked Eligibility Scenarios</h2>
@@ -92,31 +93,32 @@ const jumps = [
         </thead>
         <tbody>
           <tr>
-            <th scope="row">Case A (Graduate / ITI)</th>
-            <td>Age 24, WB resident, Govt ITI diploma, unemployed, not on Annapurna, 0 family recipients</td>
-            <td>Tentatively eligible — Rs 2,000/mo in Phase 1 (up to Rs 30,000 over 15 months)</td>
+            <th scope="row">Case A (Current Govt ITI + Manabik)</th>
+            <td>DOB 2000-05-15, WB resident, undergoing Govt ITI course, unemployed, receives Manabik pension, 0 family applicants, SIR 2026 listed</td>
+            <td>Tentatively eligible — Rs 2,000/mo (GO 1277 explicitly permits Divyangjan pensions &amp; undergoing Govt ITI)</td>
           </tr>
           <tr>
             <th scope="row">Case B (Household Cap)</th>
-            <td>Age 28, Higher Secondary pass, unemployed, but 2 family members already enrolled</td>
-            <td>Ineligible — household cap of 2 simultaneous recipients already reached</td>
+            <td>DOB 1998-03-10, HS pass, unemployed, but 2 family members already enrolled</td>
+            <td>Ineligible — household cap of 2 applicants already reached</td>
           </tr>
           <tr>
-            <th scope="row">Case C (Exclusion Rule)</th>
-            <td>Age 31 graduate receiving Rs 3,000/mo Annapurna Yojana, or applicant aged 46+</td>
-            <td>Ineligible — excluded due to dual-benefit bar or exceeding 45-year upper age cap</td>
+            <th scope="row">Case C (Exclusion / Cut-off)</th>
+            <td>Annapurna Yojana beneficiary, or aged 46 on 01.01.2027, or SIR 2026/CAA clause unmet</td>
+            <td>Ineligible — excluded per Section A(3), A(6), or A(7) of Notification 1277</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <h2 class="sec-h" id="pending-rules">Pending Formal Clarifications</h2>
-    <Notice variant="pending" lang={lang} label="Government Order (GO) Awaited">
+    <h2 class="sec-h" id="pending-rules">What Notification 1277 Clarified</h2>
+    <Notice variant="confirmed" lang={lang} label="Confirmed by GO No. 1277/DYS/1S-03/2026">
       <p>
-        Some third-party blogs claim an annual family income ceiling (Rs 1 lakh), but primary 23
-        November 2026 press briefings and official <code>.gov.in</code> portals have not published
-        a formal Government Order confirming income limits or age cut-off reference dates. This tool
-        honestly marks those areas pending rather than guessing.
+        Notification 1277 (25 Nov 2026) confirmed <strong>01.01.2027</strong> as the age calculation
+        cut-off date, explicitly permitted <strong>Divyangjan pensions (like Manabik)</strong>,
+        included the <strong>SIR 2026 / CAA</strong> condition, and specified{' '}
+        <strong>no family income ceiling</strong>. Final sanction follows departmental field
+        verification.
       </p>
     </Notice>
 
@@ -130,6 +132,6 @@ const jumps = [
       </p>
     </div>
 
-    <SourceList lang={lang} ids={['indian_express_2026_11_23', 'eisamay_2026_11_23', 'etv_bharat_2026_11_23']} />
+    <SourceList lang={lang} ids={['wb_bharsha_notification_1277', 'wb_bharsha_portal', 'indian_express_2026_11_23']} />
   </GuideShell>
 </BaseLayout>

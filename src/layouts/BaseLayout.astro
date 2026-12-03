@@ -59,8 +59,8 @@ const analyticsExcludedPaths = [...pagesWithTools, '/contact/'];
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=youth-2" />
   <link rel="apple-touch-icon" sizes="167x167" href="/apple-touch-icon-167x167.png?v=youth-2" />
   <link rel="apple-touch-icon" sizes="152x152" href="/apple-touch-icon-152x152.png?v=youth-2" />
-  <link rel="mask-icon" href="/safari-pinned-tab.svg?v=youth-2" color="#0b1c33" />
-  <meta name="msapplication-TileColor" content="#0b1c33" />
+  <link rel="mask-icon" href="/safari-pinned-tab.svg?v=youth-2" color="#7e3103" />
+  <meta name="msapplication-TileColor" content="#7e3103" />
   <meta name="msapplication-config" content="/browserconfig.xml?v=youth-2" />
   <link rel="manifest" href="/site.webmanifest?v=youth-2" />
 
@@ -95,5 +95,90 @@ const analyticsExcludedPaths = [...pagesWithTools, '/contact/'];
     <slot />
   </main>
   <Footer lang={lang} />
+
+  <script>
+    (() => {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Cursor-following warm saffron spotlight on .fx cards
+      if (!reducedMotion) {
+        document.querySelectorAll('.fx').forEach((card) => {
+          card.addEventListener('pointermove', (ev) => {
+            const e = ev as PointerEvent;
+            const rect = (card as HTMLElement).getBoundingClientRect();
+            (card as HTMLElement).style.setProperty('--mx', `${e.clientX - rect.left}px`);
+            (card as HTMLElement).style.setProperty('--my', `${e.clientY - rect.top}px`);
+          });
+        });
+      }
+
+      // Interactive connected-line workflow progression & hover control
+      document.querySelectorAll('[data-process-flow]').forEach((flowEl) => {
+        const flow = flowEl as HTMLElement;
+        const steps = Array.from(flow.querySelectorAll<HTMLElement>('[data-step]'));
+        if (!steps.length) return;
+
+        const total = steps.length;
+        let current = 0;
+        let paused = false;
+        let timerId: number | undefined;
+
+        const renderStep = (index: number) => {
+          const clamped = Math.max(0, Math.min(index, total - 1));
+          current = clamped;
+          const pct = total <= 1 ? '0%' : `${(clamped / (total - 1)) * 100}%`;
+          flow.style.setProperty('--pct', pct);
+          steps.forEach((li, k) => {
+            li.classList.toggle('done', k < clamped);
+            li.classList.toggle('now', k === clamped);
+          });
+        };
+
+        if (reducedMotion) {
+          renderStep(total - 1);
+          return;
+        }
+
+        const scheduleNext = () => {
+          window.clearTimeout(timerId);
+          const delay = current === total - 1 ? 3000 : 1850;
+          timerId = window.setTimeout(() => {
+            if (!paused) {
+              renderStep((current + 1) % total);
+            }
+            scheduleNext();
+          }, delay);
+        };
+
+        steps.forEach((li, idx) => {
+          li.addEventListener('mouseenter', () => {
+            paused = true;
+            renderStep(idx);
+          });
+          li.addEventListener('focusin', () => {
+            paused = true;
+            renderStep(idx);
+          });
+          li.addEventListener('click', () => {
+            paused = true;
+            renderStep(idx);
+          });
+        });
+
+        flow.addEventListener('mouseleave', () => {
+          paused = false;
+        });
+        flow.addEventListener('focusout', (ev) => {
+          const e = ev as FocusEvent;
+          if (!e.relatedTarget || !flow.contains(e.relatedTarget as Node)) {
+            paused = false;
+          }
+        });
+
+        renderStep(0);
+        scheduleNext();
+      });
+    })();
+  </script>
 </body>
 </html>

@@ -22,15 +22,15 @@ const nonGradTier = tiers.find((t) => t.id === 'non_graduate')!;
   data-p1-nongrad={String(nonGradTier.phase1MonthlyInr)}
   data-p2-grad={String(gradTier.phase2ProposedMonthlyInr)}
   data-p2-nongrad={String(nonGradTier.phase2ProposedMonthlyInr)}
-  data-phase1-months={String(scheme.phase1DurationMonths)}
+  data-phase1-months={String(scheme.maxDurationMonths)}
 >
   <div>
-    <h2>{bn ? 'ভরসা ভাতা ক্যালকুলেটর (শ্রেণি ও পর্যায় ভিত্তিক)' : 'Bharosa Benefit Estimator (Tier & Phase Aware)'}</h2>
+    <h2>{bn ? 'ভরসা ভাতা ক্যালকুলেটর (সর্বোচ্চ ৫ বছর / ৬০ মাস)' : 'BHARSHA Benefit Estimator (Up to 5 Years / 60 Months)'}</h2>
     {!compact && (
       <p>
         {bn
-          ? '২৩ নভেম্বর ২০২৬-এর মন্ত্রিসভার ঘোষিত হার অনুযায়ী (প্রথম ১৫ মাস ₹২,০০০ / ₹১,৫০০) আনুমানিক হিসাব দেখুন। ২০২৮–২৯ অর্থবর্ষের প্রস্তাবিত হার আলাদাভাবে ‘প্রস্তাবিত’ হিসেবে দেখানো হয়েছে।'
-          : 'Estimate monthly and multi-month assistance using the Cabinet-announced Phase-1 rates (Jan 2027 – Mar 2028). Proposed FY 2028–29 rates are displayed separately and never guaranteed.'}
+          ? '২৫ নভেম্বর ২০২৬-এর সরকারি বিজ্ঞপ্তি নং 1277 অনুযায়ী স্নাতক/সরকারি ITI (₹২,০০০/মাস) ও মাধ্যমিক/নন-গ্র্যাজুয়েট (₹১,৫০০/মাস) শ্রেণিতে সর্বোচ্চ ৫ বছর (৬০ মাস) পর্যন্ত মোট ভাতা হিসাব করুন।'
+          : 'Estimate monthly and cumulative payouts using Official Notification No. 1277 rates (Rs 2,000 / Rs 1,500 per month for up to 5 years / 60 months). Proposed FY 2028–29 briefing figures remain separated.'}
       </p>
     )}
   </div>
@@ -42,30 +42,30 @@ const nonGradTier = tiers.find((t) => t.id === 'non_graduate')!;
         <input type="radio" name="tier" value="graduate_tech" checked />
         <span>
           {gradTier.label[lang]} — <strong>₹{bn ? '২,০০০' : '2,000'}/{bn ? 'মাস' : 'mo'}</strong>{' '}
-          <em class="calc__tag">({bn ? 'ঘোষিত প্রথম পর্যায়' : 'Announced Phase 1'})</em>
+          <em class="calc__tag">({bn ? 'বিজ্ঞপ্তি 1277 নিশ্চিত' : 'Confirmed GO 1277'})</em>
         </span>
       </label>
       <label>
         <input type="radio" name="tier" value="non_graduate" />
         <span>
           {nonGradTier.label[lang]} — <strong>₹{bn ? '১,৫০০' : '1,500'}/{bn ? 'মাস' : 'mo'}</strong>{' '}
-          <em class="calc__tag">({bn ? 'ঘোষিত প্রথম পর্যায়' : 'Announced Phase 1'})</em>
+          <em class="calc__tag">({bn ? 'বিজ্ঞপ্তি 1277 নিশ্চিত' : 'Confirmed GO 1277'})</em>
         </span>
       </label>
     </fieldset>
 
     <div class="calc__row">
       <label class="calc__field">
-        <span>{bn ? 'মাসের সংখ্যা (১–১৫, প্রথম পর্যায়)' : 'Months in Phase 1 (1–15, Jan 2027 – Mar 2028)'}</span>
-        <input type="number" name="months" min="1" max="15" value="15" inputmode="numeric" />
+        <span>{bn ? 'মাসের সংখ্যা (১–৬০ মাস · সর্বোচ্চ ৫ বছর)' : 'Number of months (1–60 · max 5 years)'}</span>
+        <input type="number" name="months" min="1" max="60" value="60" inputmode="numeric" />
       </label>
 
       <label class="calc__check">
         <input type="checkbox" name="includeProposed" />
         <span>
           {bn
-            ? '২০২৮–২৯ অর্থবর্ষের প্রস্তাবিত ১২ মাস আলাদা করে দেখান (সরকারি গেজেট অপেক্ষমাণ)'
-            : 'Also show proposed FY 2028–29 (12 months) separately (proposed, unratified)'}
+            ? 'ব্রিফিংয়ে উল্লিখিত ২০২৮–২৯ প্রস্তাবিত হার আলাদা দেখান (বিজ্ঞপ্তি 1277-এ এখনো যুক্ত হয়নি)'
+            : 'Also show proposed FY 2028–29 briefing rate separately (not yet part of GO 1277)'}
         </span>
       </label>
     </div>
@@ -88,18 +88,18 @@ const nonGradTier = tiers.find((t) => t.id === 'non_graduate')!;
       <ul>
         <li>
           {bn
-            ? 'প্রথম পর্যায় (১৫ মাস: জানুয়ারি ২০২৭ – মার্চ ২০২৮): ২৩ নভেম্বর ২০২৬-এর মন্ত্রিসভার ঘোষণা অনুযায়ী স্নাতক/সরকারি ভোকেশনাল/ITI-তে ₹২,০০০ এবং নন-গ্র্যাজুয়েট ₹১,৫০০/মাস — চূড়ান্ত সরকারি নির্দেশিকা (GO) প্রকাশ সাপেক্ষে।'
-            : 'Phase 1 (15 months, Jan 2027 – Mar 2028): Rs 2,000 (graduates/govt vocational/ITI) and Rs 1,500 (non-graduates) per 23 Nov 2026 Cabinet decision — formal departmental GO awaited.'}
+            ? 'সরকারি বিজ্ঞপ্তি 1277/DYS/1S-03/2026 (২৫.১১.২০২৬): ১ জানুয়ারি ২০২৭ থেকে কার্যকর; স্নাতক ও সরকারি ITI (পাঠরত/উত্তীর্ণ) ₹২,০০০ এবং মাধ্যমিক/নন-গ্র্যাজুয়েট ₹১,৫০০/মাস সর্বোচ্চ ৫ বছর (৬০ মাস) পর্যন্ত।'
+            : 'Notification 1277/DYS/1S-03/2026 (25.11.2026): effective 1 Jan 2027; Rs 2,000 (graduates & Govt ITI trainees/pass-outs) and Rs 1,500 (Madhyamik/non-graduates) per month for up to 5 years (60 months).'}
         </li>
         <li>
           {bn
-            ? '২০২৮–২৯ অর্থবর্ষের হার (₹৩,০০০ ও ₹২,০০০) এখনো কেবল প্রস্তাবিত পর্যায় — তা বর্তমান প্রদেয় হিসেবে ধরা উচিত নয়।'
-            : 'FY 2028–29 rates (Rs 3,000 / Rs 2,000) remain proposed future commitments and are not currently payable.'}
+            ? '২৩ নভেম্বরের মন্ত্রিসভা ব্রিফিংয়ে ১৫ মাসের প্রাথমিক পর্যায় ও ২০২৮–২৯ অর্থবর্ষে ₹৩,০০০ / ₹২,০০০ হারের প্রস্তাব বলা হয়েছিল, যা এখনো বিজ্ঞপ্তি 1277-এ অন্তর্ভুক্ত নয়।'
+            : 'The 23 Nov briefing mentioned a 15-month initial window and FY 2028–29 proposed rates (Rs 3,000 / Rs 2,000), which are not yet included in GO 1277.'}
         </li>
         <li>
           {bn
-            ? 'বয়স ৪৫ পেরোলে, চাকরি পেলে, বা অন্নপূর্ণা যোজনার সুবিধাভোগী হলে ভাতা প্রযোজ্য হবে না। সব হিসাব কেবল আপনার ব্রাউজারে চলে।'
-            : 'Eligibility ceases upon crossing age 45, securing employment, or receiving Annapurna Yojana. All calculations stay strictly in your browser.'}
+            ? 'চাকরি পেলে বা যোগ্যতার কোনো শর্ত ভঙ্গ হলে শুনানির সুযোগ দিয়ে সরকার ভাতা বন্ধ করতে পারে। সব হিসাব কেবল আপনার ব্রাউজারে চলে।'
+            : 'Government may stop support after an opportunity of being heard if conditions cease to apply or assistance was wrongly sanctioned. Calculations run strictly in your browser.'}
         </li>
       </ul>
     </details>
@@ -114,7 +114,7 @@ const nonGradTier = tiers.find((t) => t.id === 'non_graduate')!;
     const p1NonGrad = Number(root.dataset.p1Nongrad || 1500);
     const p2Grad = Number(root.dataset.p2Grad || 3000);
     const p2NonGrad = Number(root.dataset.p2Nongrad || 2000);
-    const maxP1Months = Number(root.dataset.phase1Months || 15);
+    const maxP1Months = Number(root.dataset.phase1Months || 60);
 
     const form = root.querySelector<HTMLFormElement>('form');
     const monthsInput = form?.querySelector<HTMLInputElement>('input[name="months"]');
@@ -144,14 +144,14 @@ const nonGradTier = tiers.find((t) => t.id === 'non_graduate')!;
       const pRate = document.createElement('p');
       pRate.innerHTML = '';
       const rStrong = document.createElement('strong');
-      rStrong.textContent = bn ? 'ঘোষিত মাসিক হার (প্রথম পর্যায়): ' : 'Announced Phase-1 monthly rate: ';
+      rStrong.textContent = bn ? 'বিজ্ঞপ্তি 1277 অনুযায়ী মাসিক ভাতা: ' : 'Notified monthly rate (GO 1277): ';
       pRate.append(rStrong, fmt.format(p1Monthly));
 
       const pTotal = document.createElement('p');
       const tStrong = document.createElement('strong');
       tStrong.textContent = bn
-        ? `${months.toLocaleString('bn-IN')} মাসের আনুমানিক মোট (জানু ২০২৭ – মার্চ ২০২৮): `
-        : `Phase-1 estimate for ${months} month(s) (Jan 2027 – Mar 2028): `;
+        ? `${months.toLocaleString('bn-IN')} মাসের সম্ভাব্য মোট (জানুয়ারি ২০২৭ থেকে, সর্বোচ্চ ৫ বছর): `
+        : `Estimated total for ${months} month(s) (from Jan 2027, max 5 yrs): `;
       pTotal.append(tStrong, fmt.format(p1Total));
 
       out.append(pRate, pTotal);

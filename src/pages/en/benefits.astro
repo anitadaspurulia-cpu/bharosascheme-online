@@ -16,12 +16,15 @@ const keywords = [
   'bharosa scheme in west bengal'
 ];
 
-const { benefitTiers, phase1DurationMonths } = scheme;
+const { benefitTiers, maxDurationMonths } = scheme;
 const money = (amount: number) => `₹${amount.toLocaleString('en-IN')}`;
-const kpis = benefitTiers.tiers.map((tier) => ({
-  label: tier.label[lang],
-  value: `${money(tier.phase1MonthlyInr)} / month`
-}));
+const kpis = [
+  ...benefitTiers.tiers.map((tier) => ({
+    label: tier.label[lang],
+    value: `${money(tier.phase1MonthlyInr)} / month`
+  })),
+  { label: 'Max Support Duration', value: `Up to ${scheme.maxDurationYears} years (${maxDurationMonths} mos)` }
+];
 
 const jumps = [
   { href: '#why-two-phases', label: 'Why Two Phases' },
@@ -62,10 +65,12 @@ const benefitFaqs: FAQItem[] = [
     kpis={kpis}
     jumps={jumps}
   >
-    <Notice variant="announced" lang={lang}>
+    <Notice variant="confirmed" lang={lang} label="Confirmed under Notification 1277">
       <p>
-        Phase-1 rates (Rs 2,000 / Rs 1,500) are Cabinet-approved for 15 months (Jan 2027 – Mar 2028).
-        Higher Rs 3,000 / Rs 2,000 payouts for FY 2028–29 remain <StatusBadge status="proposed" lang={lang} />.
+        Under <a href="https://bharsha.wb.gov.in/SKM_C45826112516080.pdf" rel="noopener noreferrer external" target="_blank">Notification No. 1277/DYS/1S-03/2026</a>,
+        notified stipends are Rs 2,000/mo (graduates &amp; Govt ITI trainees/pass-outs) and Rs 1,500/mo
+        (Madhyamik/non-graduates) for up to <strong>5 years (60 months)</strong>. Proposed FY 2028–29
+        Rs 3,000 / Rs 2,000 tiers remain <StatusBadge status="proposed" lang={lang} /> outside GO 1277.
       </p>
     </Notice>
 
@@ -76,14 +81,14 @@ const benefitFaqs: FAQItem[] = [
       require a calibrated 15-month Phase 1 before full Rs 3,000 / Rs 2,000 tiers in FY 2028–29.
     </p>
 
-    <h2 class="sec-h" id="tier-table">Monthly &amp; 15-Month Cumulative Comparison</h2>
+    <h2 class="sec-h" id="tier-table">Monthly &amp; 5-Year Maximum Payout Chart</h2>
     <div class="table-scroll" tabindex="0">
       <table class="info">
         <thead>
           <tr>
             <th scope="col">Qualification Category</th>
-            <th scope="col">Phase 1 ({scheme.benefitTiers.phase1Window.en})</th>
-            <th scope="col">15-Month Max Total</th>
+            <th scope="col">Notified Monthly Rate (GO 1277)</th>
+            <th scope="col">5-Year Max Total (60 Mos)</th>
             <th scope="col">Proposed FY 2028–29</th>
           </tr>
         </thead>
@@ -92,7 +97,7 @@ const benefitFaqs: FAQItem[] = [
             <tr>
               <th scope="row">{tier.label[lang]}</th>
               <td><StatusBadge status={tier.statusPhase1} lang={lang} /> {money(tier.phase1MonthlyInr)} / month</td>
-              <td><strong>{money(tier.phase1MonthlyInr * phase1DurationMonths)}</strong></td>
+              <td><strong>{money(tier.phase1MonthlyInr * maxDurationMonths)}</strong></td>
               <td><StatusBadge status={tier.statusPhase2} lang={lang} /> {money(tier.phase2ProposedMonthlyInr)} / month</td>
             </tr>
           ))}
@@ -100,17 +105,17 @@ const benefitFaqs: FAQItem[] = [
       </table>
     </div>
 
-    <h2 class="sec-h" id="fee-waiver">DBT Cadence, Exam Fee Waiver &amp; Stop Triggers</h2>
+    <h2 class="sec-h" id="fee-waiver">DBT Rule, Exam Fee Waiver &amp; Stop Triggers (Section E)</h2>
     <ul>
-      <li><strong>Monthly DBT:</strong> {scheme.benefitTiers.disbursementSchedule.en} (see <a href="/en/documents/">bank readiness guide</a>).</li>
-      <li><strong>Job Exam Fee Waiver:</strong> State government recruitment application fees announced waived alongside the stipend.</li>
-      <li><strong>Early Stoppage:</strong> Biweekly reviews drop beneficiaries upon employment, turning age 45, or Annapurna Yojana overlap.</li>
+      <li><strong>Sole Account DBT:</strong> {scheme.benefitTiers.disbursementSchedule.en} (see <a href="/en/documents/">bank readiness guide</a>).</li>
+      <li><strong>Divyangjan &amp; Exam Fee Notes:</strong> Manabik and other Divyangjan pensioners remain eligible under GO 1277; the 23 Nov briefing also announced state recruitment exam fee waivers.</li>
+      <li><strong>When Support Can Be Stopped (Section E):</strong> After giving an opportunity of being heard, the Government may stop or withhold payments if sanctioned on mistaken grounds or if eligibility conditions are no longer met.</li>
     </ul>
 
     <div id="calculator-box" class="content-card">
-      <h3>Calculate Your Monthly &amp; 15-Month Estimate</h3>
+      <h3>Calculate Your Monthly &amp; Up to 5-Year Payout</h3>
       <p>
-        Compare Phase-1 graduate and non-graduate payouts across 1 to 15 months alongside the proposed FY 2028–29 rates separately.
+        Compare Graduate/Govt ITI and Madhyamik/Non-Graduate payouts across 1 to 60 months separately from proposed FY 2028–29 rates.
       </p>
       <p style="margin-bottom:0;">
         <a class="btn-link" href="/en/benefit-calculator/">Open Benefit Calculator →</a>
@@ -123,7 +128,7 @@ const benefitFaqs: FAQItem[] = [
 
     <SourceList
       lang={lang}
-      ids={['indian_express_2026_11_23', 'the_hindu_2026_11_23', 'eisamay_2026_11_23', 'etv_bharat_2026_11_23']}
+      ids={['wb_bharsha_notification_1277', 'wb_bharsha_portal', 'indian_express_2026_11_23', 'the_hindu_2026_11_23', 'eisamay_2026_11_23', 'etv_bharat_2026_11_23']}
     />
   </GuideShell>
 </BaseLayout>

@@ -29,7 +29,7 @@ const kpis = [
 
 const jumps = [
   { href: '#update-timeline', label: 'আপডেট টাইমলাইন' },
-  { href: '#pending-checklist', label: 'কী কী ঘোষণা এখনো বাকি' },
+  { href: '#pending-checklist', label: 'নিশ্চিত বনাম অপেক্ষমাণ' },
   { href: '#sources', label: 'তথ্যের মূল সূত্র' }
 ];
 ---
@@ -67,21 +67,21 @@ const jumps = [
       ))}
     </div>
 
-    <h2 class="sec-h" id="pending-checklist">চূড়ান্ত সরকারি বিজ্ঞপ্তিতে (GO) কোন ৪টি বিষয় পরিষ্কার হওয়া বাকি?</h2>
-    <Notice variant="pending" lang={lang}>
+    <h2 class="sec-h" id="pending-checklist">বিজ্ঞপ্তি নং 1277-এ কী নিশ্চিত হলো ও কী এখনো বাকি?</h2>
+    <Notice variant="confirmed" lang={lang} label="সরকারি পোর্টাল ও বিজ্ঞপ্তি নং 1277 প্রকাশিত">
       <p>
-        আমরা ২৫ নভেম্বর ২০২৬ তারিখে{' '}
-        <a href="https://wb.gov.in/" rel="noopener noreferrer external" target="_blank">wb.gov.in</a>{' '}
-        এবং{' '}
-        <a href="https://sportsandyouth.wb.gov.in/" rel="noopener noreferrer external" target="_blank">sportsandyouth.wb.gov.in</a>{' '}
-        সরাসরি পরীক্ষা করেছি। নিচের চারটি বিষয়ে আনুষ্ঠানিক সরকারি গেজেট প্রকাশ হলে এই পাতা আপডেট হবে:
+        ৩ ডিসেম্বর ২০২৬-এ সরাসরি{' '}
+        <a href="https://bharsha.wb.gov.in/" rel="noopener noreferrer external" target="_blank">bharsha.wb.gov.in</a>{' '}
+        ও{' '}
+        <a href="https://bharsha.wb.gov.in/SKM_C45826112516080.pdf" rel="noopener noreferrer external" target="_blank">বিজ্ঞপ্তি নং 1277/DYS/1S-03/2026 (২৫.১১.২০২৬ PDF)</a>{' '}
+        যাচাই করা হয়েছে। আগে অপেক্ষমাণ থাকা মূল নিয়মগুলো এখন নিশ্চিত হয়েছে, আর নিচের ৩টি অপারেশনাল লিঙ্ক এখনো দপ্তর থেকে প্রকাশের অপেক্ষায়:
       </p>
     </Notice>
     <ul>
-      <li>যুব কল্যাণ দপ্তরের স্বতন্ত্র ভরসা পোর্টাল URL বা নির্দিষ্ট অফলাইন আবেদন ফর্ম নম্বর।</li>
-      <li>২১ ও ৪৫ বছর বয়স গণনার নির্দিষ্ট কাট-অফ তারিখ (যেমন ১ জানুয়ারি নাকি আবেদনের তারিখ)।</li>
-      <li>কোনো নির্দিষ্ট পারিবারিক বার্ষিক আয়সীমা বা ইনকাম সার্টিফিকেট লাগবে কিনা তার দপ্তরীয় বিবরণ।</li>
-      <li>রাজ্য সরকারি চাকরির পরীক্ষার ফি মকুবের আওতাভুক্ত নিয়োগ পর্ষদ ও পরীক্ষার তালিকা।</li>
+      <li><strong>নিশ্চিত হয়েছে:</strong> কার্যকর ও বয়স গণনার কাট-অফ তারিখ (০১.০১.২০২৭), সর্বোচ্চ ৫ বছর মেয়াদ, মানবিক/দিব্যাঙ্গ পেনশন অনুমোদন, SIR 2026/CAA শর্ত, কোনো আয়সীমা না থাকা ও হেল্পডেস্ক (6292248888 / bharsha.yss@gmail.com)।</li>
+      <li><strong>এখনো অপেক্ষমাণ (১):</strong> সাধারণ আবেদনকারীদের সরাসরি অনলাইন/ক্যাম্প আবেদন জমা দেওয়ার তারিখ ও পদ্ধতি (পোর্টালের "Official login" অফিসারদের জন্য)।</li>
+      <li><strong>এখনো অপেক্ষমাণ (২):</strong> সাধারণ আবেদনকারীদের অনলাইন স্ট্যাটাস চেক লিঙ্ক (Verification App ও Admin Login শুধুমাত্র দপ্তরীয় কর্মীদের জন্য)।</li>
+      <li><strong>এখনো অপেক্ষমাণ (৩):</strong> রাজ্য সরকারি চাকরির পরীক্ষার ফি মকুবের আওতাভুক্ত পরীক্ষার আলাদা বিজ্ঞপ্তি।</li>
     </ul>
 
     <h2 class="sec-h">সরকারি পোর্টাল যাচাইয়ের তারিখ-ভিত্তিক রেকর্ড</h2>
@@ -95,7 +95,7 @@ const jumps = [
           </tr>
         </thead>
         <tbody>
-          {(['wb_portal', 'wb_youth_sports_portal', 'wb_yubasathi_portal', 'wb_cmo_portal', 'wb_employment_bank'] as const).map((id) => {
+          {(['wb_bharsha_portal', 'wb_bharsha_notification_1277', 'wb_portal', 'wb_youth_sports_portal', 'wb_yubasathi_portal', 'wb_cmo_portal', 'wb_employment_bank'] as const).map((id) => {
             const src = SOURCE_REGISTER[id];
             return (
               <tr>

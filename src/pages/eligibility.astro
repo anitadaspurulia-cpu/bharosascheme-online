@@ -27,9 +27,9 @@ const statusLabels: Record<VerificationStatus, string> = {
   superseded: 'পূর্ববর্তী'
 };
 const kpis = [
-  { label: 'বয়সসীমা', value: `${number.format(minAge.value)}–${number.format(maxAge.value)} বছর` },
+  { label: 'বয়সসীমা (০১.০১.২০২৭)', value: `${number.format(minAge.value)}–${number.format(maxAge.value)} বছর` },
   { label: 'পরিবারপিছু সীমা', value: `সর্বোচ্চ ${number.format(familyCapMembers.value)} জন` },
-  { label: 'একই সঙ্গে অন্য ভাতা', value: excludedSchemes.shortValue?.[lang] ?? excludedSchemes.value[lang] }
+  { label: 'সামাজিক সুরক্ষা নিয়ম', value: excludedSchemes.shortValue?.[lang] ?? excludedSchemes.value[lang] }
 ];
 
 const jumps = [
@@ -41,30 +41,30 @@ const jumps = [
 ];
 
 const toc = [
-  { id: 'criteria-table', label: '৮টি মূল যোগ্যতা ও সরকারি যাচাই স্তর' },
-  { id: 'family-examples', label: 'বাস্তব পারিবারিক উদাহরণ ও শিক্ষাগত শ্রেণি বিভাজন' },
-  { id: 'exclusions', label: '২.৫২ লক্ষ অন্নপূর্ণা ও ১.১৬ লক্ষ মাধ্যমিক-পূর্ব নাম বাদ কেন' },
-  { id: 'pending-income', label: 'পারিবারিক আয়ের সীমা (₹১ লক্ষ গুজব বনাম সরকারি অবস্থান)' },
-  { id: 'checker-box', label: 'নিজের যোগ্যতা পরীক্ষা করুন (অফলাইন টুল)' },
+  { id: 'criteria-table', label: 'বিজ্ঞপ্তি 1277-এর মূল যোগ্যতা ও শর্তাবলি' },
+  { id: 'family-examples', label: 'পারিবারিক সীমা, মানবিক পেনশন ও ITI উদাহরণ' },
+  { id: 'exclusions', label: 'যাঁদের নাম বাদ যাচ্ছে ও সরকারি স্ক্রিনিং' },
+  { id: 'pending-income', label: 'পারিবারিক আয়ের সীমা (₹১ লক্ষ গুজব বনাম বিজ্ঞপ্তি 1277)' },
+  { id: 'checker-box', label: 'জন্মতারিখ দিয়ে যোগ্যতা যাচাই করুন' },
   { id: 'elig-faq', label: 'যোগ্যতা নিয়ে সাধারণ প্রশ্ন' }
 ];
 
 const eligFaqs: FAQItem[] = [
   {
-    q: 'অন্য রাজ্যে পড়াশোনা করলে বা ভিনরাজ্যে কাজ খুঁজলে কি ভরসা প্রকল্পের টাকা পাব?',
-    a: 'যোগ্যতার প্রথম শর্ত হলো আবেদনকারীকে পশ্চিমবঙ্গের স্থায়ী বাসিন্দা ও বর্তমানে কর্মহীন হতে হবে। অস্থায়ীভাবে বাইরে পরীক্ষার প্রস্তুতি নিলে বা স্থায়ী ঠিকানা পশ্চিমবঙ্গ হলে কীভাবে প্রমাণ দিতে হবে, তা চূড়ান্ত সরকারি নির্দেশিকায় (GO) স্পষ্ট হবে।'
+    q: 'বয়স কীভাবে গণনা করা হবে এবং কাট-অফ তারিখ কী?',
+    a: 'সরকারি বিজ্ঞপ্তি নং 1277/DYS/1S-03/2026 অনুযায়ী, ১ জানুয়ারি ২০২৭ (01.01.2027) তারিখে আবেদনকারীর বয়স ২১ থেকে ৪৫ বছরের মধ্যে হতে হবে।'
   },
   {
-    q: 'উচ্চমাধ্যমিক (HS) পাশ করলে মাসে ₹২,০০০ না ₹১,৫০০ ভাতা পাওয়া যাবে?',
-    a: '২৩ নভেম্বরের ঘোষণায় স্নাতক (Graduation) এবং সরকারি অনুমোদিত ভোকেশনাল বা ITI ডিপ্লোমাধারীদের জন্য ₹২,০০০ এবং অন্য যোগ্য নন-গ্র্যাজুয়েটদের (মাধ্যমিক/উচ্চমাধ্যমিক পাশ) জন্য প্রথম ১৫ মাসে ₹১,৫০০ নির্ধারিত হয়েছে।'
+    q: 'মানবিক পেনশন পেলে কি ভরসা প্রকল্পের টাকা পাওয়া যাবে?',
+    a: 'হ্যাঁ। বিজ্ঞপ্তির ধারা A(6) অনুযায়ী অন্নপূর্ণা যোজনা বা রাজ্যের অন্য কোনো সামাজিক সুরক্ষা প্রকল্পে থাকলে ভরসা পাওয়া যাবে না — তবে মানবিকসহ যেকোনো দিব্যাঙ্গজন (Divyangjan) পেনশন প্রাপকেরাও ভরসার যোগ্য।'
   },
   {
-    q: 'বর্তমানে বয়স ৪৪ বছর ৬ মাস হলে কি আবেদন করা যাবে?',
-    a: '২১ থেকে ৪৫ বছর পর্যন্ত আবেদনযোগ্য, তবে ১৫ দিনের নিয়মিত তালিকা সংশোধনে যে মুহূর্তে উপভোক্তার বয়স ৪৫ বছর পূর্ণ হবে, তালিকা থেকে নাম বাদ যাবে। কাট-অফ তারিখের সঠিক হিসাব চূড়ান্ত GO-তে জানা যাবে।'
+    q: 'সরকারি ITI কোর্স চলাকালীন অবস্থায় (পাঠরত) কি ₹২,০০০ পাওয়া যাবে?',
+    a: 'হ্যাঁ। বিজ্ঞপ্তির ধারা B(b) অনুযায়ী যিনি সরকারি ITI-তে বৃত্তিমূলক সার্টিফিকেট কোর্স করছেন (undergoing) বা শেষ করেছেন, তিনিও স্নাতকদের মতো মাসে ₹২,০০০ ভাতা পাবেন।'
   },
   {
-    q: 'আগে যুবসাথীর সময় ৪০ বছর বয়সসীমা ছিল—সেটা কি বদলেছে?',
-    a: 'হ্যাঁ। ২৩ নভেম্বরের মন্ত্রিসভার ব্রিফিংয়ে স্পষ্ট বলা হয়েছে ২১ থেকে ৪৫ বছর বয়সীরা যোগ্য হবেন এবং প্রতি ১৫ দিন অন্তর তালিকা সংশোধন করে ৪৫ বছর পেরোনো নাম বাদ দেওয়া হবে।'
+    q: 'SIR 2026 ভোটার তালিকা / CAA শর্তটি কী?',
+    a: 'বিজ্ঞপ্তির ধারা A(7) অনুযায়ী: SIR 2026 পরবর্তী চূড়ান্ত ভোটার তালিকায় নাম থাকতে হবে, অথবা SIR অ্যাপেলেট ট্রাইব্যুনালে মামলা বিচারাধীন থাকতে হবে, অথবা CAA-তে আবেদন বিচারাধীন থাকতে হবে।'
   }
 ];
 ---
@@ -88,10 +88,11 @@ const eligFaqs: FAQItem[] = [
     kpis={kpis}
     jumps={jumps}
   >
-    <Notice variant="announced" lang={lang}>
+    <Notice variant="confirmed" lang={lang} label="বিজ্ঞপ্তি নং 1277 অনুযায়ী নিশ্চিত শর্ত">
       <p>
-        নিচের প্রতিটি শর্ত ২৩ নভেম্বর ২০২৬-এ রাজ্য মন্ত্রিসভার ঘোষিত সিদ্ধান্ত অনুযায়ী সংকলিত।
-        যুব কল্যাণ দপ্তরের চূড়ান্ত সরকারি নির্দেশিকা (GO PDF) প্রকাশিত হলে প্রতিটি উপ-ধারা পুনঃযাচাই করা হবে।
+        নিচের শর্তগুলো ২৫ নভেম্বর ২০২৬-এ জারি হওয়া{' '}
+        <a href="https://bharsha.wb.gov.in/SKM_C45826112516080.pdf" rel="noopener noreferrer external" target="_blank">সরকারি বিজ্ঞপ্তি নং 1277/DYS/1S-03/2026</a>{' '}
+        এবং <a href="https://bharsha.wb.gov.in/" rel="noopener noreferrer external" target="_blank">bharsha.wb.gov.in</a> পোর্টাল থেকে যাচাইকৃত।
       </p>
     </Notice>
 
@@ -124,8 +125,8 @@ const eligFaqs: FAQItem[] = [
             <td><StatusBadge status={scheme.eligibility.residency.status} lang={lang} label={statusLabels[scheme.eligibility.residency.status]} /></td>
           </tr>
           <tr>
-            <th scope="row">বয়সসীমা</th>
-            <td>২১ থেকে ৪৫ বছর। {scheme.eligibility.maxAge.note?.bn}</td>
+            <th scope="row">বয়সসীমা (০১.০১.২০২৭)</th>
+            <td>১ জানুয়ারি ২০২৭ তারিখে ২১ থেকে ৪৫ বছর। {scheme.eligibility.maxAge.note?.bn}</td>
             <td><StatusBadge status={scheme.eligibility.maxAge.status} lang={lang} label={statusLabels[scheme.eligibility.maxAge.status]} /></td>
           </tr>
           <tr>
@@ -144,9 +145,14 @@ const eligFaqs: FAQItem[] = [
             <td><StatusBadge status={scheme.eligibility.familyCapMembers.status} lang={lang} label={statusLabels[scheme.eligibility.familyCapMembers.status]} /></td>
           </tr>
           <tr>
-            <th scope="row">অন্নপূর্ণা যোজনা বর্জন</th>
+            <th scope="row">অন্য ভাতা ও মানবিক ব্যতিক্রম</th>
             <td>{scheme.eligibility.excludedSchemes.value.bn}</td>
             <td><StatusBadge status={scheme.eligibility.excludedSchemes.status} lang={lang} label={statusLabels[scheme.eligibility.excludedSchemes.status]} /></td>
+          </tr>
+          <tr>
+            <th scope="row">ভোটার তালিকা / SIR 2026 / CAA</th>
+            <td>{scheme.eligibility.electoralRoll.value.bn}</td>
+            <td><StatusBadge status={scheme.eligibility.electoralRoll.status} lang={lang} label={statusLabels[scheme.eligibility.electoralRoll.status]} /></td>
           </tr>
           <tr>
             <th scope="row">আধার ও ব্যাঙ্ক সংযোগ</th>
@@ -201,18 +207,19 @@ const eligFaqs: FAQItem[] = [
     </ul>
 
     <h2 class="sec-h" id="pending-income">পারিবারিক আয়ের সীমা (₹১ লক্ষের খবর কি সত্য?)</h2>
-    <Notice variant="pending" lang={lang} label="সরকারি গেজেটে এখনো অনিশ্চিত">
+    <Notice variant="confirmed" lang={lang} label="বিজ্ঞপ্তি 1277-এ কোনো আয়সীমা নেই">
       <p>
-        কিছু ব্যক্তিগত ব্লগে লেখা হচ্ছে “পরিবারের বার্ষিক আয় ১ লক্ষ টাকার কম হতে হবে”। কিন্তু আমাদের
-        পর্যালোচনায় ২৩ নভেম্বরের মুখ্যমন্ত্রীর বিবৃতি বা প্রধান সংবাদপত্রগুলোর প্রত্যক্ষ উদ্ধৃতিতে এখনো
-        কোনো নির্দিষ্ট আয়ের অঙ্ক নিশ্চিত হয়নি। চূড়ান্ত GO-তে আয়সীমা থাকলে <a href="/updates/">আপডেট লগে</a> সঙ্গে সঙ্গে জানানো হবে।
+        কিছু পুরানো ব্লগে “বার্ষিক আয় ১ লক্ষ টাকার কম হতে হবে” বলে লেখা হচ্ছিল। কিন্তু প্রকাশিত{' '}
+        <a href="https://bharsha.wb.gov.in/SKM_C45826112516080.pdf" rel="noopener noreferrer external" target="_blank">সরকারি বিজ্ঞপ্তি নং 1277/DYS/1S-03/2026</a>{' '}
+        এবং <a href="https://bharsha.wb.gov.in/" rel="noopener noreferrer external" target="_blank">bharsha.wb.gov.in</a> পোর্টালে
+        যোগ্যতার শর্ত হিসেবে <strong>কোনো পারিবারিক আয়সীমা রাখা হয়নি</strong>।
       </p>
     </Notice>
 
     <div id="checker-box" class="content-card">
-      <h3>৬টি শর্ত অনুযায়ী নিজের যোগ্যতা যাচাই করুন</h3>
+      <h3>জন্মতারিখ ও ৭টি সরকারি শর্তে যোগ্যতা যাচাই করুন</h3>
       <p>
-        বয়স, স্থায়ী বাসস্থান, শিক্ষাগত স্তর, পারিবারিক সীমা (২ জন) ও অন্নপূর্ণা যোজনা বর্জন মিলিয়ে নিজের প্রাথমিক ফলাফল দেখে নিন — সম্পূর্ণ ব্রাউজার-ভিত্তিক ও OTP-মুক্ত।
+        ০১.০১.২০২৭ অনুযায়ী বয়স, SIR 2026/CAA শর্ত, মানবিক ব্যতিক্রম ও পারিবারিক সীমা (২ জন) মিলিয়ে নিজের প্রাথমিক ফলাফল দেখে নিন — সম্পূর্ণ ব্রাউজার-ভিত্তিক ও OTP-মুক্ত।
       </p>
       <p style="margin-bottom:0;">
         <a class="btn-link" href="/eligibility-checker/">যোগ্যতা যাচাই টুল খুলুন →</a>
@@ -223,7 +230,7 @@ const eligFaqs: FAQItem[] = [
       <h3>যোগ্য হলে পরের ধাপ কী?</h3>
       <p style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:0;">
         <a class="btn-link" href="/how-to-apply/">আবেদন ও যাচাই প্রক্রিয়া পড়ুন →</a>
-        <a class="btn-link btn-link--secondary" href="/benefits/">মাসিক ভাতা ও ১৫ মাসের হিসাব</a>
+        <a class="btn-link btn-link--secondary" href="/benefits/">মাসিক ভাতা ও ৫ বছরের হিসাব</a>
         <a class="btn-link btn-link--secondary" href="/documents/">প্রয়োজনীয় নথি তালিকা</a>
       </p>
     </div>
@@ -234,7 +241,7 @@ const eligFaqs: FAQItem[] = [
 
     <SourceList
       lang={lang}
-      ids={['indian_express_2026_11_23', 'eisamay_2026_11_23', 'etv_bharat_2026_11_23']}
+      ids={['wb_bharsha_notification_1277', 'wb_bharsha_portal', 'indian_express_2026_11_23', 'eisamay_2026_11_23', 'etv_bharat_2026_11_23']}
     />
   </GuideShell>
 </BaseLayout>

@@ -15,11 +15,11 @@ const keywords = [
 ];
 
 const entries = Object.values(SOURCE_REGISTER);
-const govtPortals = entries.filter((s) => s.type === 'govt-portal');
-const pressSources = entries.filter((s) => s.type !== 'govt-portal');
+const govtPortals = entries.filter((s) => s.type === 'govt-portal' || s.type === 'govt-notification');
+const pressSources = entries.filter((s) => s.type !== 'govt-portal' && s.type !== 'govt-notification');
 
 const kpis = [
-  { label: 'নথিভুক্ত অফিশিয়াল পোর্টাল', value: `${govtPortals.length}টি সরকারি/NPCI সাইট` },
+  { label: 'অফিসিয়াল পোর্টাল ও বিজ্ঞপ্তি', value: `${govtPortals.length}টি সরকারি/NPCI সূত্র` },
   { label: 'প্রাথমিক সংবাদ প্রতিবেদন', value: `${pressSources.length}টি তারিখযুক্ত সূত্র` },
   { label: 'সর্বশেষ সরাসরি যাচাই', value: formatDisplayDate(REVIEW_DATE, lang) }
 ];
@@ -50,10 +50,14 @@ const jumps = [
     kpis={kpis}
     jumps={jumps}
   >
-    <Notice variant="pending" lang={lang}>
+    <Notice variant="confirmed" lang={lang} label="সরকারি পোর্টাল ও বিজ্ঞপ্তি নিশ্চিত">
       <p>
         BharosaScheme.online একটি স্বাধীন তথ্যমূলক সাইট—পশ্চিমবঙ্গ সরকারের অফিসিয়াল পোর্টাল নয়।
-        যে কোনো সরকারি ফর্ম বা ব্যক্তিগত নথি কেবলমাত্র নিচের <code>.gov.in</code> ঠিকানায় বা সরকারি শিবিরে জমা দিন।
+        অফিসিয়াল তথ্যের জন্য{' '}
+        <a href="https://bharsha.wb.gov.in/" rel="noopener noreferrer external" target="_blank">bharsha.wb.gov.in</a>{' '}
+        ও{' '}
+        <a href="https://bharsha.wb.gov.in/SKM_C45826112516080.pdf" rel="noopener noreferrer external" target="_blank">সরকারি বিজ্ঞপ্তি নং 1277 (PDF)</a>{' '}
+        দেখুন, অথবা হেল্পডেস্কে (<code>6292248888</code> / <code>bharsha.yss@gmail.com</code>) যোগাযোগ করুন।
       </p>
     </Notice>
 

@@ -1,10 +1,10 @@
 ---
-import Breadcrumbs, { type Crumb } from '@/components/Breadcrumbs.astro';
-import ArticleMeta from '@/components/ArticleMeta.astro';
-import Sidebar from '@/components/Sidebar.astro';
-import StatusBadge from '@/components/StatusBadge.astro';
-import { REVIEW_DATE, scheme } from '@/data/scheme';
-import { t, type Lang } from '@/i18n/ui';
+import Breadcrumbs, { type Crumb } from "@/components/Breadcrumbs.astro";
+import ArticleMeta from "@/components/ArticleMeta.astro";
+import Sidebar from "@/components/Sidebar.astro";
+import StatusBadge from "@/components/StatusBadge.astro";
+import { REVIEW_DATE, scheme } from "@/data/scheme";
+import { t, type Lang } from "@/i18n/ui";
 
 export interface KpiTile {
   label: string;
@@ -19,7 +19,7 @@ export interface JumpLink {
 export interface HeroAction {
   href: string;
   label: string;
-  variant?: 'primary' | 'secondary' | 'ghost';
+  variant?: "primary" | "secondary" | "ghost";
   external?: boolean;
 }
 
@@ -50,144 +50,222 @@ const {
   kpiLinks = [],
   jumps = [],
   actions,
-  eyebrow
+  eyebrow,
 } = Astro.props;
 
-const bn = lang === 'bn';
-const p = (path: string) => (bn ? path : `/en${path === '/' ? '/' : path}`);
+const bn = lang === "bn";
+const p = (path: string) => (bn ? path : `/en${path === "/" ? "/" : path}`);
 const curPath = Astro.url.pathname;
-const isApplyPage = curPath.includes('/how-to-apply');
-const isStatusPage = curPath.includes('/status-check');
-const isCheckerPage = curPath.includes('/eligibility-checker');
+const isApplyPage = curPath.includes("/how-to-apply");
+const isStatusPage = curPath.includes("/status-check");
+const isCheckerPage = curPath.includes("/eligibility-checker");
 
 const officialPortal = scheme.applicationChannels.officialPortalUrl;
 const officialPortalUrl = officialPortal.value;
-const portalConfirmed = officialPortal.status === 'confirmed' && officialPortalUrl !== null;
+const officialGo = scheme.applicationChannels.officialGoUrl;
+const officialGoUrl = officialGo.value;
+const portalConfirmed =
+  officialPortal.status === "confirmed" && officialPortalUrl !== null;
+const onlineApplyOpen = scheme.applicationChannels.onlineApplyOpen;
 const showPortalPending = !portalConfirmed && !isApplyPage;
 
 const applyAction: HeroAction =
   officialPortalUrl && portalConfirmed
     ? {
         href: officialPortalUrl,
-        label: bn ? 'অনলাইনে আবেদন →' : 'Apply Online →',
-        variant: 'primary',
-        external: true
+        label: bn
+          ? "অনলাইন আবেদন (bharsha.wb.gov.in) ↗"
+          : "Apply Online (bharsha.wb.gov.in) ↗",
+        variant: "primary",
+        external: true,
       }
     : {
-        href: p('/how-to-apply/'),
-        label: bn ? 'আবেদন গাইড →' : 'Apply Guide →',
-        variant: 'primary'
+        href: p("/how-to-apply/"),
+        label: bn ? "আবেদন গাইড →" : "Apply Guide →",
+        variant: "primary",
       };
 
 const defaultActions: HeroAction[] = [
-  isApplyPage
-    ? {
-        href: p('/status-check/'),
-        label: `${t(lang, 'nav.status')} →`,
-        variant: 'primary'
-      }
-    : applyAction,
+  applyAction,
   isCheckerPage
     ? {
-        href: p('/benefit-calculator/'),
-        label: bn ? 'ভাতা ক্যালকুলেটর' : 'Benefit Calculator',
-        variant: 'secondary'
+        href: p("/benefit-calculator/"),
+        label: bn ? "ভাতা ক্যালকুলেটর" : "Benefit Calculator",
+        variant: "secondary",
       }
     : {
-        href: p('/eligibility-checker/'),
-        label: bn ? 'যোগ্যতা যাচাই করুন' : 'Check Eligibility Free',
-        variant: 'secondary'
+        href: p("/eligibility-checker/"),
+        label: bn ? "যোগ্যতা যাচাই করুন" : "Check Eligibility Free",
+        variant: "secondary",
       },
   isStatusPage
     ? {
-        href: p('/dbt-link/'),
-        label: bn ? 'DBT আধার-ব্যাঙ্ক লিঙ্ক →' : 'DBT Aadhaar Bank Link →',
-        variant: 'ghost'
+        href: p("/dbt-link/"),
+        label: bn ? "DBT আধার-ব্যাঙ্ক লিঙ্ক →" : "DBT Aadhaar Bank Link →",
+        variant: "ghost",
       }
     : {
-        href: p('/status-check/'),
-        label: `${t(lang, 'nav.status')} →`,
-        variant: 'ghost'
-      }
+        href: p("/status-check/"),
+        label: `${t(lang, "nav.status")} →`,
+        variant: "ghost",
+      },
 ];
 
 const heroActions = actions ?? defaultActions;
-const cabinet = scheme.timeline.find((event) => event.id === 'cabinet');
-const heroContext = bn ? 'মন্ত্রিসভা সিদ্ধান্ত · তথ্য ও যাচাই' : 'Cabinet decision · Facts and verification';
+const hasVisualSlot = Astro.slots.has("hero-visual");
+const cabinet = scheme.timeline.find((event) => event.id === "cabinet");
+const heroContext = bn
+  ? "সরকারি বিজ্ঞপ্তি ও যাচাইকৃত গাইড"
+  : "Official Notification & Verified Guide";
 const eyebrowLabel =
-  eyebrow ?? [cabinet?.dateLabel[lang], heroContext].filter(Boolean).join(' · ');
+  eyebrow ??
+  [cabinet?.dateLabel[lang], heroContext].filter(Boolean).join(" · ");
 ---
+
 <section class="intro-band">
   <div class="wrap">
-    {breadcrumbs && breadcrumbs.length > 0 && (
-      <div class="hero-crumbs">
-        <Breadcrumbs lang={lang} items={breadcrumbs} />
-      </div>
-    )}
+    {
+      breadcrumbs && breadcrumbs.length > 0 && (
+        <div class="hero-crumbs">
+          <Breadcrumbs lang={lang} items={breadcrumbs} />
+        </div>
+      )
+    }
 
-    <div class={kpis.length > 0 ? 'hero-grid' : 'hero-single'}>
+    <div class={kpis.length > 0 || hasVisualSlot ? "hero-grid" : "hero-single"}>
       <div class="hero-main">
         <span class="hero-eyebrow">{eyebrowLabel}</span>
         <h1>{heading}</h1>
+
+        {
+          portalConfirmed && officialGoUrl && (
+            <a
+              class="notice-link"
+              href={officialGoUrl}
+              target="_blank"
+              rel="noopener noreferrer external"
+            >
+              <span class="notice-pulse" aria-hidden="true" />
+              <span class="notice-tag">
+                {bn ? "বিজ্ঞপ্তি PDF" : "GO 1277 PDF"}
+              </span>
+              <span class="notice-txt">
+                {bn
+                  ? "সরকারি বিজ্ঞপ্তি নং 1277/DYS/1S-03/2026 (২৫.১১.২০২৬)"
+                  : "Official Notification No. 1277/DYS/1S-03/2026 (25.11.2026)"}
+              </span>
+              <span class="notice-cta">{bn ? "PDF দেখুন ↗" : "View PDF ↗"}</span>
+            </a>
+          )
+        }
+
         <p class="lede">{lede}</p>
 
         <div class="hero-actions">
-          {heroActions.map((a) => (
-            <a
-              class={`hero-btn hero-btn--${a.variant ?? 'secondary'}`}
-              href={a.href}
-              target={a.external ? '_blank' : undefined}
-              rel={a.external ? 'noopener noreferrer external' : undefined}
-            >
-              {a.label}
-            </a>
-          ))}
+          {
+            heroActions.map((a) => (
+              <a
+                class={`hero-btn hero-btn--${a.variant ?? "secondary"}`}
+                href={a.href}
+                target={a.external ? "_blank" : undefined}
+                rel={a.external ? "noopener noreferrer external" : undefined}
+              >
+                {a.label}
+              </a>
+            ))
+          }
         </div>
 
-        {showPortalPending && (
-          <p class="hero-cta-note">
-            <StatusBadge
-              status="pending"
-              lang={lang}
-              label={bn ? 'পোর্টাল অপেক্ষমাণ' : 'Portal awaited'}
-            />
-          </p>
-        )}
+        {
+          showPortalPending ? (
+            <p class="hero-cta-note">
+              <StatusBadge
+                status="pending"
+                lang={lang}
+                label={bn ? "পোর্টাল অপেক্ষমাণ" : "Portal awaited"}
+              />
+            </p>
+          ) : (
+            portalConfirmed && (
+              <p class="hero-cta-note hero-cta-note--live">
+                <StatusBadge
+                  status="confirmed"
+                  lang={lang}
+                  label={bn ? "সরকারি পোর্টাল প্রকাশিত" : "Official Portal Live"}
+                />{" "}
+                <a
+                  href={officialPortalUrl!}
+                  rel="noopener noreferrer external"
+                  target="_blank"
+                >
+                  bharsha.wb.gov.in
+                </a>
+                {!onlineApplyOpen && (
+                  <span>
+                    {" · "}
+                    {bn
+                      ? "পাবলিক অনলাইন আবেদনের তারিখ শীঘ্রই দপ্তর জানাবে (Official login শুধুমাত্র আধিকারিকদের জন্য)"
+                      : "Public online apply schedule to be notified by Dept. (Official login is for officers)"}
+                  </span>
+                )}
+              </p>
+            )
+          )
+        }
 
         <ArticleMeta lang={lang} published={published} updated={updated} />
       </div>
 
-      {kpis.length > 0 && (
-        <div class="kpi-panel" aria-label={bn ? 'প্রকল্পের মূল তথ্য' : 'Key scheme highlights'}>
-          <div class="kpi-panel__title">
-            {kpiTitle ?? (bn ? 'এক নজরে প্রকল্পের মূল তথ্য' : 'Key Scheme Snapshot')}
-          </div>
-          <div class={kpis.length >= 4 ? 'kpi-grid kpi-grid--dense' : 'kpi-grid'}>
-            {kpis.map((k) => (
-              <div class="kpi">
-                <span>{k.label}</span>
-                <strong>{k.value}</strong>
+      {
+        hasVisualSlot ? (
+          <slot name="hero-visual" />
+        ) : (
+          kpis.length > 0 && (
+            <div
+              class="kpi-panel"
+              aria-label={bn ? "প্রকল্পের মূল তথ্য" : "Key scheme highlights"}
+            >
+              <div class="kpi-panel__title">
+                {kpiTitle ??
+                  (bn ? "এক নজরে প্রকল্পের মূল তথ্য" : "Key Scheme Snapshot")}
               </div>
-            ))}
-          </div>
-          {kpiLinks.length > 0 && (
-            <div class="kpi-panel__foot">
-              {kpiLinks.map((lnk) => (
-                <a href={lnk.href}>{lnk.label}</a>
-              ))}
+              <div
+                class={
+                  kpis.length >= 4 ? "kpi-grid kpi-grid--dense" : "kpi-grid"
+                }
+              >
+                {kpis.map((k) => (
+                  <div class="kpi">
+                    <span>{k.label}</span>
+                    <strong>{k.value}</strong>
+                  </div>
+                ))}
+              </div>
+              {kpiLinks.length > 0 && (
+                <div class="kpi-panel__foot">
+                  {kpiLinks.map((lnk) => (
+                    <a href={lnk.href}>{lnk.label}</a>
+                  ))}
+                </div>
+              )}
             </div>
-          )}
-        </div>
-      )}
+          )
+        )
+      }
     </div>
 
-    {jumps.length > 0 && (
-      <nav class="jump" aria-label={bn ? 'দ্রুত পরিভ্রমণ' : 'Quick section links'}>
-        {jumps.map((j) => (
-          <a href={j.href}>{j.label}</a>
-        ))}
-      </nav>
-    )}
+    {
+      jumps.length > 0 && (
+        <nav
+          class="jump"
+          aria-label={bn ? "দ্রুত পরিভ্রমণ" : "Quick section links"}
+        >
+          {jumps.map((j) => (
+            <a href={j.href}>{j.label}</a>
+          ))}
+        </nav>
+      )
+    }
   </div>
 </section>
 
@@ -199,15 +277,37 @@ const eyebrowLabel =
 </div>
 
 <style>
-  .hero-cta-note {
-    margin: -4px 0 12px;
+  .hero-cta-note--live {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: 6px 8px;
+    font-size: 13px;
+    color: var(--ink-700);
   }
-  .hero-cta-note :global(.status-tag) {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(253, 230, 138, 0.35);
-    color: #fde68a;
+  .hero-cta-note--live a {
+    color: var(--accent-700);
+    font-weight: 700;
+    text-decoration: none;
+    padding: 1px 5px;
+    margin: -1px -4px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--line);
+  }
+  .hero-cta-note--live a:hover {
+    color: var(--navy-950);
+    background: #fff5dc;
+    border-color: var(--burnt-600);
+  }
+</style>
+
+<style>
+  .hero-cta-note {
+    margin: -2px 0 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
   }
 </style>

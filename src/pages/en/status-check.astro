@@ -33,8 +33,8 @@ const jumps = [
 
 const statusFaqs: FAQItem[] = [
   {
-    q: 'Are websites offering “Check Bharosa Status by Aadhaar Number” legitimate?',
-    a: 'No. As of 25 November 2026, no dedicated Bharosa online status portal has been notified by the state government. Never enter your Aadhaar number or OTP on unofficial .com or blog trackers.'
+    q: 'Can applicants log into “Official login” or download a BHARSHA Status Check app?',
+    a: 'No! The “Official login” button (BYS_Admin_Login.aspx) and the Verification mobile app featured on bharsha.wb.gov.in are strictly for Department staff (and the Play Store link is marked “coming soon”). No public applicant status portal or APK exists — never enter Aadhaar/OTP on unofficial sites.'
   },
   {
     q: 'Why do yubasathi.wb.gov.in or cmo.wb.gov.in sometimes fail or show TLS warnings?',
@@ -66,11 +66,14 @@ const statusFaqs: FAQItem[] = [
     kpis={kpis}
     jumps={jumps}
   >
-    <Notice variant="pending" lang={lang} label="Honest Portal Availability Notice">
+    <Notice variant="announced" lang={lang} label="Public Status Portal vs Official Staff Login">
       <p>
-        As of 25 November 2026, no dedicated Bharosa status-check portal has been officially
-        notified. Scrutiny of existing ~54 lakh records continues through 31 December 2026, followed
-        by biweekly Youth Welfare updates.
+        While <a href="https://bharsha.wb.gov.in/" rel="noopener noreferrer external" target="_blank">bharsha.wb.gov.in</a>{' '}
+        and Notification 1277 are live, both <strong>Official login</strong> (<code>BYS_Admin_Login.aspx</code>)
+        and the Verification Android app are <strong>strictly for Department officials</strong>. No public
+        applicant status-check link is live yet; contact the official helpdesk at{' '}
+        <a href="tel:+916292248888">6292248888</a> or{' '}
+        <a href="mailto:bharsha.yss@gmail.com">bharsha.yss@gmail.com</a> for grievances.
       </p>
     </Notice>
 
@@ -85,6 +88,13 @@ const statusFaqs: FAQItem[] = [
           </tr>
         </thead>
         <tbody>
+          <tr>
+            <th scope="row">
+              <a href="https://bharsha.wb.gov.in/" rel="noopener noreferrer external" target="_blank">bharsha.wb.gov.in</a>
+            </th>
+            <td>Dept of Youth Services &amp; Sports (BHARSHA Portal)</td>
+            <td>Official BHARSHA site hosting GO 1277 PDF, eligibility checker, helpdesk 6292248888, and staff-only login (public status check awaited).</td>
+          </tr>
           <tr>
             <th scope="row">
               <a href="https://sportsandyouth.wb.gov.in/" rel="noopener noreferrer external" target="_blank">
@@ -161,7 +171,7 @@ const statusFaqs: FAQItem[] = [
 
     <SourceList
       lang={lang}
-      ids={['wb_youth_sports_portal', 'wb_portal', 'wb_cmo_portal', 'wb_yubasathi_portal', 'wb_apas_portal', 'wb_employment_bank', 'uidai_myaadhaar', 'npci_portal', 'etv_bharat_2026_11_23']}
+      ids={['wb_bharsha_portal', 'wb_bharsha_notification_1277', 'wb_youth_sports_portal', 'wb_portal', 'wb_cmo_portal', 'wb_yubasathi_portal', 'wb_apas_portal', 'wb_employment_bank', 'uidai_myaadhaar', 'npci_portal']}
     />
   </GuideShell>
 </BaseLayout>

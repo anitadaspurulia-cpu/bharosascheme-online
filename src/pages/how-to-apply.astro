@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import GuideShell from '@/components/GuideShell.astro';
 import Notice from '@/components/Notice.astro';
+import ProcessFlow from '@/components/ProcessFlow.astro';
 import StatusBadge from '@/components/StatusBadge.astro';
 import FAQ, { type FAQItem } from '@/components/FAQ.astro';
 import SourceList from '@/components/SourceList.astro';
@@ -20,11 +21,13 @@ const keywords = [
 const verification = scheme.timeline.find((event) => event.id === 'verification');
 const portal = scheme.applicationChannels.officialPortalUrl;
 const kpis = [
-  { label: 'আগের আবেদন যাচাই', value: verification?.dateLabel[lang] ?? '' },
-  { label: 'পৃথক আবেদন পোর্টাল', value: portal.value ? 'সরকারি লিঙ্ক প্রকাশিত' : 'সরকারি লিঙ্কের অপেক্ষায়' }
+  { label: 'অফিসিয়াল পোর্টাল', value: portal.value ? 'bharsha.wb.gov.in' : 'অপেক্ষমাণ' },
+  { label: 'পাবলিক অনলাইন আবেদন', value: 'দপ্তরের ঘোষণার অপেক্ষায়' },
+  { label: 'আগের আবেদন যাচাই', value: verification?.dateLabel[lang] ?? '' }
 ].filter(({ value }) => value);
 
 const jumps = [
+  { href: '#workflow', label: '৪-ধাপের প্রক্রিয়া' },
   { href: '#which-track', label: 'আপনার আবেদন পথ' },
   { href: '#old-applicants', label: 'আগে যুবসাথী থাকলে' },
   { href: '#new-applicants', label: 'নতুন বা বাদ পড়াদের পথ' },
@@ -33,6 +36,7 @@ const jumps = [
 ];
 
 const toc = [
+  { id: 'workflow', label: 'কীভাবে ভাতা পাবেন — ৪টি ধাপ (সংযুক্ত প্রক্রিয়া)' },
   { id: 'which-track', label: 'কোন পথে যাবেন? ৪টি পরিস্থিতির তালিকা' },
   { id: 'old-applicants', label: 'আগে ‘বাংলার যুবসাথী’ করে থাকলে কী করবেন' },
   { id: 'new-applicants', label: 'নতুন আবেদন বা তালিকা থেকে নাম বাদ পড়লে' },
@@ -46,12 +50,12 @@ const applyFaqs: FAQItem[] = [
     a: '২৩ নভেম্বরের মন্ত্রিসভার সিদ্ধান্ত অনুযায়ী, আগের ~৫৪ লক্ষ ডিজিটাইজড আবেদন বাতিল হয়নি—৩১ ডিসেম্বর ২০২৬ পর্যন্ত সেগুলো যাচাই চলছে। তাই নতুন করে ফর্ম তোলার চেয়ে আপনার শিক্ষাগত যোগ্যতা (মাধ্যমিক/স্নাতক/ITI) ও আধার-ব্যাঙ্ক তথ্য ঠিক আছে কিনা যাচাই করাই এখন মূল কাজ।'
   },
   {
-    q: 'ভরসা প্রকল্পে অনলাইন আবেদন করার আলাদা কোনো .gov.in ওয়েবসাইট খুলেছে কি?',
-    a: '২৫ নভেম্বর ২০২৬ পর্যন্ত যুব কল্যাণ ও ক্রীড়া দপ্তর বা নবান্ন থেকে ভরসা প্রকল্পের আলাদা কোনো নতুন অনলাইন পোর্টাল URL প্রকাশিত হয়নি। সরকারি বিজ্ঞপ্তি এলে wb.gov.in বা sportsandyouth.wb.gov.in-এ তা প্রকাশিত হবে।'
+    q: 'bharsha.wb.gov.in পোর্টালে থাকা “Official login” বাটনে কি সাধারণ যুবকরা আবেদন করতে পারবেন?',
+    a: 'না! পোর্টালে থাকা Official login (BYS_Admin_Login.aspx) এবং Verification App শুধুমাত্র সরকারি দপ্তরের ভেরিফিকেশন অফিসারদের জন্য। সাধারণ নাগরিকদের সরাসরি আবেদন পদ্ধতি যুব পরিষেবা ও ক্রীড়া দপ্তর পরে ঘোষণা করবে।'
   },
   {
     q: 'আমার আগের ফর্মে মাধ্যমিক বা গ্র্যাজুয়েশনের তথ্য দেওয়া ছিল না—কত টাকা পাব?',
-    a: 'যাঁরা আগে শিক্ষাগত যোগ্যতার তথ্য দেননি, ৩১ ডিসেম্বরের আগে তাঁদের তথ্য জমা দেওয়ার সুযোগ দেওয়া হচ্ছে। স্নাতক বা সরকারি ITI প্রমাণপত্র আপডেট না থাকলে ₹২,০০০ শ্রেণি ধরা সম্ভব হবে না এবং মাধ্যমিক প্রমাণ ছাড়া আবেদন স্ক্রিনিংয়ে বাদ পড়তে পারে।'
+    a: 'যাঁরা আগে শিক্ষাগত যোগ্যতার তথ্য দেননি, ৩১ ডিসেম্বরের আগে তাঁদের তথ্য জমা দেওয়ার সুযোগ দেওয়া হচ্ছে। স্নাতক বা সরকারি ITI কোর্সের (পাঠরত/উত্তীর্ণ) প্রমাণপত্র আপডেট না থাকলে ₹২,০০০ শ্রেণি ধরা সম্ভব হবে না এবং মাধ্যমিক প্রমাণ ছাড়া আবেদন স্ক্রিনিংয়ে বাদ পড়তে পারে।'
   },
   {
     q: 'নতুন আবেদন জমা দিলে কবে নাগাদ তালিকায় নাম উঠবে?',
@@ -79,11 +83,15 @@ const applyFaqs: FAQItem[] = [
     kpis={kpis}
     jumps={jumps}
   >
-    <Notice variant="pending" lang={lang} label="অনলাইন পোর্টাল সম্পর্কিত বাস্তব অবস্থা">
+    <Notice variant="announced" lang={lang} label="আবেদন পোর্টাল ও বিজ্ঞপ্তির বাস্তব অবস্থা">
       <p>
-        ২৫ নভেম্বর ২০২৬ পর্যন্ত নবান্ন বা যুব কল্যাণ দপ্তর ভরসা প্রকল্পের জন্য স্বতন্ত্র কোনো নতুন
-        অনলাইন আবেদন পোর্টাল বা ডাউনলোডযোগ্য অফলাইন ফর্ম PDF প্রকাশ করেনি। কোনো বেসরকারি ব্লগে
-        “Apply Now” বা “Download Bharosa Form” বাটন দেখলে সেটি অফিশিয়াল নয়।
+        সরকারি পোর্টাল{' '}
+        <a href="https://bharsha.wb.gov.in/" rel="noopener noreferrer external" target="_blank">bharsha.wb.gov.in</a>{' '}
+        এবং{' '}
+        <a href="https://bharsha.wb.gov.in/SKM_C45826112516080.pdf" rel="noopener noreferrer external" target="_blank">বিজ্ঞপ্তি নং 1277/DYS/1S-03/2026 (PDF)</a>{' '}
+        চালু হয়েছে — তবে <strong>সাধারণ আবেদনকারীদের সরাসরি অনলাইন আবেদন এখনো খোলেনি</strong>
+        (“The application process will be announced by the Department”)। পোর্টালের{" "}
+        <strong>Official login</strong> শুধুমাত্র সরকারি অফিসারদের জন্য।
       </p>
     </Notice>
 
@@ -98,6 +106,24 @@ const applyFaqs: FAQItem[] = [
         ))}
       </ol>
     </details>
+
+    <div class="content-card fx">
+      <h3>সরকারি BHARSHA পোর্টাল ও বিজ্ঞপ্তি নং ১২৭৭ (PDF)</h3>
+      <p>
+        পশ্চিমবঙ্গ যুব পরিষেবা ও ক্রীড়া দপ্তরের অফিসিয়াল পোর্টাল খুলুন অথবা ২৫ নভেম্বর ২০২৬-এ প্রকাশিত
+        সরকারি বিজ্ঞপ্তির পূর্ণ PDF পড়ে সমস্ত শর্ত মিলিয়ে নিন।
+      </p>
+      <p style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:0;">
+        <a class="btn-link" href="https://bharsha.wb.gov.in/" rel="noopener noreferrer external" target="_blank">
+          অফিসিয়াল পোর্টাল খুলুন (bharsha.wb.gov.in) ↗
+        </a>
+        <a class="btn-link btn-link--secondary" href="https://bharsha.wb.gov.in/SKM_C45826112516080.pdf" rel="noopener noreferrer external" target="_blank">
+          বিজ্ঞপ্তি নং 1277 (PDF ডাউনলোড) ↗
+        </a>
+      </p>
+    </div>
+
+    <ProcessFlow lang={lang} headingId="workflow" />
 
     <h2 class="sec-h" id="which-track">কোন পথে যাবেন? ৪টি বাস্তব পরিস্থিতির তুলনা</h2>
     <p>
@@ -151,10 +177,10 @@ const applyFaqs: FAQItem[] = [
         নিতে হলে ওই রেজিস্ট্রেশন নম্বর কাজে লাগবে।
       </li>
       <li>
-        <strong>শিক্ষাগত যোগ্যতার শ্রেণি মিলিয়ে নেওয়া:</strong> ভরসা প্রকল্পে প্রথম ১৫ মাসে স্নাতক ও
-        সরকারি ITI/ভোকেশনাল পাশদের ₹২,০০০ এবং নন-গ্র্যাজুয়েটদের ₹১,৫০০ দেওয়া হবে। যাঁরা আগে
-        মাধ্যমিক বা ডিগ্রির তথ্য দেননি, দপ্তরীয় নির্দেশ অনুযায়ী সেই নথি জমা না দিলে সঠিক ভাতা শ্রেণি
-        নির্ধারণ হবে না।
+        <strong>শিক্ষাগত যোগ্যতার শ্রেণি মিলিয়ে নেওয়া:</strong> ভরসা প্রকল্পে ১ জানুয়ারি ২০২৭ থেকে
+        সর্বোচ্চ ৫ বছর পর্যন্ত স্নাতক ও সরকারি ITI (পাঠরত বা উত্তীর্ণ) প্রার্থীদের ₹২,০০০ এবং
+        মাধ্যমিক/নন-গ্র্যাজুয়েটদের ₹১,৫০০ দেওয়া হবে। যাঁরা আগে মাধ্যমিক বা ডিগ্রির তথ্য দেননি,
+        দপ্তরীয় নির্দেশ অনুযায়ী সেই নথি জমা না দিলে সঠিক ভাতা শ্রেণি নির্ধারণ হবে না।
       </li>
       <li>
         <strong>ব্যাঙ্ক অ্যাকাউন্ট ও আধার সিডিং সক্রিয় রাখা:</strong> যে ব্যাঙ্ক অ্যাকাউন্ট আগে
@@ -181,12 +207,14 @@ const applyFaqs: FAQItem[] = [
         ব্যাঙ্ক পাসবইয়ের কপি সাথে রাখুন (<a href="/document-checklist/">নথি চেকলিস্ট দেখুন</a>)।
       </li>
       <li>
-        <strong>‘আপনার সরকার আপনার পাশে’ ক্যাম্প বা CMO গ্রিভেন্স সেলে জমা:</strong> ক্যাম্প সূচি বা{' '}
-        <a href="https://cmo.wb.gov.in/" rel="noopener noreferrer external" target="_blank">cmo.wb.gov.in</a>
-        / স্থানীয় BDO ও SDO যুব কল্যাণ দপ্তরের মাধ্যমে আবেদন জমা দিলে যুব কল্যাণ দপ্তর তা খতিয়ে
-        দেখবে। <em>বিঃদ্রঃ:</em> অনেকেই <code>apas.wb.gov.in</code> (আমাদের পাড়া আমাদের সমাধান)-কে
-        যুবসাথীর নতুন অনলাইন ফর্ম পোর্টাল ভেবে খোঁজেন—সেটি মূলত এলাকার ক্যাম্প ও পাড়ার সমস্যার পোর্টাল,
-        ভরসা প্রকল্পের আলাদা ফর্ম সাইট এখনো বিজ্ঞাপিত হয়নি।
+        <strong>‘আপনার সরকার আপনার পাশে’ জন-অভিযোগ ব্যবস্থায় আবেদন:</strong> সরকারি বিজ্ঞপ্তির ধারা
+        D অনুযায়ী ‘আপনার সরকার আপনার পাশে’ পোর্টাল/ক্যাম্প বা{' '}
+        <a href="https://cmo.wb.gov.in/" rel="noopener noreferrer external" target="_blank">cmo.wb.gov.in</a>-এ
+        প্রাপ্ত আবেদনগুলো যুব পরিষেবা ও ক্রীড়া দপ্তর অনলাইনে পরীক্ষা করে মূল BHARSHA ডেটাবেসে যুক্ত
+        করবে। সরাসরি নতুন আবেদন শুরুর নোটিশ{' '}
+        <a href="https://bharsha.wb.gov.in/" rel="noopener noreferrer external" target="_blank">bharsha.wb.gov.in</a>-এ
+        প্রকাশিত হবে; কোনো প্রশ্নের জন্য <strong>6292248888</strong> বা{' '}
+        <strong>bharsha.yss@gmail.com</strong>-এ যোগাযোগ করা যাবে।
       </li>
     </ol>
 
@@ -206,7 +234,7 @@ const applyFaqs: FAQItem[] = [
       </li>
     </ul>
 
-    <div class="content-card">
+    <div class="content-card fx">
       <h3>আরও দেখুন</h3>
       <p style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:0;">
         <a class="btn-link" href="/eligibility-checker/">যোগ্যতা যাচাই টুল</a>
@@ -222,7 +250,7 @@ const applyFaqs: FAQItem[] = [
 
     <SourceList
       lang={lang}
-      ids={['indian_express_2026_11_23', 'etv_bharat_2026_11_23', 'eisamay_2026_11_23', 'wb_cmo_portal', 'wb_youth_sports_portal']}
+      ids={['wb_bharsha_portal', 'wb_bharsha_notification_1277', 'wb_cmo_portal', 'wb_youth_sports_portal', 'indian_express_2026_11_23', 'etv_bharat_2026_11_23']}
     />
   </GuideShell>
 </BaseLayout>

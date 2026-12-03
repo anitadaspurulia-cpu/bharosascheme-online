@@ -27,31 +27,35 @@ const statusLabels: Record<VerificationStatus, string> = {
   superseded: 'Superseded'
 };
 const kpis = [
-  { label: 'Age band', value: `${number.format(minAge.value)}–${number.format(maxAge.value)} years` },
+  { label: 'Age band (01.01.2027)', value: `${number.format(minAge.value)}–${number.format(maxAge.value)} years` },
   { label: 'Household cap', value: `Up to ${number.format(familyCapMembers.value)} per family` },
-  { label: 'Overlapping benefits', value: excludedSchemes.shortValue?.[lang] ?? excludedSchemes.value[lang] }
+  { label: 'Social security rule', value: excludedSchemes.shortValue?.[lang] ?? excludedSchemes.value[lang] }
 ];
 
 const jumps = [
   { href: '#criteria-table', label: 'Core Rules' },
   { href: '#family-examples', label: 'Household Scenarios' },
-  { href: '#exclusions', label: 'Scrutiny Exclusions' },
-  { href: '#checker-box', label: 'Self-Check Tool' },
+  { href: '#exclusions', label: 'Exclusions & Exceptions' },
+  { href: '#checker-box', label: 'DOB Self-Check' },
   { href: '#elig-faq', label: 'Eligibility FAQ' }
 ];
 
 const eligFaqs: FAQItem[] = [
   {
-    q: 'Are Higher Secondary (Class 12) pass candidates eligible for Rs 2,000 or Rs 1,500?',
-    a: 'Under the 23 Nov 2026 Cabinet briefing, Rs 2,000/month in Phase 1 is reserved for graduates and government vocational/ITI diploma holders, while other eligible non-graduates (Madhyamik/HS pass) qualify for Rs 1,500/month.'
+    q: 'What is the exact cut-off date for checking the 21–45 age limit?',
+    a: 'Per Official Notification No. 1277/DYS/1S-03/2026 (25.11.2026), applicants must be aged 21 to 45 years as on 1 January 2027 (01.01.2027).'
   },
   {
-    q: 'What changed from the earlier 21–40 age rule mentioned on older websites?',
-    a: 'Cabinet announcements on 23 November 2026 explicitly state the age band of 21 to 45 years, paired with Youth Welfare Department reviews every 15 days to drop beneficiaries once they cross 45.'
+    q: 'Are Manabik or Divyangjan pensioners allowed to receive BHARSHA?',
+    a: 'Yes! Section A(6) excludes beneficiaries covered under Annapurna Yojana or other State social security schemes, EXCEPT Divyangjan pensioners (such as Manabik pension beneficiaries), who remain eligible.'
   },
   {
-    q: 'Is there a confirmed Rs 1 lakh annual family income limit?',
-    a: 'Not officially confirmed yet. While some blogs repeat a Rs 1 lakh threshold, primary 23 Nov briefings and official .gov.in portals have not released a GO confirming an income limit.'
+    q: 'Do students currently enrolled in a Govt ITI course get Rs 2,000/month?',
+    a: 'Yes. Notification 1277 Section B(b) explicitly includes eligible unemployed youth who are undergoing OR have completed a vocational certificate course at a Government ITI under the Rs 2,000/month tier.'
+  },
+  {
+    q: 'Does Notification 1277 enforce a Rs 1 lakh family income limit?',
+    a: 'No. The published Notification No. 1277/DYS/1S-03/2026 sets NO family income limit under Eligibility Criteria.'
   }
 ];
 ---
@@ -75,10 +79,11 @@ const eligFaqs: FAQItem[] = [
     kpis={kpis}
     jumps={jumps}
   >
-    <Notice variant="announced" lang={lang}>
+    <Notice variant="confirmed" lang={lang} label="Confirmed in Notification 1277">
       <p>
-        Rules below reflect Cabinet press briefings from 23 November 2026 and remain subject to
-        detailed wording once the Youth Welfare Department publishes its official Government Order (GO).
+        The eligibility criteria below match Official Notification{' '}
+        <a href="https://bharsha.wb.gov.in/SKM_C45826112516080.pdf" rel="noopener noreferrer external" target="_blank">No. 1277/DYS/1S-03/2026 (25.11.2026)</a>{' '}
+        and <a href="https://bharsha.wb.gov.in/" rel="noopener noreferrer external" target="_blank">bharsha.wb.gov.in</a>.
       </p>
     </Notice>
 
@@ -99,8 +104,8 @@ const eligFaqs: FAQItem[] = [
             <td><StatusBadge status={scheme.eligibility.residency.status} lang={lang} label={statusLabels[scheme.eligibility.residency.status]} /></td>
           </tr>
           <tr>
-            <th scope="row">Age Band</th>
-            <td>21 to 45 years. {scheme.eligibility.maxAge.note?.en}</td>
+            <th scope="row">Age Band (on 01.01.2027)</th>
+            <td>21 to 45 years as on 1 January 2027. {scheme.eligibility.maxAge.note?.en}</td>
             <td><StatusBadge status={scheme.eligibility.maxAge.status} lang={lang} label={statusLabels[scheme.eligibility.maxAge.status]} /></td>
           </tr>
           <tr>
@@ -119,9 +124,14 @@ const eligFaqs: FAQItem[] = [
             <td><StatusBadge status={scheme.eligibility.familyCapMembers.status} lang={lang} label={statusLabels[scheme.eligibility.familyCapMembers.status]} /></td>
           </tr>
           <tr>
-            <th scope="row">Excluded Dual Schemes</th>
+            <th scope="row">Other State Schemes &amp; Manabik Exception</th>
             <td>{scheme.eligibility.excludedSchemes.value.en}</td>
             <td><StatusBadge status={scheme.eligibility.excludedSchemes.status} lang={lang} label={statusLabels[scheme.eligibility.excludedSchemes.status]} /></td>
+          </tr>
+          <tr>
+            <th scope="row">Electoral Roll / SIR 2026 / CAA</th>
+            <td>{scheme.eligibility.electoralRoll.value.en}</td>
+            <td><StatusBadge status={scheme.eligibility.electoralRoll.status} lang={lang} label={statusLabels[scheme.eligibility.electoralRoll.status]} /></td>
           </tr>
           <tr>
             <th scope="row">Aadhaar-Bank Linkage</th>
@@ -154,9 +164,9 @@ const eligFaqs: FAQItem[] = [
     </p>
 
     <div id="checker-box" class="content-card">
-      <h3>Run Your 6-Rule Eligibility Self-Check</h3>
+      <h3>Check Eligibility by Date of Birth &amp; 7 GO Criteria</h3>
       <p>
-        Check how residency, the 21–45 age band, education tier, 2-per-family cap, and Annapurna exclusions apply to your situation without entering any Aadhaar or OTP.
+        Verify your exact age on 1 January 2027, SIR 2026/CAA electoral condition, Divyangjan/Manabik exception, and 2-per-family limit locally with zero Aadhaar or OTP prompts.
       </p>
       <p style="margin-bottom:0;">
         <a class="btn-link" href="/en/eligibility-checker/">Open Eligibility Checker →</a>
@@ -169,7 +179,7 @@ const eligFaqs: FAQItem[] = [
 
     <SourceList
       lang={lang}
-      ids={['indian_express_2026_11_23', 'eisamay_2026_11_23', 'etv_bharat_2026_11_23']}
+      ids={['wb_bharsha_notification_1277', 'wb_bharsha_portal', 'indian_express_2026_11_23', 'eisamay_2026_11_23', 'etv_bharat_2026_11_23']}
     />
   </GuideShell>
 </BaseLayout>

@@ -14,7 +14,7 @@ const nonGrad = scheme.benefitTiers.tiers.find((t) => t.id === 'non_graduate')!;
 const firstPayment = scheme.timeline.find((event) => event.id === 'first-payment');
 ---
 <aside class="side-col" aria-label={bn ? 'দ্রুত তথ্য ও সতর্কতা' : 'Quick summary and alerts'}>
-  <div class="s-card">
+  <div class="s-card fx">
     <h3>{bn ? 'এক নজরে (At a Glance)' : 'Scheme at a Glance'}</h3>
     <div class="s-kv">
       <div><span>{bn ? 'রাজ্য' : 'State'}</span><strong>{bn ? 'পশ্চিমবঙ্গ' : 'West Bengal'}</strong></div>
@@ -32,12 +32,16 @@ const firstPayment = scheme.timeline.find((event) => event.id === 'first-payment
         </strong>
       </div>
       <div>
-        <span>{bn ? 'বয়সসীমা' : 'Age Limit'}</span>
+        <span>{bn ? 'বয়সসীমা (০১.০১.২০২৭)' : 'Age Limit (01.01.2027)'}</span>
         <strong>
           {bn
             ? `${toBnDigits(scheme.eligibility.minAge.value)}–${toBnDigits(scheme.eligibility.maxAge.value)} বছর`
             : `${scheme.eligibility.minAge.value}–${scheme.eligibility.maxAge.value} yrs`}
         </strong>
+      </div>
+      <div>
+        <span>{bn ? 'সর্বোচ্চ মেয়াদ' : 'Max Duration'}</span>
+        <strong>{bn ? `সর্বোচ্চ ${toBnDigits(scheme.maxDurationYears)} বছর` : `Up to ${scheme.maxDurationYears} yrs`}</strong>
       </div>
       <div>
         <span>{bn ? 'পারিবারিক সীমা' : 'Family Cap'}</span>
@@ -48,12 +52,13 @@ const firstPayment = scheme.timeline.find((event) => event.id === 'first-payment
         </strong>
       </div>
       {firstPayment && (
-        <div><span>{bn ? 'ঘোষিত শুরু' : 'Rollout target'}</span><strong>{firstPayment.dateLabel[lang]}</strong></div>
+        <div><span>{bn ? 'কার্যকর তারিখ' : 'Effective Date'}</span><strong>{bn ? '১ জানুয়ারি ২০২৭' : '1 January 2027'}</strong></div>
       )}
+      <div><span>{bn ? 'সরকারি হেল্পলাইন' : 'Govt Helpline'}</span><strong>6292248888</strong></div>
     </div>
   </div>
 
-  <div class="s-card s-alert">
+  <div class="s-card s-alert fx">
     <h3>{bn ? 'প্রতারণা সতর্কতা' : 'Fraud Warning'}</h3>
     <p>
       {bn
@@ -62,7 +67,7 @@ const firstPayment = scheme.timeline.find((event) => event.id === 'first-payment
     </p>
   </div>
 
-  <div class="s-card">
+  <div class="s-card fx">
     <h3>{bn ? 'সহায়ক টুলস ও গাইড' : 'Guides & Tools'}</h3>
     <ul class="s-links">
       <li><a href={p('/eligibility-checker/')}>{bn ? 'যোগ্যতা যাচাই টুল →' : 'Eligibility Checker →'}</a></li>
@@ -75,9 +80,19 @@ const firstPayment = scheme.timeline.find((event) => event.id === 'first-payment
     </ul>
   </div>
 
-  <div class="s-card">
+  <div class="s-card fx">
     <h3>{bn ? 'সরকারি পোর্টাল (.gov.in)' : 'Official Portals (.gov.in)'}</h3>
     <ul class="s-links">
+      <li>
+        <a href={SOURCE_REGISTER.wb_bharsha_portal.url} rel="noopener noreferrer external" target="_blank">
+          bharsha.wb.gov.in — {bn ? 'অফিসিয়াল BHARSHA পোর্টাল' : 'Official BHARSHA Portal'}
+        </a>
+      </li>
+      <li>
+        <a href={SOURCE_REGISTER.wb_bharsha_notification_1277.url} rel="noopener noreferrer external" target="_blank">
+          {bn ? 'সরকারি বিজ্ঞপ্তি নং 1277 (PDF)' : 'Notification No. 1277 (PDF)'}
+        </a>
+      </li>
       <li>
         <a href={SOURCE_REGISTER.wb_portal.url} rel="noopener noreferrer external" target="_blank">
           wb.gov.in — {bn ? 'মূল রাজ্য পোর্টাল' : 'State Portal'}
@@ -105,9 +120,12 @@ const firstPayment = scheme.timeline.find((event) => event.id === 'first-payment
     border-radius: var(--radius-lg);
     padding: 18px;
     box-shadow: var(--shadow-sm);
+    transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease);
   }
   .s-card:hover {
+    transform: translateY(-3px);
     border-color: var(--line-strong);
+    box-shadow: var(--shadow-md);
   }
   .s-card h3 {
     margin: 0 0 12px;
@@ -167,8 +185,8 @@ const firstPayment = scheme.timeline.find((event) => event.id === 'first-payment
     font-weight: 500;
   }
   .s-links a:hover {
-    color: var(--accent-600);
-    background: var(--accent-50);
+    color: var(--accent-700);
+    background: var(--saffron-50);
   }
   .s-alert {
     background: var(--danger-bg);

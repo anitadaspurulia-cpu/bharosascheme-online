@@ -1,5 +1,23 @@
 # CHANGELOG.md
 
+## [0.8.0] - 2026-12-03
+
+- Redesigned overall visual theme (`DESIGN.md`, `src/styles/global.css`) to the owner-approved **Warm Saffron, Burnt Sienna & Ivory Design System** matching `bharsha.wb.gov.in` aesthetics while strictly retaining independent `BharosaScheme.online` non-government attribution:
+  - **Floating Glass Pill Navbar (`Header.astro`, `LanguageSwitcher.astro`):** Sticky floating rounded frosted container (`border-radius: 20px`), vibrant burnt-orange active pill, deep sienna wordmark tint, desktop/tablet radiant burnt-orange (`#e06a12 -> #b84905`) `Apply Online ↗` / `আবেদন পোর্টাল ↗` button opening `https://bharsha.wb.gov.in/`, and mobile drawer CTA.
+  - **Poster-Circle Hero & Orbiting Benefit Card (`GuideShell.astro`, `HomeGuide.astro`, `Breadcrumbs.astro`):** Crisp ivory hero (`#ffffff -> #fffaf2`) with radiant 3-stop saffron polka-dot right poster circle (`#e36a12 -> #cc5406 -> #b24705`) ringed by `#ffbb02` & `#ffffff` plus subtle bottom-left polka dot texture, pulsing **Official Notification No. 1277/DYS/1S-03/2026 PDF** banner box, orbiting conic-gradient **₹1,500–₹2,000** payout visual card (`#d25a0a -> #b24705 -> #883503`) + floating glass chips on homepage, terracotta `.kpi-panel` on subpages, and primary `"Apply Online (bharsha.wb.gov.in) ↗"` CTA opening the official government portal cleanly in a new tab.
+  - **Clean Non-Underlined Typography & Spotlight Cards (`BaseLayout.astro`, `global.css`, `Sidebar.astro`):** Removed permanent underlines across text/hero/timeline links (`text-decoration: none`, rich burnt-orange `#b24705` weight with warm `#fff5dc` hover tint), and added `.fx` mouse-follow saffron radial glow (`--mx`/`--my`), `-4px` card lift, top gradient accent reveal bar, and icon rotation across tier, rule, action, timeline, content, and sidebar cards.
+  - **Animated Connected-Line Workflow (`ProcessFlow.astro`, `HomeGuide.astro`, `how-to-apply.astro`, `en/how-to-apply.astro`):** Built the radiant terracotta-sienna 4-step workflow band with amber aurora glows, rounded-square glass step nodes, yellow-to-gold (`#fce400 -> #ffbb02`) active illumination, and animated connecting progress rail (`.flow-track` / `.flow-fill`, collapsing vertically on mobile `<= 819px`) that steps automatically and fills immediately to any step card on hover/focus.
+  - **Editorial polish (`Footer.astro`, `FAQ.astro`, `Notice.astro`):** Brighter warm burnt-orange footer gradient (`#a64305 -> #7e3103`) with direct official portal & GO PDF links and fixed `how-to-apply` phrasing.
+
+## [0.7.0] - 2026-12-03
+
+- Verified and integrated the official **BHARSHA (`ভরসা`)** portal (`https://bharsha.wb.gov.in/`) and Official Notification **No. 1277/DYS/1S-03/2026** (`25.11.2026`, `SKM_C45826112516080.pdf`) into `src/data/scheme.ts` (`REVIEW_DATE = 2026-12-03`).
+- Updated confirmed scheme facts across `scheme.ts` and all bilingual guides (`/`, `/en/`, `/eligibility/`, `/benefits/`, `/dates/`, `/how-to-apply/`, `/status-check/`, `/documents/`, `/dbt-link/`, `/updates/`, `/official-resources/`, `/faq/`, `/tools/`):
+  - Effective date and age cut-off (`21–45` as on `01.01.2027`), maximum 5-year support duration, undergoing/completed Government ITI Rs 2,000 tier, sole Aadhaar-seeded bank account, official helpline (`6292248888`, `bharsha.yss@gmail.com`), Divyangjan/Manabik pension allowance, SIR 2026 / Tribunal / CAA condition, and explicit note that GO 1277 sets no income ceiling.
+  - Added clear hero/sidebar/guide links to `bharsha.wb.gov.in` and Notification No. 1277 PDF while warning visitors that public online registration has not opened yet and `Official login` (`BYS_Admin_Login.aspx`) is strictly for verification officers.
+- Upgraded `EligibilityChecker.astro` to accept Date of Birth (computing exact age on `01.01.2027`), support the Divyangjan/Manabik pension exception, and evaluate the Section A(7) electoral roll / SIR 2026 / CAA requirement; upgraded `BenefitCalculator.astro` to support 1–60 months (up to 5 years per GO 1277).
+- Added Warm Saffron & Cream visual design preview (`_previews/preview-4-bharsha-saffron.html`) inspired by the BHARSHA palette for owner review without altering approved `DESIGN.md` tokens.
+
 ## [0.6.15] - 2026-11-27
 
 - Replaced inline calculator and eligibility forms on `HomeGuide.astro` (`/` and `/en/`) with launch cards pointing to the dedicated tool routes, keeping interactive tools strictly untracked on `/eligibility-checker/`, `/benefit-calculator/`, and `/document-checklist/`.

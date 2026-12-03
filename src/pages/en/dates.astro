@@ -18,13 +18,13 @@ const keywords = [
   'bharosa scheme in west bengal'
 ];
 
-const verification = scheme.timeline.find((event) => event.id === 'verification');
+const notification = scheme.timeline.find((event) => event.id === 'notification');
 const payment = scheme.timeline.find((event) => event.id === 'first-payment');
-const reviewDays = scheme.benefitTiers.reviewCadenceDays.toLocaleString('en-IN');
 const kpis = [
-  { label: 'Record verification', value: verification?.dateLabel[lang] ?? '' },
-  { label: 'Announced payment start', value: payment?.dateLabel[lang] ?? '' },
-  { label: 'List review cadence', value: `Every ${reviewDays} days` }
+  { label: 'Notification 1277 Date', value: notification?.dateLabel[lang] ?? '' },
+  { label: 'Effective & Age Cut-off', value: '1 January 2027 (01.01.2027)' },
+  { label: 'Max Support Duration', value: 'Up to 5 years' },
+  { label: 'Payment Window', value: payment?.dateLabel[lang] ?? '' }
 ].filter(({ value }) => value);
 
 const jumps = [
@@ -103,7 +103,7 @@ const datesFaqs: FAQItem[] = [
 
     <SourceList
       lang={lang}
-      ids={['indian_express_2026_11_23', 'eisamay_2026_11_23', 'etv_bharat_2026_11_23', 'the_hindu_2026_02_23']}
+      ids={['wb_bharsha_notification_1277', 'wb_bharsha_portal', 'indian_express_2026_11_23', 'eisamay_2026_11_23', 'etv_bharat_2026_11_23', 'the_hindu_2026_02_23']}
     />
   </GuideShell>
 </BaseLayout>

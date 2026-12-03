@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import GuideShell from '@/components/GuideShell.astro';
 import Notice from '@/components/Notice.astro';
+import ProcessFlow from '@/components/ProcessFlow.astro';
 import StatusBadge from '@/components/StatusBadge.astro';
 import SourceList from '@/components/SourceList.astro';
 import FAQ from '@/components/FAQ.astro';
@@ -14,24 +15,25 @@ const { lang } = Astro.props;
 const bn = lang === 'bn';
 const p = (path: string) => localizePath(path, lang);
 const { eligibility, benefitTiers, applicationChannels, operationalStatus } = scheme;
-const { officialGoUrl, officialPortalUrl } = applicationChannels;
+const { officialGoUrl, officialPortalUrl, helpline, onlineApplyStatus } = applicationChannels;
 const number = new Intl.NumberFormat(bn ? 'bn-IN' : 'en-IN');
 const money = (amount: number) => `₹${number.format(amount)}`;
 const monthly = benefitTiers.tiers.map((tier) => money(tier.phase1MonthlyInr)).join(' / ');
 const age = `${number.format(eligibility.minAge.value)}–${number.format(eligibility.maxAge.value)}`;
 const cap = number.format(eligibility.familyCapMembers.value);
+const maxYears = number.format(scheme.maxDurationYears);
 const title = bn
-  ? 'পশ্চিমবঙ্গ ভরসা প্রকল্প: ভাতা, তারিখ, যোগ্যতা ও যাচাই তথ্য'
-  : 'West Bengal Bharosa Scheme: Allowance, Dates & Eligibility';
+  ? 'পশ্চিমবঙ্গ ভরসা প্রকল্প (BHARSHA): ভাতা, তারিখ, যোগ্যতা ও বিজ্ঞপ্তি'
+  : 'West Bengal BHARSHA (Bharosa) Scheme: Notification, Dates & Eligibility';
 const cabinet = scheme.timeline.find((event) => event.id === 'cabinet');
 const year = cabinet?.isoDate?.slice(0, 4) ?? '';
 const edition = bn ? toBnDigits(year) : year;
 const heading = bn
-  ? `পশ্চিমবঙ্গ ভরসা প্রকল্প ${edition} (Bharosa Scheme): ভাতা, তারিখ, যোগ্যতা ও যাচাই তথ্য`
-  : `West Bengal Bharosa Scheme ${edition}: Allowance, Dates, Eligibility & Verification`;
+  ? `পশ্চিমবঙ্গ ভরসা প্রকল্প ${edition} (BHARSHA): ভাতা, বিজ্ঞপ্তি, যোগ্যতা ও তারিখ`
+  : `West Bengal BHARSHA (Bharosa) Scheme ${edition}: Allowance, GO PDF & Eligibility`;
 const description = bn
-  ? 'পশ্চিমবঙ্গের ভরসা কর্মসূচির ঘোষিত ভাতা, যোগ্যতা, আবেদনের পথ এবং আগের বাংলার যুবসাথী আবেদনের যাচাইয়ের তথ্য দেখুন। যুবশক্তি ভরসা কার্ডের প্রস্তাবের সঙ্গে পার্থক্য জানুন।'
-  : 'Check West Bengal Bharosa Scheme allowance, eligibility, application routes and verification for former Banglar Yuva Sathi applicants. Understand the separate Yuvashakti proposal.';
+  ? 'সরকারি বিজ্ঞপ্তি নং 1277 ও অফিসিয়াল পোর্টাল bharsha.wb.gov.in অনুযায়ী ভরসা প্রকল্পের মাসিক ভাতা (₹২,০০০/₹১,৫০০), ০১.০১.২০২৭ বয়স সীমা, সর্বোচ্চ ৫ বছরের মেয়াদ এবং হেল্পলাইন দেখুন।'
+  : 'Verified details from Official Notification 1277/DYS/1S-03/2026 & bharsha.wb.gov.in: Rs 2,000/Rs 1,500 allowance for up to 5 years, 01.01.2027 age cutoff, Divyangjan exception, and SIR 2026 rules.';
 const sections = {
   benefits: [bn ? 'মাসিক ভাতা ও মোট হিসাব' : 'Monthly allowances and estimated totals', bn ? 'ভাতা ও হিসাব' : 'Payout tiers'],
   overview: [bn ? 'ভরসা প্রকল্পের মূল তথ্য' : 'Bharosa Scheme at a glance', bn ? 'মূল তথ্য ছক' : 'Reference table'],
@@ -52,16 +54,14 @@ const verification = scheme.timeline.find((event) => event.id === 'verification'
 const firstPayment = scheme.timeline.find((event) => event.id === 'first-payment');
 const proposedIncrease = scheme.timeline.find((event) => event.id === 'proposed-increase');
 const kpis = [
-  { label: bn ? 'ঘোষিত মাসিক ভাতা' : 'Announced monthly benefit', value: monthly },
-  { label: bn ? 'বয়স ও পরিবারপিছু সীমা' : 'Age and household cap', value: bn ? `${age} বছর · সর্বোচ্চ ${cap} জন` : `${age} years · up to ${cap} per family` },
+  { label: bn ? 'নিশ্চিত মাসিক ভাতা' : 'Notified monthly benefit', value: `${monthly} (${bn ? `সর্বোচ্চ ${maxYears} বছর` : `up to ${maxYears} yrs`})` },
+  { label: bn ? 'বয়স (০১.০১.২০২৭) ও পরিবার' : 'Age (01.01.2027) & cap', value: bn ? `${age} বছর · সর্বোচ্চ ${cap} জন` : `${age} yrs · max ${cap} / family` },
   { label: bn ? 'আগের আবেদন যাচাই' : 'Existing-record verification', value: verification?.dateLabel[lang] ?? '' },
-  { label: bn ? 'ঘোষিত ভাতা শুরুর সময়' : 'Announced payment start', value: firstPayment?.dateLabel[lang] ?? '' },
-  { label: bn ? 'ভাতা পাঠানোর মাধ্যম' : 'Payment method', value: benefitTiers.paymentMethod[lang] },
+  { label: bn ? 'কার্যকর তারিখ' : 'Effective rollout', value: bn ? '১ জানুয়ারি ২০২৭ থেকে' : 'From 1 January 2027' },
+  { label: bn ? 'সরকারি বিজ্ঞপ্তি PDF' : 'Official GO Notification', value: `No. ${scheme.notificationNumber}` },
   {
-    label: bn ? 'সরকারি আবেদন পোর্টাল' : 'Official application portal',
-    value: officialPortalUrl.status === 'confirmed' && officialPortalUrl.value
-      ? (bn ? 'সরকারি লিঙ্ক প্রকাশিত' : 'Official link published')
-      : (bn ? 'সরকারি লিঙ্কের অপেক্ষায়' : 'Official link awaited')
+    label: bn ? 'অফিসিয়াল পোর্টাল' : 'Official BHARSHA Portal',
+    value: 'bharsha.wb.gov.in'
   }
 ].filter(({ value }) => value);
 const sources = [...new Set([
@@ -74,30 +74,30 @@ const sources = [...new Set([
 const homeFaqs = bn
   ? [
       {
-        q: 'ভরসা প্রকল্পের ঘোষিত মাসিক ভাতা ও প্রথম কিস্তির সময়কাল কত?',
-        a: `প্রথম ১৫ মাসের (জানুয়ারি ২০২৭ – মার্চ ২০২৮) ঘোষিত হার স্নাতক/সরকারি ITI ডিপ্লোমায় ${money(benefitTiers.tiers[0].phase1MonthlyInr)} এবং অন্য যোগ্য নন-গ্র্যাজুয়েটদের ${money(benefitTiers.tiers[1].phase1MonthlyInr)}। সম্পূর্ণ হিসাবের জন্য ভাতা ও সুবিধা গাইড দেখুন।`
+        q: 'bharsha.wb.gov.in পোর্টালে কি সরাসরি অনলাইন আবেদন করা যাচ্ছে?',
+        a: `না — অফিসিয়াল পোর্টাল bharsha.wb.gov.in ও বিজ্ঞপ্তি নং 1277 (PDF) চালু হলেও সাধারণ নাগরিকদের অনলাইন আবেদন প্রক্রিয়া এখনো দপ্তর থেকে শুরু হয়নি ("The application process will be announced by the Department")। পোর্টালে থাকা "Official login" শুধুমাত্র অফিসারদের জন্য।`
       },
       {
-        q: 'আগের বাংলার যুবসাথী আবেদন কি নতুন করে আবার জমা দিতে হবে?',
-        a: 'না — পূর্ববর্তী ডিজিটাইজড আবেদনগুলো ৩১ ডিসেম্বর ২০২৬ পর্যন্ত যাচাই করা হচ্ছে; অসম্পূর্ণ শিক্ষাগত তথ্য আপডেট রাখলেই চলবে। নতুন বা বাদ পড়া প্রার্থীরা আবেদন গাইড অনুসরণ করুন।'
+        q: 'ভরসা প্রকল্পে কত টাকা, কত বছর ধরে পাওয়া যাবে এবং বয়স কত?',
+        a: `১ জানুয়ারি ২০২৭ (০১.০১.২০২৭) তারিখে বয়স ২১ থেকে ৪৫ বছরের মধ্যে হলে স্নাতক ও সরকারি ITI (পাঠরত বা উত্তীর্ণ) প্রার্থীরা মাসে ${money(benefitTiers.tiers[0].phase1MonthlyInr)} এবং মাধ্যমিক/নন-গ্র্যাজুয়েটরা মাসে ${money(benefitTiers.tiers[1].phase1MonthlyInr)} পাবেন — সর্বোচ্চ ৫ বছর পর্যন্ত।`
       },
       {
-        q: 'এই ওয়েবসাইট থেকে কি সরাসরি আবেদন বা স্ট্যাটাস দেখা যায়?',
-        a: 'না — এটি একটি বেসরকারি তথ্য-পোর্টাল; সরকারি বিজ্ঞপ্তি ও পোর্টাল প্রকাশিত হলে তা সরকারি সূত্র ও আপডেট পাতায় যুক্ত করা হবে।'
+        q: 'মানবিক পেনশন পেলে কি ভরসা প্রকল্পের টাকা পাওয়া যাবে, এবং সরকারি হেল্পলাইন কী?',
+        a: 'হ্যাঁ — বিজ্ঞপ্তি নং 1277 অনুযায়ী অন্নপূর্ণাসহ অন্য রাজ্য ভাতা প্রাপকেরা বাদ পড়লেও মানবিকসহ যেকোনো দিব্যাঙ্গজন পেনশন প্রাপকেরা যোগ্য। সরকারি হেল্পলাইন: 6292248888 ও ইমেল bharsha.yss@gmail.com।'
       }
     ]
   : [
       {
-        q: 'What are the Phase-1 stipend tiers and start window?',
-        a: `Phase 1 (Jan 2027 – Mar 2028) announces ${money(benefitTiers.tiers[0].phase1MonthlyInr)}/month for graduates & govt ITI holders and ${money(benefitTiers.tiers[1].phase1MonthlyInr)}/month for eligible non-graduates; see full terms on our Benefits guide.`
+        q: 'Can applicants apply online on bharsha.wb.gov.in right now?',
+        a: 'Not yet — while bharsha.wb.gov.in and Official Notification No. 1277/DYS/1S-03/2026 (PDF) are live, public registration has not opened yet (“The application process will be announced by the Department”). The “Official login” button is strictly for verification staff.'
       },
       {
-        q: 'Do prior Banglar Yuva Sathi applicants have to submit fresh forms?',
-        a: 'Existing digitized filings remain under verification through 31 December 2026 without a fresh application, whereas omitted or first-time applicants follow our How to Apply guide.'
+        q: 'What are the notified payout rates, maximum duration, and age cut-off?',
+        a: `Effective 1 January 2027, eligible applicants aged 21–45 as on 01.01.2027 receive ${money(benefitTiers.tiers[0].phase1MonthlyInr)}/month (graduates & Youth undergoing/completing Govt ITI courses) or ${money(benefitTiers.tiers[1].phase1MonthlyInr)}/month (Madhyamik/non-graduate) for up to 5 years.`
       },
       {
-        q: 'Can applications or Aadhaar verification be submitted on BharosaScheme.online?',
-        a: 'No — BharosaScheme.online never collects applications, Aadhaar numbers, or OTPs; track genuine state portals listed in our Official Resources directory.'
+        q: 'Are Divyangjan/Manabik pensioners eligible, and what is the official helpline?',
+        a: 'Yes — Notification 1277 excludes Annapurna Yojana and other state social security schemes, except Divyangjan pensions like Manabik, which are permitted. Official helpline: 6292248888 and bharsha.yss@gmail.com.'
       }
     ];
 const homeUpdates = scheme.updates.map((update) => ({
@@ -119,6 +119,49 @@ const homeUpdates = scheme.updates.map((update) => ({
   lastUpdated={REVIEW_DATE}
 >
   <GuideShell lang={lang} heading={heading} lede={scheme.officialTitleNote.value[lang]} kpis={kpis} jumps={jumps}>
+    <div slot="hero-visual" class="visual">
+      <div class="orbit" aria-hidden="true"></div>
+      <div class="glass-chip glass-chip--top" aria-hidden="true">
+        {bn ? '★ বয়স ২১–৪৫ (০১.০১.২০২৭)' : '★ Age 21–45 on 01.01.2027'}
+      </div>
+      <div class="bcard">
+        <div class="bcard__top">
+          <span class="bcard__kicker">{bn ? 'BHARSHA · বিজ্ঞপ্তি ১২৭৭' : 'BHARSHA · GO 1277'}</span>
+          <span class="bcard__badge">{bn ? 'সর্বোচ্চ ৫ বছর' : 'Up to 5 Years'}</span>
+        </div>
+        <div class="bcard__amount">
+          {bn ? '₹১,৫০০–₹২,০০০' : '₹1,500–₹2,000'}
+        </div>
+        <div class="bcard__sub">
+          {bn
+            ? 'মাসিক ভাতা · সরাসরি আধার-সিডেড ব্যাঙ্কে DBT'
+            : 'Monthly DBT allowance · From 1 January 2027'}
+        </div>
+        <div class="bcard__meter" aria-hidden="true"><span></span></div>
+        <div class="bcard__rows">
+          <div class="bcard__row">
+            <span>{bn ? 'স্নাতক ও সরকারি ITI (পাঠরত/উত্তীর্ণ)' : 'Graduate & Govt. ITI Tier'}</span>
+            <strong>{bn ? '₹২,০০০ / মাস' : '₹2,000 / mo'}</strong>
+          </div>
+          <div class="bcard__row">
+            <span>{bn ? 'মাধ্যমিক ও সমতুল্য (নন-গ্র্যাজুয়েট)' : 'Madhyamik & Non-Graduate'}</span>
+            <strong>{bn ? '₹১,৫০০ / মাস' : '₹1,500 / mo'}</strong>
+          </div>
+          <div class="bcard__row">
+            <span>{bn ? 'পারিবারিক সীমা ও মানবিক ব্যতিক্রম' : 'Family Cap & Divyangjan'}</span>
+            <strong>{bn ? 'সর্বোচ্চ ২ জন · মানবিক যোগ্য' : 'Max 2 · Manabik OK'}</strong>
+          </div>
+        </div>
+        <div class="bcard__foot">
+          <a href={p('/eligibility-checker/')}>{bn ? 'যোগ্যতা যাচাই →' : 'Eligibility Checker →'}</a>
+          <a href={p('/benefit-calculator/')}>{bn ? '৫-বছর হিসাব →' : '5-Yr Calculator →'}</a>
+        </div>
+      </div>
+      <div class="glass-chip glass-chip--bot" aria-hidden="true">
+        {bn ? '✓ ২৩ জেলা · SIR 2026 নিয়ম' : '✓ 23 Districts · SIR 2026 Rules'}
+      </div>
+    </div>
+
     <Notice variant={operationalStatus.status} lang={lang}>
       <p>{operationalStatus.value[lang]}</p>
     </Notice>
@@ -137,16 +180,16 @@ const homeUpdates = scheme.updates.map((update) => ({
     <p>{benefitTiers.phase1Window[lang]} · <a href={p('/benefits/')}>{bn ? 'ভাতার বিস্তারিত গাইড' : 'Read the benefits guide'}</a></p>
     <div class="tier-grid">
       {benefitTiers.tiers.map((tier) => (
-        <div class:list={['tier-card', { 'tier-card--featured': tier.id === 'graduate_tech' }]}>
+        <div class:list={['tier-card', 'fx', { 'tier-card--featured': tier.id === 'graduate_tech' }]}>
           <StatusBadge status={tier.statusPhase1} lang={lang} />
           <h3>{tier.label[lang]}</h3>
           <div class="tier-amount">{money(tier.phase1MonthlyInr)} <span>{bn ? '/ মাস' : '/ month'}</span></div>
           <p>
-            {bn ? 'প্রথম পর্যায়ের আনুমানিক সর্বোচ্চ মোট' : 'Estimated first-phase maximum'}{' '}
-            <strong>{money(tier.phase1MonthlyInr * scheme.phase1DurationMonths)}</strong>
+            {bn ? `সর্বোচ্চ ${maxYears} বছরে মোট (${number.format(scheme.maxDurationMonths)} মাস)` : `Max up to ${maxYears} years (${number.format(scheme.maxDurationMonths)} mos)`}{' '}
+            <strong>{money(tier.phase1MonthlyInr * scheme.maxDurationMonths)}</strong>
           </p>
           <p>
-            {bn ? 'পরবর্তী পর্যায়ের প্রস্তাবিত মাসিক হার' : 'Proposed later monthly rate'}{' '}
+            {bn ? 'প্রস্তাবিত ২০২৮–২৯ হার (বিজ্ঞপ্তির বাইরে)' : 'Proposed FY 2028–29 rate (outside GO 1277)'}{' '}
             <strong>{money(tier.phase2ProposedMonthlyInr)}</strong>
           </p>
         </div>
@@ -163,21 +206,41 @@ const homeUpdates = scheme.updates.map((update) => ({
         <tbody>
           <tr><th scope="row">{bn ? 'প্রকল্পের নাম' : 'Scheme name'}</th><td>{scheme.name[lang]}</td></tr>
           <tr><th scope="row">{bn ? 'দায়িত্বে থাকা দপ্তর' : 'Department'}</th><td>{scheme.administeredBy.value[lang]}</td></tr>
-          <tr><th scope="row">{bn ? 'ঘোষিত মাসিক ভাতা' : 'Announced monthly rates'}</th><td>{monthly} · {benefitTiers.phase1Window[lang]}</td></tr>
-          <tr><th scope="row">{bn ? 'পরবর্তী পর্যায়' : 'Future phase'}</th><td>{benefitTiers.phase2Window[lang]}</td></tr>
-          <tr><th scope="row">{bn ? 'ভাতা পাঠানোর সময়' : 'Payment schedule'}</th><td>{benefitTiers.disbursementSchedule[lang]}</td></tr>
-          {[
-            { label: bn ? 'সরকারি আদেশ' : 'Government Order', field: officialGoUrl },
-            { label: bn ? 'আবেদন পোর্টাল' : 'Application portal', field: officialPortalUrl }
-          ].map(({ label, field }) => (
-            <tr>
-              <th scope="row">{label}</th>
-              <td>
-                <StatusBadge status={field.status} lang={lang} />{' '}
-                {field.value ? <a href={field.value}>{label}</a> : field.note?.[lang]}
-              </td>
-            </tr>
-          ))}
+          <tr><th scope="row">{bn ? 'নিশ্চিত মাসিক ভাতা' : 'Notified monthly rates'}</th><td>{monthly} · {benefitTiers.phase1Window[lang]}</td></tr>
+          <tr><th scope="row">{bn ? 'সর্বোচ্চ সময়সীমা' : 'Maximum period'}</th><td>{bn ? `সর্বোচ্চ ${maxYears} বছর (শর্ত পূরণ সাপেক্ষে)` : `Up to ${maxYears} years (subject to conditions)`}</td></tr>
+          <tr><th scope="row">{bn ? 'ভাতা পাঠানোর নিয়ম' : 'Payment schedule'}</th><td>{benefitTiers.disbursementSchedule[lang]}</td></tr>
+          <tr>
+            <th scope="row">{bn ? 'সরকারি বিজ্ঞপ্তি (GO)' : 'Official Notification'}</th>
+            <td>
+              <StatusBadge status={officialGoUrl.status} lang={lang} />{' '}
+              {officialGoUrl.value && (
+                <a href={officialGoUrl.value} rel="noopener noreferrer external" target="_blank">
+                  {bn ? `বিজ্ঞপ্তি নং ${scheme.notificationNumber} (PDF ডাউনলোড)` : `Notification No. ${scheme.notificationNumber} (View PDF)`}
+                </a>
+              )}{' '}
+              · {officialGoUrl.note?.[lang]}
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">{bn ? 'অফিসিয়াল পোর্টাল' : 'Official portal'}</th>
+            <td>
+              <StatusBadge status={officialPortalUrl.status} lang={lang} />{' '}
+              {officialPortalUrl.value && (
+                <a href={officialPortalUrl.value} rel="noopener noreferrer external" target="_blank">
+                  bharsha.wb.gov.in
+                </a>
+              )}{' '}
+              · <StatusBadge status={onlineApplyStatus.status} lang={lang} label={bn ? 'পাবলিক আবেদন এখনো খোলেনি' : 'Public apply awaited'} />{' '}
+              {onlineApplyStatus.value[lang]}
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">{bn ? 'সরকারি হেল্পডেস্ক' : 'Official Helpline'}</th>
+            <td>
+              <StatusBadge status={helpline.status} lang={lang} />{' '}
+              <a href="tel:+916292248888">6292248888</a> · <a href={`mailto:${applicationChannels.officialEmail}`}>{applicationChannels.officialEmail}</a>
+            </td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -204,12 +267,12 @@ const homeUpdates = scheme.updates.map((update) => ({
       </table>
     </div>
     <p><a href={p('/dates/')}>{bn ? 'সম্পূর্ণ সময়সূচি দেখুন' : 'See the full timeline'} →</a></p>
-    <div class="content-card">
-      <h3>{bn ? '১৫ মাসের ভাতা ক্যালকুলেটর' : '15-Month Benefit Calculator'}</h3>
+    <div class="content-card fx">
+      <h3>{bn ? 'ভাতা ক্যালকুলেটর (সর্বোচ্চ ৫ বছর / ৬০ মাস)' : 'BHARSHA Benefit Calculator (Up to 5 Years)'}</h3>
       <p>
         {bn
-          ? 'স্নাতক/সরকারি ITI (₹২,০০০/মাস) ও নন-গ্র্যাজুয়েট (₹১,৫০০/মাস) শ্রেণি অনুযায়ী ১ থেকে ১৫ মাসের মোট হিসাব এবং প্রস্তাবিত ২০২৮–২৯ হার আলাদাভাবে দেখুন।'
-          : 'Estimate 1 to 15 months across Graduate/Govt ITI (Rs 2,000/mo) and Non-Graduate (Rs 1,500/mo) tiers separately from proposed FY 2028–29 rates.'}
+          ? 'বিজ্ঞপ্তি নং 1277 অনুযায়ী স্নাতক/সরকারি ITI (₹২,০০০/মাস) ও মাধ্যমিক/নন-গ্র্যাজুয়েট (₹১,৫০০/মাস) শ্রেণিতে ১ থেকে ৬০ মাসের (সর্বোচ্চ ৫ বছর) মোট ভাতা হিসাব করুন।'
+          : 'Estimate 1 to 60 months (up to the 5-year limit under Notification 1277) across Graduate/Govt ITI (Rs 2,000/mo) and Madhyamik/Non-Graduate (Rs 1,500/mo) tiers.'}
       </p>
       <p style="margin-bottom:0;">
         <a class="btn-link" href={p('/benefit-calculator/')}>
@@ -220,33 +283,45 @@ const homeUpdates = scheme.updates.map((update) => ({
 
     <h2 class="sec-h" id="eligibility">{sections.eligibility[0]}</h2>
     <div class="rule-grid">
-  <div class="rule-card">
-        <h3>{bn ? `বয়স ${age} বছর ও বাসস্থান` : `Age ${age} and residency`}</h3>
-        <p>{eligibility.residency.value[lang]}</p>
+      <div class="rule-card fx">
+        <span class="card-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+        </span>
+        <h3>{bn ? `বয়স ${age} (০১.০১.২০২৭ অনুযায়ী) ও বাসস্থান` : `Age ${age} (on 01.01.2027) & residency`}</h3>
+        <p>{eligibility.residency.value[lang]} {eligibility.minAge.note?.[lang]}</p>
       </div>
-      <div class="rule-card">
-        <h3>{bn ? 'পড়াশোনা ও কাজের অবস্থা' : 'Education and employment'}</h3>
+      <div class="rule-card fx">
+        <span class="card-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </span>
+        <h3>{bn ? 'পড়াশোনা ও কাজের অবস্থা' : 'Education (incl. ITI ongoing) & employment'}</h3>
         <p>{eligibility.education.value[lang]} {eligibility.employmentStatus.value[lang]}</p>
       </div>
-      <div class="rule-card">
-        <h3>{bn ? `পরিবারপিছু সর্বোচ্চ ${cap} জন` : `Up to ${cap} per family`}</h3>
-        <p>{eligibility.excludedSchemes.shortValue?.[lang] ?? eligibility.excludedSchemes.value[lang]}</p>
+      <div class="rule-card fx">
+        <span class="card-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </span>
+        <h3>{bn ? `পরিবারপিছু ${cap} জন ও মানবিক ব্যতিক্রম` : `Max ${cap}/family & Manabik allowed`}</h3>
+        <p>{eligibility.excludedSchemes.value[lang]}</p>
       </div>
-      <div class="rule-card">
-        <h3>{bn ? 'পরিবারের আয়সীমা' : 'Household income limit'}</h3>
-        <p><StatusBadge status={eligibility.familyIncomeLimit.status} lang={lang} /> {eligibility.familyIncomeLimit.note?.[lang]}</p>
+      <div class="rule-card fx">
+        <span class="card-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>
+        </span>
+        <h3>{bn ? 'SIR 2026 ভোটার তালিকা ও আয়সীমা' : 'SIR 2026 Roll / CAA & No Income Cap'}</h3>
+        <p>{eligibility.electoralRoll.value[lang]} {eligibility.familyIncomeLimit.note?.[lang]}</p>
       </div>
     </div>
     <p><a href={p('/eligibility/')}>{bn ? 'যোগ্যতার বিস্তারিত নিয়ম' : 'Read the full eligibility guide'} →</a></p>
 
     <h2 class="sec-h" id="tools">{sections.tools[0]}</h2>
-    <p>{bn ? 'ঘোষিত নিয়ম অনুযায়ী আমাদের স্বাধীন ব্রাউজার টুলগুলো ব্যবহার করুন — কোনো তথ্য সার্ভারে পাঠানো হয় না।' : 'Use our private browser-only utilities — no personal data leaves your device.'}</p>
-    <div class="content-card">
-      <h3>{bn ? 'যোগ্যতা যাচাই, ভাতা হিসাব ও নথি চেকলিস্ট' : 'Eligibility Checker, Calculator & Checklist'}</h3>
+    <p>{bn ? 'বিজ্ঞপ্তি নং 1277-এর নিয়ম অনুযায়ী আমাদের স্বাধীন ব্রাউজার টুলগুলো ব্যবহার করুন — কোনো তথ্য সার্ভারে পাঠানো হয় না।' : 'Use our private browser-only utilities built around Notification 1277 rules — no personal data leaves your device.'}</p>
+    <div class="content-card fx">
+      <h3>{bn ? 'জন্মতারিখ অনুযায়ী যোগ্যতা, ৫-বছর হিসাব ও নথি চেকলিস্ট' : 'DOB Eligibility Checker, 5-Year Calculator & Checklist'}</h3>
       <p>
         {bn
-          ? 'বয়স, স্থায়ী বাসস্থান, শিক্ষাগত স্তর, পারিবারিক সীমা (২ জন) ও অন্নপূর্ণা যোজনা বর্জন মিলিয়ে নিজের প্রাথমিক যোগ্যতা যাচাই করুন অথবা প্রিন্টযোগ্য নথির তালিকা খুলুন।'
-          : 'Evaluate age, residency, education tier, 2-per-family cap, and Annapurna exclusions locally or prepare a printable document checklist.'}
+          ? 'জন্মতারিখ (০১.০১.২০২৭ অনুযায়ী বয়স), SIR 2026/CAA শর্ত, মানবিক ভাতা ব্যতিক্রম ও পারিবারিক সীমা মিলিয়ে নিজের যোগ্যতা যাচাই করুন অথবা প্রিন্টযোগ্য নথির তালিকা খুলুন।'
+          : 'Check your exact age on 01.01.2027, SIR 2026/CAA condition, Divyangjan/Manabik exception, and 2-per-family cap locally or prepare a printable checklist.'}
       </p>
       <p style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:0;">
         <a class="btn-link" href={p('/eligibility-checker/')}>{bn ? 'যোগ্যতা যাচাই টুল খুলুন →' : 'Open Eligibility Checker →'}</a>
@@ -291,21 +366,30 @@ const homeUpdates = scheme.updates.map((update) => ({
 
     <h2 class="sec-h" id="action-tracks">{sections['action-tracks'][0]}</h2>
     <div class="track-grid">
-      <div class="track-card track-card--primary">
+      <div class="track-card track-card--primary fx">
+        <span class="card-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </span>
         <h3>{bn ? 'আগে বাংলার যুবসাথীতে আবেদন করেছি' : 'I applied through Banglar Yuva Sathi'}</h3>
         <p>{applicationChannels.existingApplicants.value[lang]}</p>
         <a class="card-action" href={`${p('/how-to-apply/')}#old-applicants`}>
           {bn ? 'পুরোনো আবেদন যাচাইয়ের ধাপ' : 'See steps for existing applicants'} →
         </a>
       </div>
-      <div class="track-card">
+      <div class="track-card fx">
+        <span class="card-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        </span>
         <h3>{bn ? 'প্রথমবার আবেদন করব' : 'I’m applying for the first time'}</h3>
         <p>{applicationChannels.newApplicants.value[lang]}</p>
         <a class="card-action" href={`${p('/how-to-apply/')}#new-applicants`}>
           {bn ? 'নতুন আবেদনের পথ দেখুন' : 'Read the new applicant guide'} →
         </a>
       </div>
-      <div class="track-card track-card--muted">
+      <div class="track-card track-card--muted fx">
+        <span class="card-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
         <h3>{bn ? 'যোগ্যতার শর্ত নিয়ে প্রশ্ন আছে' : 'I have a question about eligibility'}</h3>
         <p>{eligibility.excludedSchemes.value[lang]}</p>
         <a class="card-action" href={`${p('/eligibility/')}#exclusions`}>
@@ -314,10 +398,12 @@ const homeUpdates = scheme.updates.map((update) => ({
       </div>
     </div>
 
+    <ProcessFlow lang={lang} />
+
     <h2 class="sec-h" id="updates">{sections.updates[0]}</h2>
     <div class="timeline">
       {homeUpdates.map((update) => (
-        <div class="t-item">
+        <div class="t-item fx">
           <div class="t-date">
             <time datetime={update.date}>{formatDisplayDate(update.date, lang)}</time>
             <StatusBadge status={update.status} lang={lang} />

@@ -53,10 +53,12 @@ const jumps = [
     kpis={kpis}
     jumps={jumps}
   >
-    <Notice variant="announced" lang={lang}>
+    <Notice variant="confirmed" lang={lang} label="Updated for GO 1277/DYS/1S-03/2026">
       <p>
-        These utilities interpret Cabinet-announced parameters and organize your readiness checks.
-        Final eligibility and disbursement remain subject to official departmental verification.
+        These utilities implement the confirmed rules in Official Notification{' '}
+        <a href="https://bharsha.wb.gov.in/SKM_C45826112516080.pdf" rel="noopener noreferrer external" target="_blank">1277/DYS/1S-03/2026</a>{' '}
+        and <a href="https://bharsha.wb.gov.in/" rel="noopener noreferrer external" target="_blank">bharsha.wb.gov.in</a>{' '}
+        (01.01.2027 age cutoff, 5-year limit, Divyangjan/Manabik exception, and SIR 2026/CAA rules).
       </p>
     </Notice>
 
@@ -65,8 +67,8 @@ const jumps = [
       <section class="content-card">
         <h3>1. Eligibility Checker</h3>
         <p>
-          Checks West Bengal residency, age band (21–45), baseline education tier, unemployment status,
-          2-per-family cap, and Annapurna Yojana exclusion locally inside your browser.
+          Checks Date of Birth against 01.01.2027 (age 21–45), WB residency, education/Govt ITI
+          enrolment, unemployment status, Divyangjan/Manabik exception, 2-per-family cap, and SIR 2026/CAA condition locally.
         </p>
         <p style="margin-bottom:0;">
           <a class="btn-link" href="/en/eligibility-checker/">Open Eligibility Checker →</a>
@@ -76,8 +78,8 @@ const jumps = [
       <section class="content-card">
         <h3>2. Benefit Calculator</h3>
         <p>
-          Estimates Phase-1 payouts (Rs 2,000 for graduates/govt vocational/ITI and Rs 1,500 for
-          non-graduates over up to 15 months), separating proposed FY 2028–29 rates clearly.
+          Estimates payouts for Graduate/Govt ITI (Rs 2,000/mo) and Madhyamik/Non-Graduate (Rs 1,500/mo)
+          over 1 to 60 months (up to 5 years per GO 1277), keeping proposed FY 2028–29 figures separate.
         </p>
         <p style="margin-bottom:0;">
           <a class="btn-link" href="/en/benefit-calculator/">Open Benefit Calculator →</a>
@@ -109,12 +111,12 @@ const jumps = [
         <tbody>
           <tr>
             <th scope="row">Eligibility Checker</th>
-            <td>6 Cabinet-announced rules and tentative stipend tier</td>
+            <td>7 Notification 1277 criteria (incl. 01.01.2027 DOB, Manabik, SIR 2026/CAA)</td>
             <td>None (in-memory browser evaluation only)</td>
           </tr>
           <tr>
             <th scope="row">Benefit Calculator</th>
-            <td>1–15 month Phase-1 projections &amp; optional FY 2028–29 reference</td>
+            <td>1–60 month (up to 5 years) payouts &amp; optional FY 2028–29 reference</td>
             <td>None (no cookies or server requests)</td>
           </tr>
           <tr>
@@ -133,7 +135,7 @@ const jumps = [
       <a href="/en/privacy/">Privacy Policy</a> for full details.
     </p>
 
-    <SourceList lang={lang} ids={['indian_express_2026_11_23', 'eisamay_2026_11_23', 'etv_bharat_2026_11_23']} />
+    <SourceList lang={lang} ids={['wb_bharsha_notification_1277', 'wb_bharsha_portal', 'indian_express_2026_11_23']} />
   </GuideShell>
 </BaseLayout>
 

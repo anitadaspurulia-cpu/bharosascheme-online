@@ -30,7 +30,7 @@ const kpis = [
 
 const jumps = [
   { href: '#update-timeline', label: 'Update Log' },
-  { href: '#pending-checklist', label: 'Awaiting GO Items' },
+  { href: '#pending-checklist', label: 'Confirmed vs Awaited' },
   { href: '#sources', label: 'Sources' }
 ];
 ---
@@ -68,20 +68,20 @@ const jumps = [
       ))}
     </div>
 
-    <h2 class="sec-h" id="pending-checklist">What the Pending Government Order (GO) Still Needs to Specify</h2>
-    <Notice variant="pending" lang={lang}>
+    <h2 class="sec-h" id="pending-checklist">What Notification 1277 Confirmed vs. What Remains Awaited</h2>
+    <Notice variant="confirmed" lang={lang} label="Official Portal & Notification 1277 Live">
       <p>
-        We inspected <a href="https://wb.gov.in/" rel="noopener noreferrer external" target="_blank">wb.gov.in</a>{' '}
-        and <a href="https://sportsandyouth.wb.gov.in/" rel="noopener noreferrer external" target="_blank">sportsandyouth.wb.gov.in</a>{' '}
-        on 25 November 2026. Once the Youth Welfare Department releases its circular, we will update
-        these four awaited parameters:
+        We inspected <a href="https://bharsha.wb.gov.in/" rel="noopener noreferrer external" target="_blank">bharsha.wb.gov.in</a>{' '}
+        and <a href="https://bharsha.wb.gov.in/SKM_C45826112516080.pdf" rel="noopener noreferrer external" target="_blank">Notification No. 1277/DYS/1S-03/2026 (25.11.2026 PDF)</a>{' '}
+        directly on 3 December 2026. Key eligibility and payout terms are now confirmed, while
+        three operational details remain pending departmental release:
       </p>
     </Notice>
     <ul>
-      <li>Dedicated Bharosa portal URL (or official offline camp form serial).</li>
-      <li>Reference cut-off date for determining ages 21 and 45.</li>
-      <li>Whether a ratified family income ceiling or BDO income certificate applies.</li>
-      <li>List of state recruitment examinations eligible for the announced fee waiver.</li>
+      <li><strong>Now Confirmed:</strong> Effective date &amp; 21–45 age cut-off (01.01.2027), 5-year max cap, Divyangjan/Manabik exception, SIR 2026 / CAA criteria, no income ceiling in GO 1277, and helpline <code>6292248888</code> / <code>bharsha.yss@gmail.com</code>.</li>
+      <li><strong>Awaiting (1):</strong> Public online registration / applicant submission procedure (“The application process will be announced by the Department”; the portal’s “Official login” is staff-only).</li>
+      <li><strong>Awaiting (2):</strong> Public applicant status-check link (the Android Verification App &amp; <code>BYS_Admin_Login.aspx</code> are restricted to officials).</li>
+      <li><strong>Awaiting (3):</strong> Detailed circular listing state recruitment exams covered by the announced fee waiver.</li>
     </ul>
 
     <h2 class="sec-h">Official Portal Verification Log</h2>
@@ -95,7 +95,7 @@ const jumps = [
           </tr>
         </thead>
         <tbody>
-          {(['wb_portal', 'wb_youth_sports_portal', 'wb_yubasathi_portal', 'wb_cmo_portal', 'wb_employment_bank'] as const).map((id) => {
+          {(['wb_bharsha_portal', 'wb_bharsha_notification_1277', 'wb_portal', 'wb_youth_sports_portal', 'wb_yubasathi_portal', 'wb_cmo_portal', 'wb_employment_bank'] as const).map((id) => {
             const src = SOURCE_REGISTER[id];
             return (
               <tr>

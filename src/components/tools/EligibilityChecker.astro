@@ -1,6 +1,6 @@
 ---
-import { type Lang } from '@/i18n/ui';
-import { scheme } from '@/data/scheme';
+import { type Lang } from "@/i18n/ui";
+import { scheme } from "@/data/scheme";
 
 interface Props {
   lang: Lang;
@@ -8,11 +8,13 @@ interface Props {
 }
 
 const { lang, compact = false } = Astro.props;
-const bn = lang === 'bn';
+const bn = lang === "bn";
 const minAge = scheme.eligibility.minAge.value;
 const maxAge = scheme.eligibility.maxAge.value;
 const familyCap = scheme.eligibility.familyCapMembers.value;
+const ageCutoff = scheme.ageCutoffDate;
 ---
+
 <section
   class="tool"
   id="eligibility-checker"
@@ -20,80 +22,202 @@ const familyCap = scheme.eligibility.familyCapMembers.value;
   data-min-age={String(minAge)}
   data-max-age={String(maxAge)}
   data-family-cap={String(familyCap)}
+  data-age-cutoff={ageCutoff}
 >
   <div class="tool__intro">
-    <h2>{bn ? 'যোগ্যতা যাচাই টুল (ব্রাউজার-ভিত্তিক)' : 'Interactive Eligibility Checker'}</h2>
-    {!compact && (
-      <p>
-        {bn
-          ? '২৩ নভেম্বর ২০২৬-এর মন্ত্রিসভার ঘোষিত শর্ত অনুযায়ী প্রাথমিক যাচাই করুন। কোনো তথ্য সার্ভারে পাঠানো হয় না।'
-          : 'Run a preliminary self-check against the 23 November 2026 Cabinet-announced rules. Nothing leaves your browser.'}
-      </p>
-    )}
+    <h2>
+      {
+        bn
+          ? "যোগ্যতা যাচাই টুল (বিজ্ঞপ্তি নং 1277 অনুযায়ী)"
+          : "Interactive Eligibility Checker (GO 1277 Rules)"
+      }
+    </h2>
+    {
+      !compact && (
+        <p>
+          {bn
+            ? "২৫ নভেম্বর ২০২৬-এর সরকারি বিজ্ঞপ্তি (No. 1277/DYS/1S-03/2026) ও ১ জানুয়ারি ২০২৭ বয়স কাট-অফ অনুযায়ী প্রাথমিক যাচাই করুন। কোনো তথ্য সার্ভারে পাঠানো হয় না।"
+            : "Run a preliminary self-check against Notification No. 1277/DYS/1S-03/2026 (25 Nov 2026) and the 01.01.2027 age cutoff. Nothing leaves your browser."}
+        </p>
+      )
+    }
   </div>
 
   <form class="tool__form" novalidate>
     <fieldset>
-      <legend>{bn ? '১. আপনি কি পশ্চিমবঙ্গের স্থায়ী বাসিন্দা?' : '1. Are you a permanent resident of West Bengal?'}</legend>
-      <label><input type="radio" name="resident" value="yes" /> {bn ? 'হ্যাঁ' : 'Yes'}</label>
-      <label><input type="radio" name="resident" value="no" /> {bn ? 'না' : 'No'}</label>
+      <legend
+        >{
+          bn
+            ? "১. আপনি কি পশ্চিমবঙ্গের স্থায়ী বাসিন্দা?"
+            : "1. Are you a permanent resident of West Bengal?"
+        }</legend
+      >
+      <label
+        ><input type="radio" name="resident" value="yes" />
+        {bn ? "হ্যাঁ" : "Yes"}</label
+      >
+      <label
+        ><input type="radio" name="resident" value="no" />
+        {bn ? "না" : "No"}</label
+      >
     </fieldset>
 
     <fieldset>
-      <legend>{bn ? '২. আপনার বর্তমান বয়স' : '2. Your current age'}</legend>
+      <legend
+        >{
+          bn
+            ? "২. আপনার জন্মতারিখ (১ জানুয়ারি ২০২৭ অনুযায়ী বয়স)"
+            : "2. Your Date of Birth (age as on 1 January 2027)"
+        }</legend
+      >
       <label class="tool__num-label">
-        <span>{bn ? 'বয়স (বছরে)' : 'Age (years)'}</span>
-        <input type="number" name="age" min="15" max="80" inputmode="numeric" autocomplete="off" />
+        <span>{bn ? "জন্মতারিখ" : "Date of birth"}</span>
+        <input
+          type="date"
+          name="dob"
+          min="1975-01-01"
+          max="2012-12-31"
+          autocomplete="off"
+        />
       </label>
       <p class="tool__hint">
-        {bn
-          ? `মন্ত্রিসভায় ঘোষিত সীমা: ${minAge} থেকে ${maxAge} বছর (৪৫ পেরোলে তালিকা থেকে নাম বাদ যাবে)।`
-          : `Cabinet-announced range: ${minAge} to ${maxAge} years (eligibility ends upon turning above 45).`}
+        {
+          bn
+            ? `সরকারি বিজ্ঞপ্তি 1277 অনুযায়ী ০১.০১.২০২৭ তারিখে বয়স ${minAge} থেকে ${maxAge} বছরের মধ্যে হতে হবে।`
+            : `Per Notification 1277, you must be aged ${minAge} to ${maxAge} years as on 1 January 2027.`
+        }
       </p>
     </fieldset>
 
     <fieldset>
-      <legend>{bn ? '৩. শিক্ষাগত যোগ্যতা (ভাতার ধাপ নির্ধারণ)' : '3. Highest education level'}</legend>
+      <legend
+        >{
+          bn
+            ? "৩. শিক্ষাগত যোগ্যতা (ভাতার ধাপ নির্ধারণ)"
+            : "3. Highest education level"
+        }</legend
+      >
       <label>
         <input type="radio" name="education" value="graduate_tech" />
-        {bn
-          ? 'স্নাতক বা সরকারি ভোকেশনাল / ITI ডিপ্লোমা'
-          : 'Graduate or Govt Vocational / ITI Diploma'}
+        {
+          bn
+            ? "স্নাতক বা সরকারি ITI কোর্স (পাঠরত বা উত্তীর্ণ)"
+            : "Graduate or Govt ITI course (undergoing or completed)"
+        }
       </label>
       <label>
         <input type="radio" name="education" value="non_graduate" />
-        {bn
-          ? 'মাধ্যমিক / উচ্চমাধ্যমিক (স্নাতক নন)'
-          : 'Madhyamik (Class 10) / HS (Non-Graduate)'}
+        {
+          bn
+            ? "মাধ্যমিক / সমতুল্য বা উচ্চমাধ্যমিক (নন-গ্র্যাজুয়েট)"
+            : "Madhyamik or equivalent / HS (Non-Graduate)"
+        }
       </label>
       <label>
         <input type="radio" name="education" value="below_madhyamik" />
-        {bn ? 'মাধ্যমিকের নিচে' : 'Below Class 10 (Madhyamik)'}
+        {bn ? "মাধ্যমিকের নিচে" : "Below Class 10 (Madhyamik)"}
       </label>
     </fieldset>
 
     <fieldset>
-      <legend>{bn ? '৪. আপনি কি বর্তমানে কর্মহীন (বেকার)?' : '4. Are you currently unemployed?'}</legend>
-      <label><input type="radio" name="unemployed" value="yes" /> {bn ? 'হ্যাঁ, বর্তমানে বেকার' : 'Yes, unemployed'}</label>
-      <label><input type="radio" name="unemployed" value="no" /> {bn ? 'না, কর্মরত' : 'No, employed'}</label>
+      <legend
+        >{
+          bn
+            ? "৪. আপনি কি বর্তমানে কর্মহীন (স্বনিযুক্ত, সরকারি বা বেসরকারি চাকরি নেই)?"
+            : "4. Are you currently unemployed (not self-employed, govt, or private sector)?"
+        }</legend
+      >
+      <label
+        ><input type="radio" name="unemployed" value="yes" />
+        {bn ? "হ্যাঁ, বর্তমানে কর্মহীন" : "Yes, unemployed"}</label
+      >
+      <label
+        ><input type="radio" name="unemployed" value="no" />
+        {bn ? "না, কর্মরত বা স্বনিযুক্ত" : "No, employed / self-employed"}</label
+      >
     </fieldset>
 
     <fieldset>
-      <legend>{bn ? '৫. আপনি কি অন্নপূর্ণা যোজনায় (₹৩,০০০/মাস) ভাতা পান?' : '5. Do you receive Annapurna Yojana allowance (Rs 3,000/month)?'}</legend>
-      <label><input type="radio" name="annapurna" value="no" /> {bn ? 'না' : 'No'}</label>
-      <label><input type="radio" name="annapurna" value="yes" /> {bn ? 'হ্যাঁ' : 'Yes'}</label>
+      <legend
+        >{
+          bn
+            ? "৫. আপনি কি রাজ্যের কোনো সামাজিক সুরক্ষা ভাতা পান?"
+            : "5. Do you receive any West Bengal social security scheme?"
+        }</legend
+      >
+      <label
+        ><input type="radio" name="socialSecurity" value="none" />
+        {bn ? "না, কোনো রাজ্য ভাতা পাই না" : "No, none"}</label
+      >
+      <label
+        ><input type="radio" name="socialSecurity" value="manabik" />
+        {
+          bn
+            ? "হ্যাঁ, শুধুমাত্র মানবিক / দিব্যাঙ্গজন পেনশন পাই"
+            : "Only a Divyangjan pension (e.g., Manabik)"
+        }</label
+      >
+      <label
+        ><input type="radio" name="socialSecurity" value="other_scheme" />
+        {
+          bn
+            ? "হ্যাঁ, অন্নপূর্ণা যোজনা বা অন্য রাজ্য সামাজিক সুরক্ষা ভাতা পাই"
+            : "Yes — Annapurna Yojana or other State social security scheme"
+        }</label
+      >
     </fieldset>
 
     <fieldset>
-      <legend>{bn ? '৬. আপনার পরিবারে ইতিমধ্যে কয়জন ভরসা/যুবসাথী ভাতা পান বা পাচ্ছেন?' : '6. How many members in your family already receive this scheme?'}</legend>
-      <label><input type="radio" name="familyCount" value="0" /> {bn ? 'কেউ না (০ জন)' : 'None (0)'}</label>
-      <label><input type="radio" name="familyCount" value="1" /> {bn ? '১ জন' : '1 member'}</label>
-      <label><input type="radio" name="familyCount" value="2plus" /> {bn ? '২ জন বা তার বেশি' : '2 or more members'}</label>
+      <legend
+        >{
+          bn
+            ? "৬. আপনার পরিবারে ইতিমধ্যে কয়জন ভরসা আবেদনকারী/প্রাপক আছেন?"
+            : "6. How many applicants belong to your family?"
+        }</legend
+      >
+      <label
+        ><input type="radio" name="familyCount" value="0" />
+        {bn ? "কেউ না (আমিই প্রথম / ০ জন)" : "None yet (0 existing)"}</label
+      >
+      <label
+        ><input type="radio" name="familyCount" value="1" />
+        {bn ? "১ জন (আমি হলে মোট ২ জন)" : "1 existing (I would be 2nd)"}</label
+      >
+      <label
+        ><input type="radio" name="familyCount" value="2plus" />
+        {bn ? "ইতিমধ্যেই ২ জন বা তার বেশি" : "2 or more already"}</label
+      >
+    </fieldset>
+
+    <fieldset>
+      <legend
+        >{
+          bn
+            ? "৭. ভোটার তালিকা / SIR 2026 / CAA শর্ত"
+            : "7. Electoral Roll / SIR 2026 / CAA Condition"
+        }</legend
+      >
+      <label
+        ><input type="radio" name="electoralRoll" value="yes" />
+        {
+          bn
+            ? "হ্যাঁ — SIR 2026-এর চূড়ান্ত ভোটার তালিকায় নাম আছে, অথবা SIR ট্রাইব্যুনাল / CAA আবেদন বিচারাধীন"
+            : "Yes — Name in final electoral roll after SIR 2026, or SIR Appellate Tribunal / CAA application pending"
+        }</label
+      >
+      <label
+        ><input type="radio" name="electoralRoll" value="no" />
+        {bn ? "না / কোনোটিই প্রযোজ্য নয়" : "No / None of these apply"}</label
+      >
     </fieldset>
 
     <div class="tool__actions">
-      <button type="submit">{bn ? 'সম্ভাব্য যোগ্যতা দেখুন' : 'Check preliminary eligibility'}</button>
-      <button type="reset" class="btn-secondary">{bn ? 'রিসেট' : 'Reset'}</button>
+      <button type="submit"
+        >{bn ? "সম্ভাব্য যোগ্যতা দেখুন" : "Check preliminary eligibility"}</button
+      >
+      <button type="reset" class="btn-secondary"
+        >{bn ? "রিসেট" : "Reset"}</button
+      >
     </div>
   </form>
 
@@ -101,130 +225,180 @@ const familyCap = scheme.eligibility.familyCapMembers.value;
 </section>
 
 <script>
-  const root = document.getElementById('eligibility-checker');
+  const root = document.getElementById("eligibility-checker");
   if (root) {
-    const bn = root.dataset.lang === 'bn';
+    const bn = root.dataset.lang === "bn";
     const minAge = Number(root.dataset.minAge || 21);
     const maxAge = Number(root.dataset.maxAge || 45);
     const familyCap = Number(root.dataset.familyCap || 2);
-    const form = root.querySelector<HTMLFormElement>('form');
-    const result = root.querySelector<HTMLElement>('.tool__result');
+    const cutoffStr = root.dataset.ageCutoff || "2027-01-01";
+    const [cy, cm, cd] = cutoffStr.split("-").map(Number);
+    const cutoffDate = new Date(cy, cm - 1, cd);
+    const form = root.querySelector<HTMLFormElement>("form");
+    const result = root.querySelector<HTMLElement>(".tool__result");
+
+    const calcAgeOn = (dobStr: string): number | null => {
+      const parts = dobStr.split("-").map(Number);
+      if (parts.length !== 3 || parts.some((n) => !Number.isFinite(n)))
+        return null;
+      const [y, m, d] = parts;
+      if (y < 1940 || y > 2025) return null;
+      let age = cutoffDate.getFullYear() - y;
+      const md = cutoffDate.getMonth() - (m - 1);
+      if (md < 0 || (md === 0 && cutoffDate.getDate() < d)) age -= 1;
+      return age;
+    };
 
     const copy = bn
       ? {
-          likely: 'ঘোষিত শর্ত অনুযায়ী সম্ভাব্য যোগ্য',
-          unlikely: 'ঘোষিত শর্ত অনুযায়ী অযোগ্য হওয়ার সম্ভাবনা',
-          incomplete: 'সব প্রশ্নের উত্তর দিন',
-          reasons: 'বিশ্লেষণ',
-          notWb: 'শুধুমাত্র পশ্চিমবঙ্গের স্থায়ী বাসিন্দারাই এই রাজ্য প্রকল্পের আওতাভুক্ত।',
-          ageFail: `বয়সসীমা ${minAge} থেকে ${maxAge} বছরের মধ্যে হতে হবে।`,
-          ageInvalid: 'অনুগ্রহ করে সঠিক বয়স সংখ্যা লিখুন।',
+          likely: "বিজ্ঞপ্তি নং 1277-এর শর্ত অনুযায়ী সম্ভাব্য যোগ্য",
+          unlikely: "বিজ্ঞপ্তি নং 1277-এর শর্ত অনুযায়ী অযোগ্য হওয়ার সম্ভাবনা",
+          incomplete: "সব প্রশ্নের উত্তর দিন",
+          reasons: "বিশ্লেষণ",
+          notWb: "শুধুমাত্র পশ্চিমবঙ্গের স্থায়ী বাসিন্দারাই এই রাজ্য প্রকল্পের আওতাভুক্ত।",
+          ageFail: (age: number) =>
+            `০১.০১.২০২৭ তারিখে আপনার বয়স হবে ${age.toLocaleString("bn-IN")} বছর — যোগ্য বয়সসীমা ${minAge} থেকে ${maxAge} বছর।`,
+          ageInvalid: "অনুগ্রহ করে সঠিক জন্মতারিখ নির্বাচন করুন।",
           belowMadhyamik:
-            'সরকারি যাচাইয়ে মাধ্যমিকের নিচে থাকা আবেদন আলাদা করা হচ্ছে (অন্যূন মাধ্যমিক পাশ প্রয়োজনীয় হিসেবে উল্লিখিত)।',
-          employed: 'কর্মরত ব্যক্তিরা বেকার ভাতা পাওয়ার যোগ্য নন।',
-          annapurnaFail:
-            'অন্নপূর্ণা যোজনার প্রাপকেরা একই সঙ্গে ভরসা প্রকল্পের ভাতা পাবেন না।',
-          familyCapFail: `একটি পরিবার থেকে সর্বোচ্চ ${familyCap} জন সদস্য এই সুবিধা পেতে পারেন।`,
+            "বিজ্ঞপ্তি 1277 অনুযায়ী নন-গ্র্যাজুয়েট শ্রেণির জন্য ন্যূনতম মাধ্যমিক বা সমতুল্য পাশ আবশ্যক।",
+          employed:
+            "স্বনিযুক্ত বা সরকারি/বেসরকারি কর্মরত ব্যক্তিরা এই ভাতার যোগ্য নন।",
+          socialSecurityFail:
+            "অন্নপূর্ণা যোজনা বা অন্য কোনো রাজ্য সামাজিক সুরক্ষা প্রকল্পে থাকলে ভরসা ভাতা পাওয়া যাবে না (মানবিকসহ দিব্যাঙ্গজন পেনশন ব্যতিক্রম)।",
+          familyCapFail: `একই পরিবার থেকে সর্বোচ্চ ${familyCap} জন আবেদনকারী এই সুবিধা পেতে পারেন।`,
+          electoralFail:
+            "SIR 2026 পরবর্তী চূড়ান্ত ভোটার তালিকায় নাম, SIR অ্যাপেলেট ট্রাইব্যুনাল মামলা, অথবা CAA আবেদন বিচারাধীন থাকা বাধ্যতামূলক (বিজ্ঞপ্তির ধারা A.7)।",
+          ageOk: (age: number) =>
+            `০১.০১.২০২৭ তারিখে আপনার বয়স ${age.toLocaleString("bn-IN")} বছর (২১–৪৫ সীমার মধ্যে)।`,
+          manabikNote:
+            "বিজ্ঞপ্তির ধারা A(6) অনুযায়ী মানবিকসহ দিব্যাঙ্গজন পেনশন প্রাপকেরাও ভরসা প্রকল্পে যোগ্য।",
           tierGrad:
-            'প্রাথমিক স্তরে (জানুয়ারি ২০২৭ থেকে ১৫ মাস) আপনার শ্রেণি অনুযায়ী মাসিক সম্ভাব্য ভাতা ₹২,০০০ (পরবর্তীকালে ২০২৮-২৯ অর্থবর্ষে ₹৩,০০০ প্রস্তাবিত)।',
+            "বিজ্ঞপ্তি 1277 অনুযায়ী মাসিক ₹২,০০০ ভাতার শ্রেণি (স্নাতক বা সরকারি ITI কোর্স পাঠরত/উত্তীর্ণ; শর্তসাপেক্ষে সর্বোচ্চ ৫ বছর)।",
           tierNonGrad:
-            'প্রাথমিক স্তরে (জানুয়ারি ২০২৭ থেকে ১৫ মাস) আপনার শ্রেণি অনুযায়ী মাসিক সম্ভাব্য ভাতা ₹১,৫০০ (পরবর্তীকালে ২০২৮-২৯ অর্থবর্ষে ₹২,০০০ প্রস্তাবিত)।',
+            "বিজ্ঞপ্তি 1277 অনুযায়ী মাসিক ₹১,৫০০ ভাতার শ্রেণি (মাধ্যমিক/সমতুল্য বা নন-গ্র্যাজুয়েট; শর্তসাপেক্ষে সর্বোচ্চ ৫ বছর)।",
           pendingNote:
-            'সতর্কতা: পারিবারিক আয়ের সীমা ও চূড়ান্ত সরকারি নির্দেশিকা (GO) এখনো প্রকাশ অপেক্ষমাণ। আধার-লিঙ্কড ব্যাঙ্ক অ্যাকাউন্ট ও সরকারি নথি যাচাই বাধ্যতামূলক। এই ফলাফল কোনো সরকারি অনুমোদনের নিশ্চয়তা নয়।',
-          fillAll: 'নির্ভরযোগ্য প্রাথমিক মূল্যায়নের জন্য অনুগ্রহ করে সব কটি প্রশ্নের উত্তর নির্বাচন করুন।'
+            "দ্রষ্টব্য: চূড়ান্ত যোগ্যতা যুব পরিষেবা ও ক্রীড়া দপ্তরের ফিল্ড ভেরিফিকেশনের পরেই নির্ধারিত হয়। নিজস্ব একক আধার-সিডেড ব্যাঙ্ক অ্যাকাউন্ট বাধ্যতামূলক।",
+          fillAll:
+            "নির্ভরযোগ্য প্রাথমিক মূল্যায়নের জন্য অনুগ্রহ করে সব ৭টি প্রশ্নের উত্তর দিন।",
         }
       : {
-          likely: 'Potentially eligible under announced rules',
-          unlikely: 'Likely ineligible under announced rules',
-          incomplete: 'Please complete all questions',
-          reasons: 'Details',
-          notWb: 'Only permanent residents of West Bengal are eligible.',
-          ageFail: `Age must be between ${minAge} and ${maxAge} years.`,
-          ageInvalid: 'Please enter a valid numeric age.',
+          likely: "Potentially eligible under Notification 1277 rules",
+          unlikely: "Likely ineligible under Notification 1277 rules",
+          incomplete: "Please complete all questions",
+          reasons: "Details",
+          notWb: "Only permanent residents of West Bengal are eligible.",
+          ageFail: (age: number) =>
+            `Your age on 01.01.2027 will be ${age} years — eligible age must be ${minAge} to ${maxAge} years.`,
+          ageInvalid: "Please choose a valid Date of Birth.",
           belowMadhyamik:
-            'Official scrutiny is filtering out applicants below Madhyamik (Class 10 pass is indicated as baseline).',
-          employed: 'Employed individuals are not eligible for unemployment assistance.',
-          annapurnaFail:
-            'Annapurna Yojana recipients cannot simultaneously draw Bharosa Scheme allowance.',
-          familyCapFail: `A maximum of ${familyCap} members per family can receive the benefit.`,
+            "Notification 1277 requires at least Madhyamik (Class 10) or equivalent pass.",
+          employed:
+            "Self-employed, government, or private-sector employees are ineligible.",
+          socialSecurityFail:
+            "Beneficiaries under Annapurna Yojana or other State social security schemes are excluded (Divyangjan pensions like Manabik are allowed).",
+          familyCapFail: `Not more than ${familyCap} applicants may belong to the same family.`,
+          electoralFail:
+            "Must meet Section A(7): name in final electoral roll after SIR 2026, or pending SIR Appellate Tribunal case, or pending CAA application.",
+          ageOk: (age: number) =>
+            `Age on 01.01.2027: ${age} years (within 21–45 range).`,
+          manabikNote:
+            "Per Section A(6) of Notification 1277, Divyangjan pensions like Manabik remain eligible for BHARSHA.",
           tierGrad:
-            'Phase-1 announced tier (15 months from Jan 2027): Rs 2,000/month (proposed Rs 3,000/month from FY 2028–29).',
+            "Notified Rs 2,000/month tier (Graduate or undergoing/completed Govt ITI course; maximum 5 years subject to eligibility).",
           tierNonGrad:
-            'Phase-1 announced tier (15 months from Jan 2027): Rs 1,500/month (proposed Rs 2,000/month from FY 2028–29).',
+            "Notified Rs 1,500/month tier (Madhyamik or equivalent / Non-Graduate; maximum 5 years subject to eligibility).",
           pendingNote:
-            'Note: Final departmental Government Order (GO) and any family income ceiling await official publication. Aadhaar-linked bank verification is mandatory. This tool never guarantees approval.',
-          fillAll: 'Please answer every question above for a meaningful preliminary check.'
+            "Note: Final sanction follows field verification by the Department of Youth Services & Sports. Bank account must be Aadhaar-seeded solely in your name.",
+          fillAll:
+            "Please answer all 7 questions above for a reliable preliminary check.",
         };
 
-    const render = (heading: string, tone: 'likely' | 'unlikely' | 'incomplete', items: string[]) => {
+    const render = (
+      heading: string,
+      tone: "likely" | "unlikely" | "incomplete",
+      items: string[],
+    ) => {
       if (!result) return;
       result.hidden = false;
       result.dataset.tone = tone;
       result.replaceChildren();
 
-      const h3 = document.createElement('h3');
+      const h3 = document.createElement("h3");
       h3.textContent = heading;
 
-      const label = document.createElement('p');
-      const strong = document.createElement('strong');
+      const label = document.createElement("p");
+      const strong = document.createElement("strong");
       strong.textContent = `${copy.reasons}:`;
       label.appendChild(strong);
 
-      const ul = document.createElement('ul');
+      const ul = document.createElement("ul");
       for (const text of items) {
-        const li = document.createElement('li');
+        const li = document.createElement("li");
         li.textContent = text;
         ul.appendChild(li);
       }
 
-      const disc = document.createElement('p');
-      disc.className = 'tool__disclaimer';
+      const disc = document.createElement("p");
+      disc.className = "tool__disclaimer";
       disc.textContent = copy.pendingNote;
 
       result.append(h3, label, ul, disc);
     };
 
-    form?.addEventListener('submit', (e) => {
+    form?.addEventListener("submit", (e) => {
       e.preventDefault();
       const fd = new FormData(form);
-      const resident = String(fd.get('resident') || '');
-      const ageStr = String(fd.get('age') || '').trim();
-      const education = String(fd.get('education') || '');
-      const unemployed = String(fd.get('unemployed') || '');
-      const annapurna = String(fd.get('annapurna') || '');
-      const familyCount = String(fd.get('familyCount') || '');
+      const resident = String(fd.get("resident") || "");
+      const dobStr = String(fd.get("dob") || "").trim();
+      const education = String(fd.get("education") || "");
+      const unemployed = String(fd.get("unemployed") || "");
+      const socialSecurity = String(fd.get("socialSecurity") || "");
+      const familyCount = String(fd.get("familyCount") || "");
+      const electoralRoll = String(fd.get("electoralRoll") || "");
 
-      if (!resident || !ageStr || !education || !unemployed || !annapurna || !familyCount) {
-        render(copy.incomplete, 'incomplete', [copy.fillAll]);
+      if (
+        !resident ||
+        !dobStr ||
+        !education ||
+        !unemployed ||
+        !socialSecurity ||
+        !familyCount ||
+        !electoralRoll
+      ) {
+        render(copy.incomplete, "incomplete", [copy.fillAll]);
         return;
       }
 
-      const age = Number(ageStr);
-      if (!Number.isFinite(age) || age < 10 || age > 100) {
-        render(copy.incomplete, 'incomplete', [copy.ageInvalid]);
+      const age = calcAgeOn(dobStr);
+      if (age === null) {
+        render(copy.incomplete, "incomplete", [copy.ageInvalid]);
         return;
       }
 
       const fails: string[] = [];
-      if (resident === 'no') fails.push(copy.notWb);
-      if (age < minAge || age > maxAge) fails.push(copy.ageFail);
-      if (education === 'below_madhyamik') fails.push(copy.belowMadhyamik);
-      if (unemployed === 'no') fails.push(copy.employed);
-      if (annapurna === 'yes') fails.push(copy.annapurnaFail);
-      if (familyCount === '2plus') fails.push(copy.familyCapFail);
+      if (resident === "no") fails.push(copy.notWb);
+      if (age < minAge || age > maxAge) fails.push(copy.ageFail(age));
+      if (education === "below_madhyamik") fails.push(copy.belowMadhyamik);
+      if (unemployed === "no") fails.push(copy.employed);
+      if (socialSecurity === "other_scheme")
+        fails.push(copy.socialSecurityFail);
+      if (familyCount === "2plus") fails.push(copy.familyCapFail);
+      if (electoralRoll === "no") fails.push(copy.electoralFail);
 
       if (fails.length > 0) {
-        render(copy.unlikely, 'unlikely', fails);
+        render(copy.unlikely, "unlikely", fails);
         return;
       }
 
       const passNotes = [
-        education === 'graduate_tech' ? copy.tierGrad : copy.tierNonGrad
+        copy.ageOk(age),
+        education === "graduate_tech" ? copy.tierGrad : copy.tierNonGrad,
       ];
-      render(copy.likely, 'likely', passNotes);
+      if (socialSecurity === "manabik") passNotes.push(copy.manabikNote);
+      render(copy.likely, "likely", passNotes);
     });
 
-    form?.addEventListener('reset', () => {
+    form?.addEventListener("reset", () => {
       if (!result) return;
       result.hidden = true;
       result.replaceChildren();
@@ -297,8 +471,10 @@ const familyCap = scheme.eligibility.familyCapMembers.value;
   label > span {
     color: var(--ink-700);
   }
-  input[type='number'] {
-    width: 100px;
+  input[type="number"],
+  input[type="date"] {
+    min-width: 175px;
+    min-height: 44px;
     padding: 8px 10px;
     border: 1px solid var(--line-strong);
     border-radius: var(--radius-sm);
@@ -308,11 +484,13 @@ const familyCap = scheme.eligibility.familyCapMembers.value;
     color: var(--ink-900);
     transition: border-color var(--ease);
   }
-  input[type='number']:hover,
-  input[type='number']:focus {
+  input[type="number"]:hover,
+  input[type="number"]:focus,
+  input[type="date"]:hover,
+  input[type="date"]:focus {
     border-color: var(--accent-600);
   }
-  input[type='radio'] {
+  input[type="radio"] {
     margin: 0;
     width: 18px;
     height: 18px;
@@ -339,7 +517,9 @@ const familyCap = scheme.eligibility.familyCapMembers.value;
     background: var(--accent-600);
     color: #ffffff;
     cursor: pointer;
-    transition: background-color var(--ease), border-color var(--ease);
+    transition:
+      background-color var(--ease),
+      border-color var(--ease);
   }
   button:hover {
     background: var(--accent-700);
@@ -364,17 +544,17 @@ const familyCap = scheme.eligibility.familyCapMembers.value;
     background: var(--surface-2);
     border-radius: 0 var(--radius) var(--radius) 0;
   }
-  .tool__result[data-tone='likely'] {
+  .tool__result[data-tone="likely"] {
     border-color: var(--ok-border);
     border-left-color: var(--ok-700);
     background: var(--ok-bg);
   }
-  .tool__result[data-tone='incomplete'] {
+  .tool__result[data-tone="incomplete"] {
     border-color: var(--warn-border);
     border-left-color: var(--warn-700);
     background: var(--warn-bg);
   }
-  .tool__result[data-tone='unlikely'] {
+  .tool__result[data-tone="unlikely"] {
     border-color: var(--danger-border);
     border-left-color: var(--danger-700);
     background: var(--danger-bg);

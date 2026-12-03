@@ -1,4 +1,5 @@
 ---
+import { SOURCE_REGISTER } from '@/data/scheme';
 import { localizePath, normalizePath, type Lang } from '@/i18n/ui';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 
@@ -23,57 +24,73 @@ const mobileNav = [...nav,
   { path: '/official-resources/', label: 'Official Resources' }
 ] as const;
 const home = localizePath('/', lang);
+const portalUrl = SOURCE_REGISTER.wb_bharsha_portal.url;
+const applyLabel = lang === 'bn' ? 'আবেদন পোর্টাল ↗' : 'Apply Online ↗';
 ---
 <header class="hdr">
-  <div class="wrap hdr__row">
-    <a class="hdr__brand" href={home} aria-label="Bharosa Scheme · Home" aria-current={path === home ? 'page' : undefined}>
-      <img class="hdr__emblem" src="/brand/emblem-small.webp" alt="" width="36" height="36" aria-hidden="true" />
-      <span class="hdr__brandtext">
-        <span class="hdr__bharosa">
-          <strong>Bhar<span class="hdr__o" aria-hidden="true">o</span>sa</strong>
+  <div class="wrap">
+    <div class="hdr__bar">
+      <a class="hdr__brand" href={home} aria-label="Bharosa Scheme · Home" aria-current={path === home ? 'page' : undefined}>
+        <img class="hdr__emblem" src="/brand/emblem-small.webp" alt="" width="36" height="36" aria-hidden="true" />
+        <span class="hdr__brandtext">
+          <span class="hdr__bharosa">
+            <strong>Bhar<span class="hdr__o" aria-hidden="true">o</span>sa</strong>
+          </span>
+          <em>Scheme</em>
         </span>
-        <em>Scheme</em>
-      </span>
-    </a>
+      </a>
 
-    <nav class="hdr__nav" aria-label="Primary navigation">
-      {nav.map((item) => {
-        const href = localizePath(item.path, lang);
-        return (
-          <a href={href} aria-current={path === href ? 'page' : undefined}>
-            {item.label}
-          </a>
-        );
-      })}
-    </nav>
+      <nav class="hdr__nav" aria-label="Primary navigation">
+        {nav.map((item) => {
+          const href = localizePath(item.path, lang);
+          return (
+            <a href={href} aria-current={path === href ? 'page' : undefined}>
+              {item.label}
+            </a>
+          );
+        })}
+      </nav>
 
-    <div class="hdr__right">
-      <LanguageSwitcher lang={lang} currentPath={path} />
-      <details class="hdr__menu" id="mobile-menu">
-        <summary aria-label="Menu">
-          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
-            <path
-              d="M3 6h14M3 10h14M3 14h14"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              fill="none"
-            />
-          </svg>
-        </summary>
-        <nav aria-label="Mobile navigation">
-          <div class="mnav__grid">
-            {mobileNav.map((item) => {
-              const href = localizePath(item.path, lang);
-              return (
-                <a href={href} aria-current={path === href ? 'page' : undefined}>
-                  {item.label}
-                </a>
-              );
-            })}
-          </div>
-        </nav>
-      </details>
+      <div class="hdr__right">
+        <a
+          class="hdr__cta"
+          href={portalUrl}
+          target="_blank"
+          rel="noopener noreferrer external"
+          title={lang === 'bn' ? 'সরকারি BHARSHA পোর্টাল খুলুন' : 'Open Official BHARSHA Govt Portal'}
+        >
+          {applyLabel}
+        </a>
+        <LanguageSwitcher lang={lang} currentPath={path} />
+        <details class="hdr__menu" id="mobile-menu">
+          <summary aria-label="Menu">
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+              <path
+                d="M3 6h14M3 10h14M3 14h14"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                fill="none"
+              />
+            </svg>
+          </summary>
+          <nav aria-label="Mobile navigation">
+            <div class="mnav__grid">
+              {mobileNav.map((item) => {
+                const href = localizePath(item.path, lang);
+                return (
+                  <a href={href} aria-current={path === href ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                );
+              })}
+              <a class="mnav__cta" href={portalUrl} target="_blank" rel="noopener noreferrer external">
+                {lang === 'bn' ? 'সরকারি পোর্টালে আবেদন (bharsha.wb.gov.in) ↗' : 'Apply Online — bharsha.wb.gov.in ↗'}
+              </a>
+            </div>
+          </nav>
+        </details>
+      </div>
     </div>
   </div>
 </header>
@@ -99,19 +116,26 @@ const home = localizePath('/', lang);
 
 <style>
   .hdr {
-    border-bottom: 1px solid var(--line);
-    background: var(--surface);
     position: sticky;
-    top: 0;
+    top: 8px;
     z-index: 30;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    padding: 8px 0 4px;
+    pointer-events: none;
   }
-  .hdr__row {
+  .hdr__bar {
+    pointer-events: auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    min-height: 60px;
+    min-height: 66px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid var(--line);
+    box-shadow: 0 16px 40px -24px rgba(126, 49, 3, 0.42);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
   }
   .hdr__brand {
     display: inline-flex;
@@ -125,12 +149,12 @@ const home = localizePath('/', lang);
   }
   .hdr__emblem {
     flex-shrink: 0;
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     object-fit: contain;
   }
   .hdr__brand:hover {
-    color: var(--accent-600);
+    color: var(--accent-700);
   }
   .hdr__brandtext {
     font-size: 18px;
@@ -144,7 +168,7 @@ const home = localizePath('/', lang);
   .hdr__bharosa strong {
     font-weight: 800;
     font-style: italic;
-    color: #0b2956;
+    color: var(--sienna-950);
   }
   .hdr__o {
     display: inline-flex;
@@ -153,7 +177,7 @@ const home = localizePath('/', lang);
     width: 0.78em;
     height: 0.78em;
     border-radius: 50%;
-    border: 2.8px solid #ea580c;
+    border: 2.8px solid var(--burnt-600);
     color: transparent;
     position: relative;
     vertical-align: -0.06em;
@@ -165,47 +189,47 @@ const home = localizePath('/', lang);
     position: absolute;
     width: 0.36em;
     height: 0.2em;
-    border-left: 2.2px solid #0b2956;
-    border-bottom: 2.2px solid #0b2956;
+    border-left: 2.2px solid var(--sienna-950);
+    border-bottom: 2.2px solid var(--sienna-950);
     transform: rotate(-45deg) skewX(8deg);
     top: 22%;
   }
   .hdr__brandtext em {
     font-style: normal;
-    color: var(--accent-600);
+    color: var(--accent-700);
     font-weight: 700;
-    font-size: 13px;
+    font-size: 12.5px;
   }
 
   .hdr__nav {
     display: none;
-    gap: 4px;
+    gap: 2px;
     align-items: center;
     font-family: inherit;
-    font-size: 13.5px;
+    font-size: 13px;
   }
   .hdr__nav a {
     color: var(--ink-700);
     text-decoration: none;
-    padding: 7px 12px;
+    padding: 7px 10px;
     min-height: 40px;
     display: inline-flex;
     align-items: center;
-    border-radius: var(--radius);
+    border-radius: 12px;
     background: transparent;
     border: 1px solid transparent;
     white-space: nowrap;
-    font-weight: 500;
+    font-weight: 600;
     transition: color var(--ease), background-color var(--ease);
   }
   .hdr__nav a:hover {
-    color: var(--navy-950);
-    background: var(--surface-2);
+    color: var(--sienna-950);
+    background: var(--saffron-50);
   }
   .hdr__nav a[aria-current='page'] {
     color: #ffffff;
-    background: var(--navy-900);
-    font-weight: 600;
+    background: linear-gradient(135deg, #cc5406 0%, #a84305 100%);
+    font-weight: 700;
   }
 
   .hdr__right {
@@ -213,6 +237,31 @@ const home = localizePath('/', lang);
     align-items: center;
     gap: 8px;
     flex-shrink: 0;
+  }
+  .hdr__cta {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 7px 14px;
+    border-radius: 12px;
+    background-color: #b84905;
+    background-image: linear-gradient(135deg, #e06a12 0%, #b84905 100%);
+    color: #ffffff;
+    font-family: var(--font-latin);
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 12px 24px -12px rgba(204, 84, 6, 0.72);
+    transition: transform var(--ease), box-shadow var(--ease), background var(--ease);
+  }
+  .hdr__cta:hover {
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 16px 28px -12px rgba(204, 84, 6, 0.85);
+    background-color: #9e3d04;
+    background-image: linear-gradient(135deg, #cc5406 0%, #9e3d04 100%);
   }
 
   .hdr__menu {
@@ -222,7 +271,7 @@ const home = localizePath('/', lang);
     list-style: none;
     cursor: pointer;
     padding: 7px;
-    border-radius: var(--radius);
+    border-radius: 12px;
     border: 1px solid var(--line);
     background: var(--surface);
     color: var(--navy-900);
@@ -234,7 +283,7 @@ const home = localizePath('/', lang);
     transition: background-color var(--ease), border-color var(--ease);
   }
   .hdr__menu summary:hover {
-    background: var(--surface-2);
+    background: var(--saffron-50);
     border-color: var(--line-strong);
   }
   .hdr__menu summary::-webkit-details-marker {
@@ -249,11 +298,11 @@ const home = localizePath('/', lang);
     position: fixed;
     left: 12px;
     right: 12px;
-    top: 64px;
-    max-width: 420px;
+    top: 84px;
+    max-width: 440px;
     margin-left: auto;
-    max-height: calc(100vh - 78px);
-    max-height: calc(100dvh - 78px);
+    max-height: calc(100vh - 96px);
+    max-height: calc(100dvh - 96px);
     overflow-y: auto;
     background: var(--surface);
     border: 1px solid var(--line-strong);
@@ -265,7 +314,7 @@ const home = localizePath('/', lang);
   .mnav__grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4px;
+    gap: 5px;
   }
   .hdr__menu nav a {
     padding: 9px 12px;
@@ -277,35 +326,55 @@ const home = localizePath('/', lang);
     font-family: inherit;
     font-size: 14px;
     font-weight: 500;
-    border-radius: var(--radius);
+    border-radius: 10px;
     background: transparent;
   }
   .hdr__menu nav a:hover {
-    background: var(--surface-2);
+    background: var(--saffron-50);
     color: var(--navy-950);
   }
   .hdr__menu .mnav__grid a[aria-current='page'] {
-    background: var(--navy-900);
+    background: linear-gradient(135deg, #cc5406 0%, #a84305 100%);
     color: #ffffff;
-    font-weight: 600;
+    font-weight: 700;
+  }
+  .hdr__menu .mnav__grid a.mnav__cta {
+    grid-column: 1 / -1;
+    margin-top: 6px;
+    justify-content: center;
+    background-color: #b84905;
+    background-image: linear-gradient(135deg, #e06a12 0%, #b84905 100%);
+    color: #ffffff;
+    font-weight: 700;
+    text-align: center;
+  }
+  .hdr__menu .mnav__grid a.mnav__cta:hover {
+    background-color: #9e3d04;
+    background-image: linear-gradient(135deg, #cc5406 0%, #9e3d04 100%);
+    color: #ffffff;
   }
 
   @media (max-width: 440px) {
+    .hdr__bar {
+      min-height: 58px;
+      padding: 5px 10px;
+      border-radius: 16px;
+    }
     .hdr__brand {
       gap: 6px;
     }
     .hdr__emblem {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
     }
     .hdr__brandtext {
-      font-size: 16px;
+      font-size: 15.5px;
     }
     .hdr__brandtext em {
-      font-size: 11px;
+      font-size: 10.5px;
     }
     .hdr__right {
-      gap: 6px;
+      gap: 5px;
     }
     .mnav__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -319,13 +388,23 @@ const home = localizePath('/', lang);
     }
   }
 
-  @media (min-width: 960px) and (max-width: 1150px) {
+  @media (min-width: 600px) {
+    .hdr__cta {
+      display: inline-flex;
+    }
+  }
+
+  @media (min-width: 960px) and (max-width: 1180px) {
     .hdr__nav {
-      gap: 4px;
-      font-size: 12.5px;
+      gap: 1px;
+      font-size: 12px;
     }
     .hdr__nav a {
-      padding: 5px 8px;
+      padding: 6px 6px;
+    }
+    .hdr__cta {
+      padding: 7px 10px;
+      font-size: 12px;
     }
   }
 

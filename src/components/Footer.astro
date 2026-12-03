@@ -1,5 +1,6 @@
 ---
 import { SITE } from '@/config/site';
+import { SOURCE_REGISTER } from '@/data/scheme';
 import { localizePath, t, type Lang } from '@/i18n/ui';
 
 interface Props {
@@ -43,6 +44,16 @@ const year = new Date().getUTCFullYear();
     <nav aria-label="Official Resources">
       <h2 class="ftr__h">Official Resources</h2>
       <ul>
+        <li>
+          <a href={SOURCE_REGISTER.wb_bharsha_portal.url} target="_blank" rel="noopener noreferrer external">
+            bharsha.wb.gov.in (Official) ↗
+          </a>
+        </li>
+        <li>
+          <a href={SOURCE_REGISTER.wb_bharsha_notification_1277.url} target="_blank" rel="noopener noreferrer external">
+            Notification No. 1277 (PDF) ↗
+          </a>
+        </li>
         <li><a href={p('/official-resources/')}>Official portal list</a></li>
         <li><a href={p('/status-check/')}>Status Guide</a></li>
         <li><a href={p('/dates/')}>Dates</a></li>
@@ -74,9 +85,9 @@ const year = new Date().getUTCFullYear();
 
 <style>
   .ftr {
-    border-top: 3px solid var(--accent-600);
-    background: var(--navy-950);
-    color: #e2e8f0;
+    border-top: 3px solid var(--saffron-500);
+    background: linear-gradient(180deg, #a64305 0%, #7e3103 100%);
+    color: #fff3e3;
     margin-top: var(--space-8);
   }
   .ftr__grid {
@@ -90,12 +101,12 @@ const year = new Date().getUTCFullYear();
     font-family: inherit;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #fbbf24;
+    color: var(--saffron-500);
     margin: 0 0 var(--space-3);
     font-weight: 700;
   }
   .ftr__tag {
-    color: #cbd5e1;
+    color: #fdebd3;
     margin: 0 0 8px;
     max-width: 34ch;
     font-size: 14.5px;
@@ -115,7 +126,7 @@ const year = new Date().getUTCFullYear();
     font-family: var(--font-latin);
   }
   .ftr__email a {
-    color: #fbbf24;
+    color: var(--saffron-500);
     text-decoration: none;
   }
   .ftr__email a:hover {
@@ -127,6 +138,10 @@ const year = new Date().getUTCFullYear();
     min-height: 44px;
     color: #ffffff;
     font-weight: 600;
+    text-decoration: none;
+  }
+  .ftr__correction:hover {
+    color: var(--saffron-300);
   }
   .ftr ul {
     list-style: none;
@@ -137,7 +152,7 @@ const year = new Date().getUTCFullYear();
     margin-bottom: 6px;
   }
   .ftr li a {
-    color: #e2e8f0;
+    color: #fff3e3;
     text-decoration: none;
     font-size: 14px;
     display: inline-flex;
@@ -149,23 +164,23 @@ const year = new Date().getUTCFullYear();
     transition: color var(--ease), background-color var(--ease);
   }
   .ftr li a:hover {
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.1);
+    color: #ffdd75;
+    background: rgba(255, 187, 2, 0.14);
   }
 
   .ftr__bottom {
     padding-bottom: var(--space-6);
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
     padding-top: var(--space-5);
   }
   .ftr__disc {
-    color: #94a3b8;
+    color: #fff0dc;
     font-size: 13px;
     max-width: 72ch;
     margin-bottom: var(--space-2);
   }
   .ftr__copy {
-    color: #94a3b8;
+    color: #fff0dc;
     font-size: 13px;
     margin: 0;
   }
