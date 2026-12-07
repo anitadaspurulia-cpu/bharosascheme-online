@@ -105,7 +105,9 @@ const homeUpdates = scheme.updates.map((update) => ({
   date: update.date,
   status: update.status,
   title: update.title[lang],
-  href: p('/updates/')
+  href: update.id === 'district-list-status-2026-12-07'
+    ? `${p('/bharosa-list/')}#district-directory`
+    : `${p('/updates/')}#update-timeline`
 }));
 ---
 <BaseLayout
@@ -155,6 +157,7 @@ const homeUpdates = scheme.updates.map((update) => ({
         <div class="bcard__foot">
           <a href={p('/eligibility-checker/')}>{bn ? 'যোগ্যতা যাচাই →' : 'Eligibility Checker →'}</a>
           <a href={p('/benefit-calculator/')}>{bn ? '৫-বছর হিসাব →' : '5-Yr Calculator →'}</a>
+          <a href={p('/bharosa-list/')}>{bn ? '২৩ জেলা তালিকা →' : '23-District List →'}</a>
         </div>
       </div>
       <div class="glass-chip glass-chip--bot" aria-hidden="true">
@@ -327,6 +330,7 @@ const homeUpdates = scheme.updates.map((update) => ({
         <a class="btn-link" href={p('/eligibility-checker/')}>{bn ? 'যোগ্যতা যাচাই টুল খুলুন →' : 'Open Eligibility Checker →'}</a>
         <a class="btn-link btn-link--secondary" href={p('/benefit-calculator/')}>{bn ? 'ভাতা ক্যালকুলেটর' : 'Benefit Calculator'}</a>
         <a class="btn-link btn-link--secondary" href={p('/document-checklist/')}>{bn ? 'নথি চেকলিস্ট' : 'Document Checklist'}</a>
+        <a class="btn-link btn-link--secondary" href={p('/bharosa-list/')}>{bn ? 'ভরসা লিস্ট ও ২৩ জেলা যাচাই' : 'Bharosa List & 23 Districts'}</a>
       </p>
     </div>
 
@@ -409,7 +413,7 @@ const homeUpdates = scheme.updates.map((update) => ({
             <StatusBadge status={update.status} lang={lang} />
           </div>
           <div class="t-title">
-            <a href={`${update.href}#update-timeline`}>{update.title}</a>
+            <a href={update.href}>{update.title}</a>
           </div>
         </div>
       ))}

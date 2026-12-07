@@ -1,0 +1,223 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GuideShell from '@/components/GuideShell.astro';
+import Notice from '@/components/Notice.astro';
+import FAQ, { type FAQItem } from '@/components/FAQ.astro';
+import SourceList from '@/components/SourceList.astro';
+import DistrictVerificationDirectory from '@/components/tools/DistrictVerificationDirectory.astro';
+import { DISTRICT_LIST_REVIEW_DATE } from '@/data/districts';
+import { formatDisplayDate } from '@/i18n/ui';
+
+const lang = 'bn' as const;
+const title = 'ভরসা প্রকল্পের তালিকা ও ২৩ জেলার যাচাই গাইড';
+const headline = 'ভরসা প্রকল্পের তালিকা (BHARSHA List) ও ২৩ জেলার সরকারি যাচাই গাইড';
+const description =
+  'বিনামূল্যে ভরসা (BHARSHA) প্রকল্পের জেলা-ভিত্তিক যাচাই ও অফিসিয়াল .gov.in তালিকা গাইড। জানুন বিডিও যাচাই শীট বনাম চূড়ান্ত তালিকা ও ৩১ ডিসেম্বরের নিয়ম।';
+const keywords = [
+  'ভরসা প্রকল্প লিস্ট',
+  'ভরসা প্রকল্প তালিকা',
+  'bharosa scheme list',
+  'bharosa scheme list download',
+  'bharosa scheme name list',
+  'bharosa wb gov in list pdf',
+  'vorsa prokolpo verification list',
+  'varsha scheme verification list',
+  'bharsha list west bengal district wise'
+];
+
+const listFaqs: FAQItem[] = [
+  {
+    q: 'সরকারি ওয়েবসাইট bharsha.wb.gov.in-এ কি ভরসা প্রকল্পের তালিকা PDF প্রকাশিত হয়েছে?',
+    a: 'না। ৭ ডিসেম্বর ২০২৬ পর্যন্ত bharsha.wb.gov.in বা পশ্চিমবঙ্গের কোনো জেলার সরকারি .gov.in / .nic.in পোর্টালে সাধারণ নাগরিকদের ডাউনলোডের জন্য ভরসা প্রকল্পের চূড়ান্ত বা জেলা-ভিত্তিক তালিকা PDF প্রকাশিত হয়নি।'
+  },
+  {
+    q: 'বিভিন্ন ওয়েবসাইট বা হোয়াটসঅ্যাপে যে “BDO Verification List PDF” ঘুরছে সেগুলো কী?',
+    a: 'এগুলো সরকারি পাবলিক পোর্টালের চূড়ান্ত তালিকা নয়। পূর্ববর্তী বাংলার যুবসাথী পর্বে নথিভুক্ত প্রায় ৫৪ লক্ষ আবেদনকারীর তথ্য ৩১ ডিসেম্বর ২০২৬ পর্যন্ত ব্লক (BDO), মহকুমা (SDO) ও পুরসভা স্তরে ফিল্ড ভেরিফিকেশনের সময় ব্যবহৃত অভ্যন্তরীণ বা অননুমোদিত কপি হিসেবে ছড়ানো শীট—যেখানে নাগরিকদের ব্যক্তিগত তথ্য থাকে এবং যেগুলোর প্রামাণিকতা .gov.in থেকে যাচাইযোগ্য নয়।'
+  },
+  {
+    q: 'আমি আগে বাংলার যুবসাথীতে আবেদন করেছিলাম—আমার নাম যাচাই তালিকায় আছে কিনা কীভাবে বুঝব?',
+    a: '৩১ ডিসেম্বর ২০২৬ পর্যন্ত স্থানীয় বিডিও (BDO) অফিসের যুব কল্যাণ দপ্তর, গ্রাম পঞ্চায়েত বা পুরসভা/বরো হেল্পডেস্কের মাধ্যমে সরাসরি যোগাযোগ করুন অথবা অফিসিয়াল হেল্পলাইন 6292248888 (bharsha.yss@gmail.com)-এ জিজ্ঞাসা করুন।'
+  },
+  {
+    q: 'যাঁরা নতুন আবেদন করতে চান, তাঁদের নাম কি এই ডিসেম্বর যাচাই তালিকায় থাকবে?',
+    a: 'না। ২৩ ও ২৫ নভেম্বরের সিদ্ধান্ত অনুযায়ী চলমান ৩১ ডিসেম্বরের যাচাই মূলত পূর্ববর্তী ~৫৪ লক্ষ বাংলার যুবসাথী আবেদনকারীর নথি ঝাড়াইয়ের জন্য। নতুন বা বাদ পড়া যোগ্য প্রার্থীদের প্রক্রিয়া ‘আপনার সরকার আপনার পাশে’ বা আসন্ন সরকারি বিজ্ঞপ্তির মাধ্যমে জানানো হবে।'
+  },
+  {
+    q: 'কোনো ব্যক্তিগত ওয়েবসাইট থেকে PDF নামাতে কি আধার নম্বর, OTP বা টাকা দেওয়া নিরাপদ?',
+    a: 'কখনোই নয়। ভরসা প্রকল্পে নাম দেখা বা যাচাইয়ের জন্য কোনো ফি লাগে না এবং কোনো প্রাইভেট .com বা .co.in ওয়েবসাইটে আধার নম্বর, ফোন OTP বা ব্যাঙ্ক অ্যাকাউন্ট দেবেন না।'
+  },
+  {
+    q: 'অনেকে “varsha scheme verification list”, “vorsa prokolpo verification list” বা “bharosa wb gov in list pdf” লিখে খুঁজছেন কেন?',
+    a: 'এগুলো সবই একই প্রকল্পের আলাদা ইংরেজি বানান—সরকারি বিজ্ঞপ্তি 1277-এ অফিশিয়াল নাম লেখা হয়েছে BHARSHA এবং ওয়েবসাইট হলো bharsha.wb.gov.in (bharosa.wb.gov.in নয়)। এখনো কোনো নাগরিক-ডাউনলোডযোগ্য নাম তালিকা বা বেনিফিশিয়ারি PDF সরকারি পোর্টালে মুক্তি পায়নি।'
+  }
+];
+
+const toc = [
+  { id: 'list-truth', label: 'বিডিও যাচাই শীট বনাম চূড়ান্ত তালিকা' },
+  { id: 'district-directory', label: '২৩ জেলার অফিসিয়াল .gov.in ডিরেক্টরি' },
+  { id: 'how-to-verify', label: 'নিরাপদে যাচাই করার ৫টি অফিসিয়াল ধাপ' },
+  { id: 'fraud-safety', label: 'তৃতীয় পক্ষের PDF ও ব্যক্তিগত তথ্যের ঝুঁকি' },
+  { id: 'list-faq', label: 'সাধারণ প্রশ্ন ও উত্তর' },
+  { id: 'sources', label: 'যাচাইকৃত সরকারি সূত্র' }
+];
+
+const kpis = [
+  { label: 'পাবলিক তালিকা PDF', value: 'এখনো প্রকাশিত নয়' },
+  { label: 'চলমান যাচাই পরিসর', value: 'পূর্ববর্তী ~৫৪ লক্ষ আবেদন' },
+  { label: 'যাচাই শেষ তারিখ', value: '৩১ ডিসেম্বর ২০২৬' }
+];
+
+const jumps = [
+  { href: '#district-directory', label: '২৩ জেলা খুঁজুন' },
+  { href: '#list-truth', label: 'বাস্তব তথ্য' },
+  { href: '#how-to-verify', label: 'নিরাপদ ধাপ' }
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  headline={headline}
+  description={description}
+  keywords={keywords}
+  bnPath="/bharosa-list/"
+  hasEnglish={true}
+  type="article"
+  publishedDate={DISTRICT_LIST_REVIEW_DATE}
+  lastUpdated={DISTRICT_LIST_REVIEW_DATE}
+>
+  <GuideShell
+    lang={lang}
+    eyebrow="২৩ জেলা যাচাই নির্দেশিকা"
+    heading={headline}
+    lede={`অনেক প্রার্থী ‘ভরসা প্রকল্পের তালিকা PDF’ খুঁজছেন। ${formatDisplayDate(DISTRICT_LIST_REVIEW_DATE, lang)} পর্যন্ত সরকারি .gov.in পোর্টালে কোনো পাবলিক তালিকা PDF প্রকাশিত হয়নি — নিচে বাস্তব অবস্থা ও ২৩ জেলার অফিসিয়াল যাচাই মাধ্যম দেখুন।`}
+    breadcrumbs={[{ href: '/', label: 'প্রথম পাতা' }, { href: '/bharosa-list/', label: 'ভরসা তালিকা গাইড' }]}
+    published={DISTRICT_LIST_REVIEW_DATE}
+    updated={DISTRICT_LIST_REVIEW_DATE}
+    kpis={kpis}
+    jumps={jumps}
+  >
+    <Notice variant="pending" lang={lang} label="গুরুত্বপূর্ণ বাস্তব তথ্য (৭ ডিসেম্বর ২০২৬)">
+      <p>
+        যুব পরিষেবা ও ক্রীড়া দপ্তরের অফিসিয়াল পোর্টাল{' '}
+        <a href="https://bharsha.wb.gov.in/" rel="noopener noreferrer external" target="_blank">bharsha.wb.gov.in</a>{' '}
+        এবং পশ্চিমবঙ্গের ২৩টি জেলার সরকারি <code>.gov.in</code> / <code>.nic.in</code> পোর্টালে{' '}
+        <strong>সাধারণ নাগরিকদের জন্য কোনো ভরসা তালিকা বা বেনিফিশিয়ারি PDF এখনো প্রকাশ করা হয়নি</strong>।
+        ৩১ ডিসেম্বর ২০২৬ পর্যন্ত মূলত পূর্ববর্তী বাংলার যুবসাথী আবেদনকারীদের বিডিও/পুরসভা স্তরের নথি যাচাই চলছে।
+      </p>
+    </Notice>
+
+    <details class="toc-box" open>
+      <summary>
+        <span>এই পাতার সূচিপত্র</span>
+        <span class="toc-toggle" aria-hidden="true"></span>
+      </summary>
+      <ol>
+        {toc.map((s) => (
+          <li><a href={`#${s.id}`}>{s.label}</a></li>
+        ))}
+      </ol>
+    </details>
+
+    <h2 class="sec-h" id="list-truth">বিডিও যাচাই তালিকা বনাম চূড়ান্ত ভরসা তালিকা — পার্থক্য কী?</h2>
+    <p>
+      অনলাইনে অনেক প্রার্থী <strong>ভরসা প্রকল্প লিস্ট (bharosa scheme name list)</strong>,{' '}
+      <strong>bharosa scheme list download</strong>, কিংবা{' '}
+      <strong>varsha / vorsa prokolpo verification list</strong> লিখে খুঁজছেন। মনে রাখবেন, সরকারি বিজ্ঞপ্তিতে
+      প্রকল্পটির বানান <strong>BHARSHA</strong> এবং আসল ঠিকানা{' '}
+      <a href="https://bharsha.wb.gov.in/" rel="noopener noreferrer external" target="_blank">bharsha.wb.gov.in</a>{' '}
+      (<code>bharosa.wb.gov.in</code> নয়)। বিভ্রান্তি এড়াতে বাস্তব তিনটি ধাপ আলাদা করে দেখুন:
+    </p>
+    <div class="table-scroll" tabindex="0">
+      <table class="info">
+        <thead>
+          <tr>
+            <th scope="col">নথির ধরন</th>
+            <th scope="col">কারা ব্যবহার করেন?</th>
+            <th scope="col">প্রকৃত অবস্থা ও সীমাবদ্ধতা</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">চলমান BDO / পুরসভা যাচাই তালিকা (৩১ ডিসেঃ পর্যন্ত)</th>
+            <td>ব্লক, এসডিও, গ্রাম পঞ্চায়েত ও পুরসভা স্তরের যাচাইকারী অফিসার (<code>BYS_Admin_Login.aspx</code> ও Verification App)</td>
+            <td>পূর্ববর্তী ~৫৪ লক্ষ বাংলার যুবসাথী আবেদনকারীর নথি যাচাই ও দ্বৈত সুবিধাভোগী বাদ দেওয়ার অভ্যন্তরীণ প্রক্রিয়া; এটি সর্বসাধারণের জন্য অনলাইন লিস্ট নয়।</td>
+          </tr>
+          <tr>
+            <th scope="row">বিজ্ঞপ্তি 1277 অনুযায়ী চূড়ান্ত ভরসা (BHARSHA) তালিকা</th>
+            <td>যুব পরিষেবা ও ক্রীড়া দপ্তর, পশ্চিমবঙ্গ সরকার (কার্যকর ০১.০১.২০২৭)</td>
+            <td>যাচাই সম্পূর্ণ হওয়ার পর ১ জানুয়ারি ২০২৭ থেকে DBT ভাতার জন্য যোগ্যদের চূড়ান্ত নথিভুক্তি শুরু হবে; এখনো কোনো পাবলিক .gov.in PDF পাতা চালু হয়নি।</td>
+          </tr>
+          <tr>
+            <th scope="row">তৃতীয় পক্ষের ওয়েবসাইট বা হোয়াটসঅ্যাপে ছড়ানো PDF</th>
+            <td>বেসরকারি ব্লগ, সোশ্যাল মিডিয়া বা অননুমোদিত সূত্র</td>
+            <td>এগুলো সরকারি .gov.in প্রকাশিত তালিকা নয়; এতে অনেক সময় নাম, মোবাইল অংশ বা ঠিকানা থাকে এবং ভুল বা পুরানো তথ্য থাকার ঝুঁকি থাকে। BharosaScheme.online নাগরিকদের ব্যক্তিগত তথ্যযুক্ত কোনো তৃতীয় পক্ষের PDF আপলোড বা বিতরণ করে না।</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <DistrictVerificationDirectory lang={lang} />
+
+    <h2 class="sec-h" id="how-to-verify">অফিসিয়াল তালিকা না আসা পর্যন্ত নিরাপদে কী করবেন? (৫টি ধাপ)</h2>
+    <ol>
+      <li>
+        <strong>আগের আবেদনের অবস্থা স্থানীয় অফিসে নিশ্চিত করুন:</strong> আপনি যদি ফেব্রুয়ারি–মার্চ ২০২৬ পর্বে
+        পূর্ববর্তী বাংলার যুবসাথীতে আবেদন করে থাকেন, তবে নিজের এলাকার{' '}
+        <a href="/how-to-apply/">বিডিও (BDO) / গ্রাম পঞ্চায়েত বা পুরসভা হেল্পডেস্কে</a> যোগাযোগ করে জানুন
+        আপনার ফিল্ড ভেরিফিকেশন সম্পন্ন হয়েছে কিনা।
+      </li>
+      <li>
+        <strong>অফিসিয়াল হেল্পলাইনে যোগাযোগ করুন:</strong> পোর্টাল বা তালিকা নিয়ে কোনো প্রশ্নে সরাসরি রাজ্য হেল্পলাইন{' '}
+        <a href="tel:+916292248888">6292248888</a> বা ইমেইল{' '}
+        <a href="mailto:bharsha.yss@gmail.com">bharsha.yss@gmail.com</a> ব্যবহার করুন।
+      </li>
+      <li>
+        <strong>নথি ও ব্যতিক্রমের কাগজপত্র প্রস্তুত রাখুন:</strong> যাচাইয়ের সময় বয়স ও শিক্ষাগত যোগ্যতার প্রমাণ
+        এবং মানবিক/দিব্যাঙ্গ ব্যতিক্রম প্রযোজ্য হলে তার নথি রেডি রাখতে{' '}
+        <a href="/document-checklist/">নথি চেকলিস্ট টুল</a> দেখে নিন।
+      </li>
+      <li>
+        <strong>বিজ্ঞপ্তি 1277 অনুযায়ী যোগ্যতা মিলিয়ে দেখুন:</strong> আপনার বয়স (০১.০১.২০২৭ তারিখে ২১–৪৫),
+        পারিবারিক সীমা (সর্বোচ্চ ২ জন), SIR 2026 ও অন্নপূর্ণা যোজনা বাদ পড়ার শর্ত{' '}
+        <a href="/eligibility-checker/">যোগ্যতা যাচাই টুলে</a> পরীক্ষা করুন।
+      </li>
+      <li>
+        <strong>ব্যাঙ্ক অ্যাকাউন্টের NPCI Aadhaar DBT ম্যাপার সক্রিয় করুন:</strong> তালিকা চূড়ান্ত হওয়ার পরেও যাতে
+        DBT পেমেন্ট আটকে না যায়, সেজন্য একক নামের ব্যাঙ্ক অ্যাকাউন্ট ও আধার সিডিং{' '}
+        <a href="/dbt-link/">DBT লিঙ্ক গাইড</a> অনুযায়ী আগেই নিশ্চিত করুন।
+      </li>
+    </ol>
+
+    <h2 class="sec-h" id="fraud-safety">অননুমোদিত PDF, ভুয়ো অ্যাপ ও গোপনীয়তা সতর্কতা</h2>
+    <div class="content-card">
+      <h3>কোনো সাইটে কী কখনো দেবেন না</h3>
+      <ul>
+        <li>তালিকা দেখার নামে কোনো <code>.apk</code> মোবাইল অ্যাপ ডাউনলোড করবেন না।</li>
+        <li>যেসব <code>.com</code>, <code>.co.in</code> বা <code>.in</code> সাইট PDF নামাতে OTP, আধার নম্বর বা প্রসেসিং ফি চায়, সেগুলো সঙ্গে সঙ্গে বন্ধ করুন।</li>
+        <li>কোনো পরিচিত বা অচেনা ব্যক্তির ব্যক্তিগত তথ্যযুক্ত (ঠিকানা বা ফোন-সহ) PDF হোয়াটসঅ্যাপে শেয়ার করা থেকে বিরত থাকুন।</li>
+      </ul>
+      <p style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:0;">
+        <a class="btn-link" href="/status-check/">অফিসিয়াল স্ট্যাটাস ও পোর্টাল গাইড</a>
+        <a class="btn-link btn-link--secondary" href="/updates/">সর্বশেষ সরকারি আপডেট</a>
+      </p>
+    </div>
+
+    <section id="list-faq">
+      <FAQ items={listFaqs} lang={lang} title="ভরসা প্রকল্প তালিকা ও যাচাই সংক্রান্ত প্রশ্ন" />
+    </section>
+
+    <SourceList
+      lang={lang}
+      ids={[
+        'wb_bharsha_portal',
+        'wb_bharsha_notification_1277',
+        'wb_portal',
+        'wb_kmc_portal',
+        'wb_youth_sports_portal',
+        'wb_cmo_portal',
+        'indian_express_2026_11_23',
+        'etv_bharat_2026_11_23'
+      ]}
+    />
+  </GuideShell>
+</BaseLayout>

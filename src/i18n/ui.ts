@@ -23,6 +23,7 @@ export const ui = {
     'nav.documents': 'নথিপত্র',
     'nav.dbtLink': 'DBT লিঙ্ক',
     'nav.status': 'স্ট্যাটাস গাইড',
+    'nav.bharosaList': 'জেলা তালিকা ও যাচাই',
     'nav.dates': 'তারিখ',
     'nav.updates': 'আপডেট',
     'nav.officialResources': 'সরকারি সূত্র',
@@ -72,6 +73,7 @@ export const ui = {
     'nav.documents': 'Documents',
     'nav.dbtLink': 'DBT Link',
     'nav.status': 'Status Guide',
+    'nav.bharosaList': 'District List Guide',
     'nav.dates': 'Dates',
     'nav.updates': 'Updates',
     'nav.officialResources': 'Official Resources',
@@ -145,7 +147,7 @@ export const sitemapGroups = [
   { bn: 'প্রকল্পের গাইড', en: 'Scheme guides', links: [
     ['/', 'nav.home'], ['/eligibility/', 'nav.eligibility'], ['/benefits/', 'nav.benefits'],
     ['/how-to-apply/', 'nav.apply'], ['/documents/', 'nav.documents'], ['/dbt-link/', 'nav.dbtLink'],
-    ['/status-check/', 'nav.status'], ['/dates/', 'nav.dates'], ['/updates/', 'nav.updates'],
+    ['/status-check/', 'nav.status'], ['/bharosa-list/', 'nav.bharosaList'], ['/dates/', 'nav.dates'], ['/updates/', 'nav.updates'],
     ['/official-resources/', 'nav.officialResources'], ['/faq/', 'nav.faq']
   ] },
   { bn: 'সহায়ক টুল', en: 'Tools', links: [

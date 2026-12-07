@@ -273,6 +273,21 @@ export const SOURCE_REGISTER: Record<string, SourceRef> = {
     publishedOn: '2026-02-23',
     verifiedOn: '2026-11-25',
     type: 'news'
+  },
+  wb_kmc_portal: {
+    id: 'wb_kmc_portal',
+    title: {
+      bn: 'কলকাতা পৌরসংস্থা (KMC) অফিসিয়াল পোর্টাল',
+      en: 'Kolkata Municipal Corporation (KMC) Official Portal'
+    },
+    publisher: 'Kolkata Municipal Corporation, Government of West Bengal',
+    url: 'https://www.kmcgov.in/',
+    verifiedOn: '2026-12-07',
+    type: 'govt-portal',
+    notes: {
+      bn: 'কলকাতা পৌর এলাকার বরো ও নাগরিক পরিষেবার অফিসিয়াল ওয়েবসাইট।',
+      en: 'Official municipal portal for Kolkata Municipal Corporation boroughs and civic desks.'
+    }
   }
 };
 
@@ -801,6 +816,20 @@ export const scheme: SchemeData = {
     }
   ],
   updates: [
+    {
+      id: 'district-list-status-2026-12-07',
+      date: '2026-12-07',
+      title: {
+        bn: 'জেলা-ভিত্তিক পাবলিক ভরসা তালিকা PDF এখনো সরকারি পোর্টালে ওঠেনি — ৩১ ডিসেম্বর পর্যন্ত অফিসিয়াল যাচাই',
+        en: 'No public beneficiary list PDF on bharsha.wb.gov.in yet — district & BDO scrutiny runs till 31 Dec 2026'
+      },
+      summary: {
+        bn: '৭ ডিসেম্বর ২০২৬ পর্যন্ত bharsha.wb.gov.in এবং পশ্চিমবঙ্গের ২৩টি জেলার সরকারি .gov.in/.nic.in পোর্টালে নাগরিকদের জন্য কোনো ভরসা তালিকা বা পেমেন্ট স্ট্যাটাস PDF প্রকাশ করা হয়নি। বিডিও/পুরসভা স্তরে পূর্ববর্তী যুবসাথী আবেদনকারীদের নথি যাচাই ৩১ ডিসেম্বর ২০২৬ পর্যন্ত চলছে।',
+        en: 'Verified on 7 December 2026: neither bharsha.wb.gov.in nor the 23 official West Bengal district .gov.in/.nic.in portals host a public BHARSHA beneficiary list PDF yet. Field verification of earlier Yuva Sathi applicants at BDO/SDO/municipal desks continues through 31 December 2026.'
+      },
+      status: 'confirmed',
+      sourceRefs: ['wb_bharsha_portal', 'wb_bharsha_notification_1277', 'wb_portal', 'wb_kmc_portal']
+    },
     {
       id: 'portal-live-2026-12-03',
       date: '2026-12-03',

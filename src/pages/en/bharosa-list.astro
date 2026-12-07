@@ -1,0 +1,224 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GuideShell from '@/components/GuideShell.astro';
+import Notice from '@/components/Notice.astro';
+import FAQ, { type FAQItem } from '@/components/FAQ.astro';
+import SourceList from '@/components/SourceList.astro';
+import DistrictVerificationDirectory from '@/components/tools/DistrictVerificationDirectory.astro';
+import { DISTRICT_LIST_REVIEW_DATE } from '@/data/districts';
+import { formatDisplayDate } from '@/i18n/ui';
+
+const lang = 'en' as const;
+const title = 'Bharosa Scheme List & 23 District Check Guide';
+const headline = 'Bharosa Scheme List & 23-District Official Verification Guide';
+const description =
+  'Check the real status of the West Bengal Bharosa (BHARSHA) Scheme beneficiary list. Browse verified .gov.in portals for all 23 districts and BDO checks.';
+const keywords = [
+  'bharosa scheme list',
+  'bharosa scheme list download',
+  'bharosa scheme name list',
+  'bharosa wb gov in list pdf',
+  'varsha scheme verification list',
+  'vorsa prokolpo verification list',
+  'ভরসা প্রকল্প লিস্ট',
+  'wb bharosa district portal directory'
+];
+
+const listFaqs: FAQItem[] = [
+  {
+    q: 'Has the West Bengal government published a public Bharosa beneficiary list PDF on bharsha.wb.gov.in?',
+    a: 'No. As verified on 7 December 2026, neither bharsha.wb.gov.in nor any of the 23 official West Bengal district .gov.in/.nic.in portals hosts a public downloadable BHARSHA beneficiary list PDF yet.'
+  },
+  {
+    q: 'What are the PDFs circulated on some blogs or WhatsApp groups claiming to be district BHARSHA lists?',
+    a: 'Field officers are scrutinising ~54 lakh earlier Banglar Yuva Sathi applicant records through BDO, SDO, and municipal offices until 31 December 2026. Third-party blogs sometimes mirror internal or unverified verification call sheets containing private citizen data; they are not official .gov.in releases and cannot be relied on as final approval lists.'
+  },
+  {
+    q: 'How can earlier Banglar Yuva Sathi applicants confirm whether their verification is complete?',
+    a: 'Visit your local BDO Youth Welfare desk, Gram Panchayat facilitation counter, or Municipality/KMC borough office, or contact the official state BHARSHA helpline at 6292248888 / bharsha.yss@gmail.com.'
+  },
+  {
+    q: 'Will new applicants appear in the December 2026 district verification sheets?',
+    a: 'No. The verification exercise running till 31 December 2026 focuses on scrutinising the earlier ~54 lakh Banglar Yuva Sathi records to remove ineligible or overlapping entries ahead of 1 January 2027. Fresh applications are planned through Apnar Sarkar Apnar Pashe or a separate public notice.'
+  },
+  {
+    q: 'Why does BharosaScheme.online link only official district .gov.in portals instead of mirroring leaked PDFs?',
+    a: 'Hosting or republishing third-party spreadsheets/PDFs containing personal citizen details (names, masked Aadhaar/phones, and home addresses) creates severe privacy risks and cannot guarantee official accuracy. Linking only verified .gov.in and .nic.in portals keeps applicants completely safe.'
+  },
+  {
+    q: 'Do “varsha scheme verification list”, “vorsa prokolpo verification list”, and “bharosa wb gov in list pdf” refer to the same portal?',
+    a: 'Yes — citizens frequently spell “ভরসা” phonetically as Bharosa, Varsha, or Vorsa. The sole official portal under Notification 1277 is bharsha.wb.gov.in (not bharosa.wb.gov.in), which currently publishes only Notification 1277 PDF and staff login rather than a public citizen name list download.'
+  }
+];
+
+const toc = [
+  { id: 'list-truth', label: 'BDO Verification Sheets vs Final Beneficiary List' },
+  { id: 'district-directory', label: 'Verified 23-District Official .gov.in Directory' },
+  { id: 'how-to-verify', label: '5 Safe Steps While Verification Runs' },
+  { id: 'fraud-safety', label: 'Fake PDF Warnings & Privacy Protection' },
+  { id: 'list-faq', label: 'Frequently Asked Questions' },
+  { id: 'sources', label: 'Official Sources Reviewed' }
+];
+
+const kpis = [
+  { label: 'Public List PDF Status', value: 'Not Yet Released' },
+  { label: 'Current Scrutiny Scope', value: '~54 Lakh Prior Records' },
+  { label: 'Verification Cutoff', value: '31 December 2026' }
+];
+
+const jumps = [
+  { href: '#district-directory', label: 'Find Your District' },
+  { href: '#list-truth', label: 'List vs Field Check' },
+  { href: '#how-to-verify', label: 'Safe Check Steps' }
+];
+---
+<BaseLayout
+  lang={lang}
+  title={title}
+  headline={headline}
+  description={description}
+  keywords={keywords}
+  bnPath="/bharosa-list/"
+  hasEnglish={true}
+  type="article"
+  publishedDate={DISTRICT_LIST_REVIEW_DATE}
+  lastUpdated={DISTRICT_LIST_REVIEW_DATE}
+>
+  <GuideShell
+    lang={lang}
+    eyebrow="23-District Verification Guide"
+    heading={headline}
+    lede={`Many applicants search for a downloadable “Bharosa / BHARSHA Prokolpo list PDF”. Checked ${formatDisplayDate(DISTRICT_LIST_REVIEW_DATE, lang)}, no official .gov.in portal has released a public citizen list yet — browse verified portals for all 23 West Bengal districts below.`}
+    breadcrumbs={[{ href: '/en/', label: 'Home' }, { href: '/en/bharosa-list/', label: 'Bharosa List Guide' }]}
+    published={DISTRICT_LIST_REVIEW_DATE}
+    updated={DISTRICT_LIST_REVIEW_DATE}
+    kpis={kpis}
+    jumps={jumps}
+  >
+    <Notice variant="pending" lang={lang} label="Confirmed Status (7 December 2026)">
+      <p>
+        Neither{' '}
+        <a href="https://bharsha.wb.gov.in/" rel="noopener noreferrer external" target="_blank">bharsha.wb.gov.in</a>{' '}
+        nor West Bengal’s 23 district <code>.gov.in</code> / <code>.nic.in</code> portals currently publish a
+        citizen-searchable BHARSHA beneficiary list PDF. BDO, SDO, and municipal verification of earlier
+        ~54 lakh <em>Banglar Yuva Sathi</em> records runs through <strong>31 December 2026</strong> ahead of
+        the 1 January 2027 rollout.
+      </p>
+    </Notice>
+
+    <details class="toc-box" open>
+      <summary>
+        <span>On This Page</span>
+        <span class="toc-toggle" aria-hidden="true"></span>
+      </summary>
+      <ol>
+        {toc.map((s) => (
+          <li><a href={`#${s.id}`}>{s.label}</a></li>
+        ))}
+      </ol>
+    </details>
+
+    <h2 class="sec-h" id="list-truth">BDO Verification Sheets vs Final Beneficiary List — What Is the Difference?</h2>
+    <p>
+      Many applicants search for a <strong>bharosa scheme list download</strong>,{' '}
+      <strong>bharosa scheme name list</strong>, <strong>varsha / vorsa prokolpo verification list</strong>,
+      or <strong>bharosa wb gov in list pdf</strong>. Note that the official spelling under Notification 1277 is{' '}
+      <strong>BHARSHA</strong> at{' '}
+      <a href="https://bharsha.wb.gov.in/" rel="noopener noreferrer external" target="_blank">bharsha.wb.gov.in</a>{' '}
+      (not <code>bharosa.wb.gov.in</code>). Understanding the three stages keeps you safe from stale links and fake sites:
+    </p>
+    <div class="table-scroll" tabindex="0">
+      <table class="info">
+        <thead>
+          <tr>
+            <th scope="col">Record / Document Type</th>
+            <th scope="col">Intended Audience</th>
+            <th scope="col">Actual Status &amp; Editorial Caution</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Ongoing BDO / Municipality Scrutiny (through 31 Dec 2026)</th>
+            <td>Block, SDO, GP &amp; Municipal verification officials (via officer login <code>BYS_Admin_Login.aspx</code> and field app)</td>
+            <td>Internal verification to verify documents and weed out overlapping beneficiaries from ~54 lakh earlier Yuva Sathi entries; not published as a citizen portal list.</td>
+          </tr>
+          <tr>
+            <th scope="row">Official BHARSHA Beneficiary Roll (Effective 01.01.2027)</th>
+            <td>Department of Youth Services &amp; Sports, Govt of West Bengal</td>
+            <td>Governs DBT transfers starting January 2027 per Notification 1277. Any future public lookup or district notice will appear on verified <code>.gov.in</code> / <code>.nic.in</code> domains.</td>
+          </tr>
+          <tr>
+            <th scope="row">Third-Party Blogs &amp; Forwarded PDF Files</th>
+            <td>Unofficial portals, Telegram/WhatsApp forwards</td>
+            <td>Not hosted or endorsed on <code>.gov.in</code>; leaked verification call sheets expose private resident data and do not confirm final DBT approval. BharosaScheme.online never mirrors citizen PII PDFs.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <DistrictVerificationDirectory lang={lang} />
+
+    <h2 class="sec-h" id="how-to-verify">5 Safe Steps While District Verification Continues</h2>
+    <ol>
+      <li>
+        <strong>Confirm locally if you applied earlier:</strong> If you submitted an application during the earlier
+        Banglar Yuva Sathi drive, contact your{' '}
+        <a href="/en/how-to-apply/">local BDO Youth Welfare desk, Gram Panchayat, or Municipality office</a>{' '}
+        to ask if your verification call and document check have been recorded.
+      </li>
+      <li>
+        <strong>Use the official state BHARSHA helpline:</strong> Call{' '}
+        <a href="tel:+916292248888">6292248888</a> or write to{' '}
+        <a href="mailto:bharsha.yss@gmail.com">bharsha.yss@gmail.com</a> listed on{' '}
+        <a href="https://bharsha.wb.gov.in/" rel="noopener noreferrer external" target="_blank">bharsha.wb.gov.in</a>.
+      </li>
+      <li>
+        <strong>Prepare mandatory verification proofs:</strong> Check your domicile, education (Madhyamik/Graduation/Govt ITI),
+        and applicable exemption records with our{' '}
+        <a href="/en/document-checklist/">printable Document Checklist</a>.
+      </li>
+      <li>
+        <strong>Double-check Notification 1277 rules:</strong> Confirm age (21–45 on 01.01.2027), two-member
+        household limit, SIR 2026 electoral roll condition, and Annapurna exclusions using our{' '}
+        <a href="/en/eligibility-checker/">interactive Eligibility Checker</a>.
+      </li>
+      <li>
+        <strong>Check NPCI Aadhaar bank seeding early:</strong> Prevent January 2027 DBT bounce-backs by
+        confirming single-holder Aadhaar-NPCI mapping per our{' '}
+        <a href="/en/dbt-link/">DBT Aadhaar Link Guide</a>.
+      </li>
+    </ol>
+
+    <h2 class="sec-h" id="fraud-safety">Avoid Fake PDF Downloads, Fees, and Phishing Sites</h2>
+    <div class="content-card">
+      <h3>Zero-Risk Checklist</h3>
+      <ul>
+        <li>Never pay any fee or agent commission to check your name or “confirm inclusion”.</li>
+        <li>Do not enter Aadhaar numbers, bank account details, or SMS OTPs on private <code>.com</code> or <code>.co.in</code> download pages.</li>
+        <li>Avoid forwarding third-party PDF sheets that expose neighbours’ addresses, mobile digits, or application IDs.</li>
+      </ul>
+      <p style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:0;">
+        <a class="btn-link" href="/en/status-check/">Status &amp; Portal Guide</a>
+        <a class="btn-link btn-link--secondary" href="/en/updates/">Latest Scheme Updates</a>
+      </p>
+    </div>
+
+    <section id="list-faq">
+      <FAQ items={listFaqs} lang={lang} title="Bharosa List & Verification Questions" />
+    </section>
+
+    <SourceList
+      lang={lang}
+      ids={[
+        'wb_bharsha_portal',
+        'wb_bharsha_notification_1277',
+        'wb_portal',
+        'wb_kmc_portal',
+        'wb_youth_sports_portal',
+        'wb_cmo_portal',
+        'indian_express_2026_11_23',
+        'etv_bharat_2026_11_23'
+      ]}
+    />
+  </GuideShell>
+</BaseLayout>

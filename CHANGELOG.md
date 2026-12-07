@@ -1,5 +1,13 @@
 # CHANGELOG.md
 
+## [0.8.2] - 2026-12-07
+
+- Added a bilingual, AdSense-safe **Bharosa / BHARSHA Prokolpo List & 23-District Verification Guide** (`/bharosa-list/` and `/en/bharosa-list/`) without hosting or mirroring third-party citizen PII PDFs:
+  - Verified live (`200 OK`, `2026-12-07`) official `.gov.in` / `.nic.in` portals across all 23 West Bengal districts (plus `https://www.kmcgov.in/` & `https://wb.gov.in/` for Kolkata, and `https://bharsha.wb.gov.in/`), and documented in `src/data/districts.ts`.
+  - Updated `src/data/scheme.ts` with `wb_kmc_portal` (`SOURCE_REGISTER`) and confirmed Dec 7 status (`district-list-status-2026-12-07` in `scheme.updates`): neither `bharsha.wb.gov.in` nor the 23 district portals publish a citizen-downloadable BHARSHA list PDF yet; BDO/SDO/municipal verification of ~54 lakh earlier Yuva Sathi applicants continues through 31 December 2026.
+  - Built client-side searchable/filterable 23-district directory `src/components/tools/DistrictVerificationDirectory.astro` supporting Bengali, English, subdivision/town aliases, and administrative division filter pills with zero tracking or PII collection.
+  - Wired `/bharosa-list/` and `/en/bharosa-list/` into `src/i18n/ui.ts` (`TRANSLATED_PATHS`, `/sitemap/`, `sitemap-0.xml`), desktop and mobile `Header.astro` (`District List`), `HomeGuide.astro` (hero visual card CTA, Tools section button, and top update entry link), `Footer.astro`, `Sidebar.astro`, and both `status-check` guides, plus FAQs addressing common phonetic/PDF queries (`varsha`, `vorsa`, `bharosa wb gov in list pdf`).
+
 ## [0.8.1] - 2026-12-07
 
 - Prepared Google AdSense verification and site-review readiness using the owner-supplied publisher entry (`pub-9517250490531458`):
