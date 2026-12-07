@@ -135,7 +135,7 @@ const graphBlock = !noindex
 )}
 
 {SITE.gscVerification && <meta name="google-site-verification" content={SITE.gscVerification} />}
-{bnPath === '/' && !noindex && SITE.adsense.client && <meta name="google-adsense-account" content={SITE.adsense.client} />}
+{!noindex && SITE.adsense.client && <meta name="google-adsense-account" content={SITE.adsense.client} />}
 {SITE.bingVerification && <meta name="msvalidate.01" content={SITE.bingVerification} />}
 
 {graphBlock && <script type="application/ld+json" set:html={safeJsonLd(graphBlock)} />}

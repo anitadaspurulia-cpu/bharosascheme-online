@@ -1,5 +1,12 @@
 # CHANGELOG.md
 
+## [0.8.1] - 2026-12-07
+
+- Prepared Google AdSense verification and site-review readiness using the owner-supplied publisher entry (`pub-9517250490531458`):
+  - Added static [public/ads.txt](public/ads.txt) (`google.com, pub-9517250490531458, DIRECT, f08c47fec0942fa0`) and guarded `src/pages/[adInventory].txt.ts` against duplicate output when the static file is present.
+  - Defaulted `SITE.adsense.client` (`ca-pub-9517250490531458`) and `SITE.adsense.adsTxtLine` in `src/config/site.ts` (overridable via env vars) and emitted passive `<meta name="google-adsense-account" content="ca-pub-9517250490531458">` on all indexable routes (`SEO.astro`) while keeping ad serving (`ADSENSE_SERVING_ENABLED`) disabled until AdSense approves the site.
+  - Updated `Content-Security-Policy-Report-Only` in `public/_headers` to permit `pagead2.googlesyndication.com`, `*.googlesyndication.com`, `*.g.doubleclick.net`, `*.adtrafficquality.google`, `www.google.com`, and `frame-src` ad/consent frames.
+
 ## [0.8.0] - 2026-12-03
 
 - Redesigned overall visual theme (`DESIGN.md`, `src/styles/global.css`) to the owner-approved **Warm Saffron, Burnt Sienna & Ivory Design System** matching `bharsha.wb.gov.in` aesthetics while strictly retaining independent `BharosaScheme.online` non-government attribution:

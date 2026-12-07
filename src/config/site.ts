@@ -1,6 +1,9 @@
-const adsTxtLine = import.meta.env.ADSENSE_ADS_TXT_LINE?.trim() ?? '';
+const DEFAULT_ADS_TXT_LINE = 'google.com, pub-9517250490531458, DIRECT, f08c47fec0942fa0';
+const DEFAULT_ADSENSE_CLIENT = 'ca-pub-9517250490531458';
+
+const adsTxtLine = import.meta.env.ADSENSE_ADS_TXT_LINE?.trim() || DEFAULT_ADS_TXT_LINE;
 const publisher = /^google\.com,\s*(pub-\d{16}),\s*DIRECT,\s*f08c47fec0942fa0$/.exec(adsTxtLine)?.[1];
-const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT?.trim() ?? '';
+const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT?.trim() || DEFAULT_ADSENSE_CLIENT;
 const adsenseDatesSlot = import.meta.env.PUBLIC_ADSENSE_DATES_SLOT?.trim() ?? '';
 const adsenseEnabled = String(import.meta.env.ADSENSE_SERVING_ENABLED).trim() === 'true';
 
