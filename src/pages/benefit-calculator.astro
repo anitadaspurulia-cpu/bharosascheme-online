@@ -9,6 +9,7 @@ import { SITE } from '@/config/site';
 
 const lang = 'bn' as const;
 const title = 'ভরসা প্রকল্প ভাতা ক্যালকুলেটর — সর্বোচ্চ ৫ বছর ও মাসিক হার';
+const headline = 'ভরসা প্রকল্প ভাতা ক্যালকুলেটর ২০২৬–২৭: ₹২,০০০ / ₹১,৫০০ ও ৫-বছর মোট হিসাব';
 const description =
   'স্নাতক/সরকারি ITI (₹২,০০০/মাস) এবং মাধ্যমিক/নন-গ্র্যাজুয়েট (₹১,৫০০/মাস) শ্রেণি অনুযায়ী ভরসা প্রকল্পের ১–৬০ মাসের (সর্বোচ্চ ৫ বছর) মোট ভাতা ব্রাউজারে হিসাব করুন।';
 
@@ -45,7 +46,10 @@ const jumps = [
 <BaseLayout
   lang={lang}
   title={title}
+  headline={headline}
   description={description}
+  image="/og/discover-benefits.jpg"
+  imageAlt="স্মার্টফোন ও ল্যাপটপের সামনে ভরসা প্রকল্পের ৫ বছরের মাসিক ভাতার হিসাব"
   bnPath="/benefit-calculator/"
   hasEnglish={true}
   type="article"

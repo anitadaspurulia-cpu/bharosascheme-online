@@ -16,6 +16,8 @@ export interface Props {
   /** Whether an English equivalent exists */
   hasEnglish: boolean;
   image?: string;
+  /** Descriptive alt text paired with page og:image / twitter:image */
+  imageAlt?: string;
   type?: 'website' | 'article';
   noindex?: boolean;
   lastUpdated?: string;
@@ -32,6 +34,7 @@ const {
   bnPath,
   hasEnglish,
   image = SITE.defaultOgImage[lang],
+  imageAlt,
   type = 'website',
   noindex = false,
   lastUpdated,
@@ -41,9 +44,11 @@ const {
 
 const canonical = new URL(localizePath(bnPath, lang), SITE.url).toString();
 const ogImage = new URL(image, SITE.url).toString();
-const ogImageAlt = lang === 'bn'
-  ? 'পশ্চিমবঙ্গ ভরসা প্রকল্প — যোগ্যতা, ভাতা ও আবেদনের তথ্য'
-  : 'West Bengal Bharosa Scheme — eligibility, allowance and application guidance';
+const ogImageAlt = imageAlt ?? (
+  lang === 'bn'
+    ? 'পশ্চিমবঙ্গ ভরসা প্রকল্প — যোগ্যতা, ভাতা ও আবেদনের তথ্য'
+    : 'West Bengal Bharosa Scheme — eligibility, allowance and application guidance'
+);
 
 // Keep <title> concise for desktop & mobile SERP display without cutting off key terms.
 const alreadyBranded =

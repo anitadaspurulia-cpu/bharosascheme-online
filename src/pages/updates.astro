@@ -9,9 +9,9 @@ import { formatDisplayDate } from '@/i18n/ui';
 
 const lang = 'bn' as const;
 const title = 'ভরসা প্রকল্পের আপডেট ও সরকারি নির্দেশিকার খবর';
-const headline = 'ভরসা প্রকল্পের যাচাই করা আপডেট';
+const headline = 'ভরসা প্রকল্পের সর্বশেষ আপডেট ২০২৬: ২৩ জেলা যাচাই, বিজ্ঞপ্তি ১২৭৭ ও পোর্টাল তথ্য';
 const description =
-  'ভরসা কর্মসূচি, আগের বাংলার যুবসাথী আবেদনের যাচাই এবং সরকারি নির্দেশিকা নিয়ে তারিখসহ তথ্যসূত্র দেখুন।';
+  'ভরসা প্রকল্প (BHARSHA) নিয়ে তারিখসহ যাচাই করা আপডেট: জেলা-ভিত্তিক তালিকা PDF অবস্থা, bharsha.wb.gov.in পোর্টাল, সরকারি বিজ্ঞপ্তি নং ১২৭৭ ও মন্ত্রিসভার সিদ্ধান্ত।';
 const keywords = [
   'bharosa scheme in west bengal',
   'banglar yuba sathi scheme'
@@ -39,17 +39,20 @@ const jumps = [
   headline={headline}
   description={description}
   keywords={keywords}
+  image="/og/discover-updates.jpg"
+  imageAlt="দাপ্তরিক বুলেটিন ডেস্ক ও কলকাতার ঐতিহ্যবাহী স্থাপত্য — ভরসা প্রকল্পের যাচাই করা আপডেট"
   bnPath="/updates/"
   hasEnglish={true}
   type="article"
   publishedDate={REVIEW_DATE}
-  lastUpdated={REVIEW_DATE}
+  lastUpdated="2026-12-07"
 >
   <GuideShell
     lang={lang}
     heading="ভরসা প্রকল্পের যাচাই করা আপডেট"
     lede="ভরসা কর্মসূচি ও আগের বাংলার যুবসাথী আবেদন নিয়ে ঘোষিত সিদ্ধান্তের তারিখ ও তথ্যসূত্র দেখুন।"
     breadcrumbs={[{ href: '/', label: 'প্রথম পাতা' }, { href: '/updates/', label: 'আপডেট' }]}
+    updated="2026-12-07"
     kpis={kpis}
     jumps={jumps}
   >

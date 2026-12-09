@@ -9,6 +9,7 @@ import { SITE } from '@/config/site';
 
 const lang = 'en' as const;
 const title = 'Bharosa Scheme Eligibility Checker (Browser-Only)';
+const headline = 'Bharosa Scheme Eligibility Checker 2026: Check 01.01.2027 Age Cutoff & GO 1277 Rules';
 const description =
   'Self-check your preliminary Bharosa Scheme eligibility across West Bengal residency, 21–45 age band, education tiers, 2-per-family cap, and Annapurna exclusion.';
 
@@ -46,7 +47,10 @@ const jumps = [
 <BaseLayout
   lang={lang}
   title={title}
+  headline={headline}
   description={description}
+  image="/og/discover-eligibility.jpg"
+  imageAlt="Bengali graduates and vocational trainee studying documents together for eligibility review"
   bnPath="/eligibility-checker/"
   hasEnglish={true}
   type="article"

@@ -25,6 +25,13 @@ const maxYears = number.format(scheme.maxDurationYears);
 const title = bn
   ? 'পশ্চিমবঙ্গ ভরসা প্রকল্প (BHARSHA): ভাতা, তারিখ, যোগ্যতা ও বিজ্ঞপ্তি'
   : 'West Bengal BHARSHA (Bharosa) Scheme: Notification, Dates & Eligibility';
+const headline = bn
+  ? 'পশ্চিমবঙ্গ ভরসা প্রকল্প ২০২৬–২৭: ₹২,০০০ ও ₹১,৫০০ ভাতা, বিজ্ঞপ্তি ১২৭৭ ও ২৩ জেলা যাচাই'
+  : 'West Bengal BHARSHA Scheme 2026–27: ₹2,000 / ₹1,500 DBT, GO 1277 & 23-District Check';
+const ogImage = '/og/discover-home.jpg';
+const ogImageAlt = bn
+  ? 'পশ্চিমবঙ্গের কলেজ প্রাঙ্গণে হাতে নোটবুক ও ল্যাপটপ নিয়ে তরুণ স্নাতক-স্নাতিকা — ভরসা প্রকল্প তথ্য গাইড'
+  : 'Young West Bengal graduates on a sunlit Kolkata college campus with notebooks and laptop for Bharosa Scheme guidance';
 const cabinet = scheme.timeline.find((event) => event.id === 'cabinet');
 const year = cabinet?.isoDate?.slice(0, 4) ?? '';
 const edition = bn ? toBnDigits(year) : year;
@@ -113,7 +120,10 @@ const homeUpdates = scheme.updates.map((update) => ({
 <BaseLayout
   lang={lang}
   title={title}
+  headline={headline}
   description={description}
+  image={ogImage}
+  imageAlt={ogImageAlt}
   bnPath="/"
   hasEnglish={true}
   type="article"

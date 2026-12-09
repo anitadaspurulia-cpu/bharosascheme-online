@@ -9,6 +9,7 @@ import { SITE } from '@/config/site';
 
 const lang = 'en' as const;
 const title = 'Bharosa Document Checklist — Printable Readiness Tool';
+const headline = 'Bharosa Document Checklist 2026: Printable BDO Verification & SIR Folder Guide';
 const description =
   'Interactive browser-only document readiness checklist for West Bengal Bharosa Scheme with local save, reset, and print support.';
 
@@ -45,7 +46,10 @@ const jumps = [
 <BaseLayout
   lang={lang}
   title={title}
+  headline={headline}
   description={description}
+  image="/og/discover-apply.jpg"
+  imageAlt="Overhead flat-lay of file folders, brass pen, notebook and laptop for Bharosa checklist"
   bnPath="/document-checklist/"
   hasEnglish={true}
   type="article"

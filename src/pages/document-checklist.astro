@@ -9,6 +9,7 @@ import { SITE } from '@/config/site';
 
 const lang = 'bn' as const;
 const title = 'ভরসা প্রকল্প নথি চেকলিস্ট — প্রিন্ট ও সেভ করুন';
+const headline = 'ভরসা প্রকল্প নথি চেকলিস্ট ২০২৬: প্রিন্টযোগ্য ৫ জরুরি কাগজ ও SIR যাচাই তালিকা';
 const description =
   'ভরসা প্রকল্পের নথিপত্র প্রস্তুত রাখার প্রিন্টযোগ্য ও ব্রাউজার-সেভ চেকলিস্ট: আধার-লিঙ্কড ব্যাঙ্ক, শিক্ষাগত সার্টিফিকেট ও বাসস্থান প্রমাণ।';
 
@@ -45,7 +46,10 @@ const jumps = [
 <BaseLayout
   lang={lang}
   title={title}
+  headline={headline}
   description={description}
+  image="/og/discover-apply.jpg"
+  imageAlt="কাগজপত্রের ফোল্ডার ও প্রিন্টযোগ্য নথি প্রস্তুতির ডেস্ক"
   bnPath="/document-checklist/"
   hasEnglish={true}
   type="article"

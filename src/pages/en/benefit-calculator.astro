@@ -9,6 +9,7 @@ import { SITE } from '@/config/site';
 
 const lang = 'en' as const;
 const title = 'BHARSHA Benefit Calculator — Up to 5 Years & Monthly Tiers';
+const headline = 'BHARSHA Benefit Calculator 2026: Calculate ₹2,000 / ₹1,500 DBT Across 60 Months';
 const description =
   'Calculate estimated BHARSHA stipends across Graduate/Govt ITI (Rs 2,000/mo) and Madhyamik/Non-Graduate (Rs 1,500/mo) tiers for 1 to 60 months (up to 5 years per GO 1277).';
 
@@ -45,7 +46,10 @@ const jumps = [
 <BaseLayout
   lang={lang}
   title={title}
+  headline={headline}
   description={description}
+  image="/og/discover-benefits.jpg"
+  imageAlt="Graduate checking smartphone beside laptop and notebook for 5-year DBT payout calculation"
   bnPath="/benefit-calculator/"
   hasEnglish={true}
   type="article"

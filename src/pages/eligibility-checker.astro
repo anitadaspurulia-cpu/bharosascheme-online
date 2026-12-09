@@ -9,6 +9,7 @@ import { SITE } from '@/config/site';
 
 const lang = 'bn' as const;
 const title = 'ভরসা প্রকল্প যোগ্যতা যাচাই টুল (Eligibility Checker)';
+const headline = 'ভরসা প্রকল্প যোগ্যতা যাচাই টুল ২০২৬–২৭: জন্মতারিখ ও ৭টি সরকারি নিয়ম পরীক্ষা করুন';
 const description =
   'বয়স (২১–৪৫), শিক্ষাগত যোগ্যতা, পরিবারে সদস্য সংখ্যা ও অন্নপূর্ণা যোজনার শর্ত অনুযায়ী ভরসা প্রকল্পে আপনার সম্ভাব্য যোগ্যতা ব্রাউজারে যাচাই করুন।';
 
@@ -46,7 +47,10 @@ const jumps = [
 <BaseLayout
   lang={lang}
   title={title}
+  headline={headline}
   description={description}
+  image="/og/discover-eligibility.jpg"
+  imageAlt="পশ্চিমবঙ্গের স্নাতক ও ITI শিক্ষার্থীদের নোটবুক নিয়ে ভরসা যোগ্যতা যাচাই"
   bnPath="/eligibility-checker/"
   hasEnglish={true}
   type="article"

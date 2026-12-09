@@ -1,5 +1,12 @@
 # CHANGELOG.md
 
+## [0.8.3] - 2026-12-09
+
+- Prepared Google Discover image and headline readiness across all core bilingual guides (`#1-1` & `#1-2`):
+  - Added six topic-specific `1200x630` progressive JPEG Discover/OpenGraph banners (`public/og/discover-home.jpg`, `discover-list.jpg`, `discover-eligibility.jpg`, `discover-benefits.jpg`, `discover-apply.jpg`, `discover-updates.jpg`) matching the Warm Saffron, Sienna, and Kolkata editorial visual tone with zero overlaid clickbait text.
+  - Added optional `imageAlt` prop support in `src/components/SEO.astro` (and `BaseLayout.astro`) so `og:image:alt` and `twitter:image:alt` describe each route's unique banner accurately.
+  - Wired unique `image`, `imageAlt`, and tightened Discover/Article `headline` & `description` metadata across `HomeGuide.astro`, `bharosa-list`, `status-check`, `eligibility`, `eligibility-checker`, `benefits`, `benefit-calculator`, `dbt-link`, `how-to-apply`, `documents`, `document-checklist`, `tools`, `dates`, `updates` (aligned `2026-12-07` visible + JSON-LD dates), `faq`, and `official-resources` (both Bengali and English routes).
+
 ## [0.8.2] - 2026-12-07
 
 - Added a bilingual, AdSense-safe **Bharosa / BHARSHA Prokolpo List & 23-District Verification Guide** (`/bharosa-list/` and `/en/bharosa-list/`) without hosting or mirroring third-party citizen PII PDFs:
